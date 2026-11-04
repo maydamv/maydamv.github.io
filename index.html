@@ -1,0 +1,1474 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%2316140f%22/%3E%3Ctext x=%2232%22 y=%2242%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 font-size=%2226%22 text-anchor=%22middle%22 fill=%22%23f3ede3%22%3EMM%3C/text%3E%3C/svg%3E">
+<meta property="og:title" content="Mayda Morales Viera">
+<meta property="og:description" content="Ingeniera full-stack y de IA en Barcelona. Apps móviles, webs, software a medida y agentes de IA.">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>Mayda Morales Viera</title>
+<meta name="description" content="Mayda Morales Viera, ingeniera full-stack y de IA en Barcelona. Apps móviles, software a medida, plataformas web y agentes de IA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one 1200px column; editorial rows for services and prices, a deck of sticky product cards, a timeline. Dark ink first, bone paper for light. */
+@property --w { syntax: "<number>"; inherits: false; initial-value: 100; }
+@property --g { syntax: "<number>"; inherits: false; initial-value: 760; }
+
+:root {
+  --bg: #0e0d0b;
+  --surface: #161411;
+  --surface-2: #1e1b17;
+  --line: rgba(243, 237, 227, 0.09);
+  --line-strong: rgba(243, 237, 227, 0.18);
+  --fg: #f3ede3;
+  --fg-2: #c9c0b3;
+  --mute: #8f877b;
+  --brass: #d3a865;
+  --brass-ink: #1b1306;
+  --brass-soft: rgba(211, 168, 101, 0.14);
+  --glow: rgba(211, 168, 101, 0.20);
+  --ok: #7fc59a;
+  --shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.7);
+
+  --display: "Bricolage Grotesque", "Avenir Next Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: "Geist", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --wrap: 1200px;
+  --gutter-l: max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+  --nav-h: 68px;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #f3eee6;
+    --surface: #fbf8f3;
+    --surface-2: #ebe4d9;
+    --line: rgba(32, 26, 18, 0.10);
+    --line-strong: rgba(32, 26, 18, 0.22);
+    --fg: #1d1914;
+    --fg-2: #4a4238;
+    --mute: #776e62;
+    --brass: #8f6522;
+    --brass-ink: #fdf7ec;
+    --brass-soft: rgba(143, 101, 34, 0.11);
+    --glow: rgba(196, 146, 60, 0.22);
+    --ok: #2f8150;
+    --shadow: 0 30px 70px -36px rgba(60, 40, 10, 0.35);
+    --p-ink: 52%;
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #f3eee6;
+  --surface: #fbf8f3;
+  --surface-2: #ebe4d9;
+  --line: rgba(32, 26, 18, 0.10);
+  --line-strong: rgba(32, 26, 18, 0.22);
+  --fg: #1d1914;
+  --fg-2: #4a4238;
+  --mute: #776e62;
+  --brass: #8f6522;
+  --brass-ink: #fdf7ec;
+  --brass-soft: rgba(143, 101, 34, 0.11);
+  --glow: rgba(196, 146, 60, 0.22);
+  --ok: #2f8150;
+  --shadow: 0 30px 70px -36px rgba(60, 40, 10, 0.35);
+  --p-ink: 52%;
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 16px); }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  z-index: 60; background: var(--bg);
+}
+a { color: inherit; }
+img { max-width: 100%; height: auto; display: block; }
+h1, h2, h3 { margin: 0; font-weight: inherit; text-wrap: balance; }
+p { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; border-radius: 6px; }
+
+.wrap {
+  width: 100%;
+  max-width: calc(var(--wrap) + 64px);
+  margin-inline: auto;
+  padding-left: var(--gutter-l);
+  padding-right: var(--gutter-r);
+}
+@media (min-width: 720px) {
+  .wrap { padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); }
+}
+
+.label {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+.label .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--brass); margin-right: 10px; vertical-align: 2px; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  height: 48px; padding: 0 22px;
+  border-radius: 999px;
+  font: 500 15px/1 var(--body);
+  text-decoration: none;
+  border: 1px solid var(--line-strong);
+  color: var(--fg);
+  background: transparent;
+  cursor: pointer;
+  transition: transform .25s cubic-bezier(.2,.8,.2,1), background .25s, border-color .25s, color .25s;
+}
+.btn:hover { transform: translateY(-2px); border-color: var(--fg-2); }
+.btn--solid { background: var(--brass); color: var(--brass-ink); border-color: transparent; }
+.btn--solid:hover { background: var(--fg); color: var(--bg); border-color: transparent; }
+.btn svg { width: 16px; height: 16px; flex: none; }
+.arrow { display: inline-block; transition: transform .25s; }
+a:hover > .arrow, .link:hover .arrow { transform: translateX(4px); }
+
+/* ---------- Nav ---------- */
+.nav {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50;
+  height: var(--nav-h);
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  backdrop-filter: blur(14px) saturate(1.3);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  border-bottom: 1px solid transparent;
+  transition: border-color .3s;
+}
+.nav.is-scrolled { border-bottom-color: var(--line); }
+.nav .wrap { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.mono-mark {
+  display: inline-flex; align-items: center; gap: 12px; text-decoration: none;
+  font: 700 15px/1 var(--display); letter-spacing: 0.02em;
+}
+.mono-mark b {
+  display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px;
+  border: 1px solid var(--line-strong);
+  font-variation-settings: "wdth" 80; font-weight: 750; font-size: 15px;
+}
+.mono-mark span { font-weight: 500; color: var(--fg-2); font-family: var(--body); font-size: 14px; }
+.nav-links { display: none; gap: 28px; }
+.nav-links a { text-decoration: none; font-size: 14px; color: var(--fg-2); transition: color .2s; }
+.nav-links a:hover { color: var(--fg); }
+.nav-tools { display: flex; align-items: center; gap: 8px; }
+.icon-btn {
+  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid var(--line-strong); background: transparent; color: var(--fg); cursor: pointer;
+  text-decoration: none; transition: border-color .2s, transform .2s;
+}
+.icon-btn:hover { border-color: var(--fg-2); transform: translateY(-1px); }
+.icon-btn svg { width: 17px; height: 17px; }
+.nav .btn { height: 40px; padding: 0 18px; font-size: 14px; }
+.theme-sun { display: none; }
+:root[data-theme="light"] .theme-sun { display: block; }
+:root[data-theme="light"] .theme-moon { display: none; }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .theme-sun { display: block; }
+  :root:not([data-theme="dark"]) .theme-moon { display: none; }
+}
+@media (min-width: 960px) { .nav-links { display: flex; } }
+@media (max-width: 520px) {
+  .mono-mark span, .nav .hide-sm { display: none; }
+}
+
+/* ---------- Hero ---------- */
+.hero { position: relative; padding-block: 56px 40px; isolation: isolate; overflow-x: clip; }
+.hero-glow {
+  position: absolute; z-index: -1; left: 50%; top: 42%;
+  width: min(900px, 120vw); aspect-ratio: 1.6; max-width: none;
+  translate: -50% -50%;
+  background: radial-gradient(closest-side, var(--glow), transparent 70%);
+  filter: blur(10px);
+  pointer-events: none;
+  transition: transform 1.2s cubic-bezier(.2,.8,.2,1);
+}
+.hero-grid {
+  position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  background-image: radial-gradient(var(--line-strong) 1px, transparent 1px);
+  background-size: 28px 28px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 10%, transparent 70%);
+          mask-image: radial-gradient(ellipse at 50% 40%, #000 10%, transparent 70%);
+  opacity: .55;
+}
+.hero-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; }
+.status {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--fg-2);
+}
+.status i { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 0 var(--ok); animation: pulse 2.4s infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 60%, transparent); } 70% { box-shadow: 0 0 0 10px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+
+.name {
+  margin-top: 28px;
+  font-family: var(--display);
+  font-size: clamp(5.4rem, 25vw, 21rem);
+  line-height: .86;
+  letter-spacing: -0.045em;
+  display: flex;
+  user-select: none;
+}
+.name .ch {
+  display: inline-block;
+  font-variation-settings: "wdth" var(--w), "wght" var(--g), "opsz" 96;
+  transition: --w .6s cubic-bezier(.2,.8,.2,1), --g .6s cubic-bezier(.2,.8,.2,1);
+}
+.name.is-intro .ch { animation: morph 1.4s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i) * 90ms + 150ms); }
+@keyframes morph {
+  from { --w: 75; --g: 200; transform: translateY(6%); }
+  to { --w: 100; --g: 760; transform: none; }
+}
+.name-sub {
+  margin-top: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
+}
+.name-sub .label { color: var(--fg-2); }
+.name-sub .label em { font-style: normal; color: var(--brass); }
+
+.hero-body {
+  margin-top: 56px;
+  display: grid; gap: 32px;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+}
+@media (min-width: 900px) { .hero-body { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); } }
+.lede {
+  font-family: var(--display);
+  font-size: clamp(1.7rem, 3.6vw, 2.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  font-weight: 500;
+  font-variation-settings: "wdth" 92, "opsz" 48;
+  max-width: 20ch;
+}
+.rotator {
+  display: grid; justify-items: start; overflow: hidden;
+  height: 1.12em; color: var(--brass);
+}
+.rotator > span {
+  grid-area: 1 / 1; white-space: nowrap;
+  transition: transform .7s cubic-bezier(.7,0,.2,1), opacity .5s;
+}
+.rotator > span:not(.is-on) { transform: translateY(105%); opacity: 0; }
+.rotator > span.is-out { transform: translateY(-105%); opacity: 0; }
+.hero-side { display: grid; gap: 24px; }
+.hero-side p { color: var(--fg-2); max-width: 46ch; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* client marquee */
+.marquee {
+  margin-top: 72px;
+  border-block: 1px solid var(--line);
+  padding-block: 18px;
+  display: flex; align-items: center; gap: 32px;
+}
+.marquee .label { flex: none; }
+.marquee-track { flex: 1; min-width: 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee-row { display: flex; gap: 48px; width: max-content; animation: slide 38s linear infinite; }
+.marquee-row span {
+  font-family: var(--display); font-size: 22px; font-weight: 600; letter-spacing: -0.01em;
+  font-variation-settings: "wdth" 85; color: var(--fg-2); white-space: nowrap;
+}
+.marquee-row span::after { content: "✦"; margin-left: 48px; color: var(--brass); font-size: 12px; vertical-align: 4px; }
+@keyframes slide { to { transform: translateX(-50%); } }
+@media (max-width: 640px) { .marquee .label { display: none; } }
+
+/* ---------- Sections ---------- */
+section.block { padding-block: 120px 0; }
+.sec-head { display: grid; gap: 18px; margin-bottom: 56px; }
+.sec-title {
+  font-family: var(--display);
+  font-size: clamp(2.6rem, 7vw, 5.6rem);
+  line-height: .92;
+  letter-spacing: -0.035em;
+  font-weight: 760;
+  font-variation-settings: "wdth" 82, "opsz" 96;
+  text-transform: uppercase;
+}
+.sec-title .thin { font-weight: 260; font-variation-settings: "wdth" 76, "opsz" 96; }
+.sec-intro { color: var(--fg-2); max-width: 58ch; font-size: 17px; }
+
+/* capabilities */
+.caps {
+  display: grid; grid-template-columns: minmax(0, 1fr);
+  border-top: 1px solid var(--line);
+}
+@media (min-width: 720px) { .caps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1040px) { .caps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.cap {
+  position: relative; padding: 32px 28px 36px 0;
+  border-bottom: 1px solid var(--line);
+  display: grid; gap: 14px; align-content: start;
+}
+@media (min-width: 720px) {
+  .cap { padding-left: 28px; border-left: 1px solid var(--line); }
+  .cap:nth-child(2n+1) { border-left: 0; padding-left: 0; }
+}
+@media (min-width: 1040px) {
+  .cap:nth-child(2n+1) { border-left: 1px solid var(--line); padding-left: 28px; }
+  .cap:nth-child(3n+1) { border-left: 0; padding-left: 0; }
+}
+.cap-ico {
+  width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
+  background: var(--brass-soft); color: var(--brass);
+  transition: transform .4s cubic-bezier(.2,.8,.2,1);
+}
+.cap:hover .cap-ico { transform: rotate(-8deg) scale(1.06); }
+.cap-ico svg { width: 22px; height: 22px; }
+.cap h3 { font-family: var(--display); font-size: 24px; line-height: 1.1; font-weight: 650; letter-spacing: -0.015em; font-variation-settings: "wdth" 90; }
+.cap p { color: var(--fg-2); font-size: 15px; }
+.cap .proof { font-family: var(--mono); font-size: 12px; color: var(--mute); letter-spacing: .02em; }
+.cap .proof b { color: var(--brass); font-weight: 500; }
+
+/* pricing rows */
+.prices { border-top: 1px solid var(--line); }
+.price {
+  display: grid; gap: 14px 40px;
+  grid-template-columns: minmax(0, 1fr);
+  padding-block: 36px;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+}
+.price::before {
+  content: ""; position: absolute; inset: 0 auto 0 -24px; width: 2px; background: var(--brass);
+  transform: scaleY(0); transform-origin: top; transition: transform .45s cubic-bezier(.2,.8,.2,1);
+}
+.price:hover::before { transform: scaleY(1); }
+@media (min-width: 900px) { .price { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); } }
+.price-kind { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--brass); }
+.price h3 {
+  margin-top: 8px;
+  font-family: var(--display); font-size: clamp(1.7rem, 3.4vw, 2.5rem); line-height: 1; font-weight: 720;
+  letter-spacing: -0.025em; text-transform: uppercase; font-variation-settings: "wdth" 84;
+}
+.price-meta { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
+.price-meta .from { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+.price-meta .amount { font-family: var(--display); font-size: 30px; font-weight: 650; color: var(--brass); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.price-meta .time { font-size: 14px; color: var(--mute); }
+.price-body { display: grid; gap: 18px; align-content: start; }
+.price-body p { color: var(--fg-2); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
+  padding: 6px 11px; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--fg-2);
+}
+.link {
+  display: inline-flex; gap: 8px; align-items: center; width: fit-content;
+  font-weight: 500; font-size: 15px; text-decoration: none;
+  border-bottom: 1px solid var(--brass); padding-bottom: 3px;
+}
+.price-foot {
+  margin-top: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px;
+  color: var(--fg-2); font-size: 15px;
+}
+.price-foot b { color: var(--fg); font-weight: 600; }
+
+/* process */
+.steps { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); counter-reset: s; margin-top: 64px; }
+@media (min-width: 640px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1040px) { .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.step {
+  padding: 24px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line);
+  display: grid; gap: 10px; align-content: start;
+}
+.step .n { font-family: var(--mono); font-size: 12px; color: var(--brass); }
+.step h3 { font-family: var(--display); font-size: 21px; font-weight: 650; letter-spacing: -0.01em; }
+.step p { color: var(--fg-2); font-size: 15px; }
+
+/* ---------- Product deck ---------- */
+.deck { display: grid; gap: 28px; }
+.card {
+  position: sticky; top: calc(var(--nav-h) + 20px + var(--k) * 14px);
+  transform-origin: 50% 0;
+  border-radius: 28px;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--p) 12%, transparent), transparent 55%),
+    var(--surface);
+  box-shadow: var(--shadow);
+  padding: clamp(22px, 4vw, 48px);
+  display: grid; gap: 36px;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  will-change: transform;
+}
+@media (min-width: 980px) {
+  .card { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); min-height: 640px; }
+  .card.flip .card-media { order: -1; }
+}
+@media (max-width: 979px), (max-height: 759px) { .card { position: relative; top: 0; } }
+.card-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 7px 13px; border-radius: 999px; font-size: 13px; font-weight: 500;
+  background: var(--fg); color: var(--bg); text-decoration: none;
+}
+.badge i { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+.badge--soft { background: transparent; color: var(--fg-2); border: 1px solid var(--line-strong); }
+.badge--soft i { background: var(--p); }
+.count { font-family: var(--mono); font-size: 12px; color: var(--mute); letter-spacing: .1em; }
+.card-text { display: grid; gap: 18px; min-width: 0; }
+.card .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: color-mix(in srgb, var(--p) var(--p-ink, 100%), var(--fg)); }
+.card h3 {
+  display: flex; align-items: center; gap: 14px;
+  font-family: var(--display); font-size: clamp(2.4rem, 5vw, 3.6rem); font-weight: 760; line-height: 1;
+  letter-spacing: -0.035em; font-variation-settings: "wdth" 88, "opsz" 96;
+}
+.card h3 img { width: 48px; height: 48px; border-radius: 12px; }
+.card-text > p { color: var(--fg-2); }
+.ticks { display: grid; gap: 8px; }
+.ticks li { position: relative; padding-left: 22px; color: var(--fg-2); font-size: 15px; }
+.ticks li::before { content: ""; position: absolute; left: 0; top: .62em; width: 10px; height: 2px; background: var(--p); }
+.card-links { display: flex; flex-wrap: wrap; gap: 12px 24px; }
+.card-links .link { border-color: var(--p); }
+.card-media { min-width: 0; display: grid; place-items: center; }
+
+/* browser frame */
+.browser {
+  width: 100%; border-radius: 14px; overflow: hidden;
+  background: #1a1815; border: 1px solid rgba(255,255,255,.08);
+  box-shadow: 0 40px 80px -40px rgba(0,0,0,.8);
+  transform: perspective(1400px) rotateY(-4deg) rotateX(2deg);
+  transition: transform .8s cubic-bezier(.2,.8,.2,1);
+}
+.card.flip .browser { transform: perspective(1400px) rotateY(4deg) rotateX(2deg); }
+.card:hover .browser { transform: none; }
+.browser-bar { display: flex; align-items: center; gap: 7px; padding: 11px 14px; background: #24211d; }
+.browser-bar i { width: 10px; height: 10px; border-radius: 50%; background: #3b3732; }
+.browser-bar i:nth-child(1) { background: #ec6a5e; } .browser-bar i:nth-child(2) { background: #f4bf4f; } .browser-bar i:nth-child(3) { background: #61c554; }
+.browser-bar span {
+  flex: 1; margin-left: 12px; text-align: center; font: 12px/1 var(--mono); color: #a39b8f;
+  background: #171512; padding: 7px 10px; border-radius: 7px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.browser img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+
+/* Forja phone */
+.phone {
+  --fb: #0f0e0c; --fs: #191714; --fs2: #23201c; --ft: #f5efe6; --ft2: #a39b8f; --fe: #ff6b2c; --fg-gold: #f5c451;
+  width: min(262px, 82%); aspect-ratio: 300 / 620; max-width: 100%;
+  border-radius: 46px; padding: 11px; background: #2a2622;
+  box-shadow: inset 0 0 0 1.5px #4a443d, 0 50px 90px -40px rgba(0,0,0,.85);
+  position: relative;
+  transform: rotate(-3deg);
+  transition: transform .8s cubic-bezier(.2,.8,.2,1);
+}
+.card:hover .phone { transform: rotate(0deg) translateY(-6px); }
+.screen {
+  height: 100%; border-radius: 36px; background: var(--fb); color: var(--ft); overflow: hidden;
+  font-family: "Geist", var(--body); padding: 44px 16px 16px; position: relative;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.island {
+  position: absolute; top: 10px; left: 50%; translate: -50% 0; height: 26px; width: 92px; border-radius: 20px; background: #000;
+  display: flex; align-items: center; justify-content: flex-end; gap: 6px; padding: 0 10px;
+  font: 600 10px/1 var(--mono); color: var(--fe); transition: width .6s cubic-bezier(.2,.8,.2,1);
+}
+.island .ring { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--fe); border-right-color: transparent; animation: spin 1.6s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.f-head { display: flex; justify-content: space-between; align-items: baseline; }
+.f-head small { font-size: 10px; color: var(--ft2); letter-spacing: .08em; text-transform: uppercase; }
+.f-head b { font-family: "Bricolage Grotesque", var(--display); font-size: 21px; font-weight: 700; letter-spacing: -0.02em; }
+.f-clock { font: 500 12px/1 var(--mono); color: var(--fe); font-variant-numeric: tabular-nums; }
+.f-ex { background: var(--fs); border-radius: 18px; padding: 12px; display: grid; gap: 8px; }
+.f-ex-title { display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 14px; }
+.f-ex-title span { font-size: 10px; color: var(--ft2); font-weight: 500; }
+.f-row { display: grid; grid-template-columns: 22px 1fr 1fr 1fr 26px; gap: 6px; align-items: center; font-size: 12px; font-variant-numeric: tabular-nums; }
+.f-row.h { color: var(--ft2); font-size: 9px; letter-spacing: .06em; text-transform: uppercase; }
+.f-row .cell { background: var(--fs2); border-radius: 8px; padding: 6px 0; text-align: center; transition: background .4s; }
+.f-row .prev { color: var(--ft2); font-size: 11px; }
+.f-row .chk { width: 24px; height: 24px; border-radius: 8px; background: var(--fs2); display: grid; place-items: center; transition: background .35s, transform .35s cubic-bezier(.3,1.6,.5,1); }
+.f-row .chk svg { width: 13px; height: 13px; opacity: 0; transition: opacity .2s; }
+.f-row.done .chk { background: var(--fe); transform: scale(1.08); }
+.f-row.done .chk svg { opacity: 1; }
+.f-row.done .cell { background: rgba(255,107,44,.16); }
+.f-rest {
+  margin-top: auto; background: var(--fs); border-radius: 18px; padding: 12px 14px;
+  display: flex; align-items: center; gap: 12px;
+}
+.f-rest svg { width: 44px; height: 44px; flex: none; transform: rotate(-90deg); }
+.f-rest .trk { stroke: var(--fs2); }
+.f-rest .arc { stroke: var(--fe); stroke-linecap: round; transition: stroke-dashoffset 1s linear; }
+.f-rest small { display: block; font-size: 10px; color: var(--ft2); letter-spacing: .06em; text-transform: uppercase; }
+.f-rest b { font: 600 20px/1.1 var(--mono); font-variant-numeric: tabular-nums; }
+.f-pr {
+  position: absolute; left: 50%; bottom: 92px; translate: -50% 0;
+  background: rgba(245,196,81,.14); color: var(--fg-gold); border: 1px solid rgba(245,196,81,.35);
+  font-size: 11px; font-weight: 600; padding: 6px 12px; border-radius: 999px; white-space: nowrap;
+  opacity: 0; transform: translateY(8px) scale(.96); transition: opacity .4s, transform .5s cubic-bezier(.3,1.5,.5,1);
+}
+.f-pr.show { opacity: 1; transform: none; }
+
+/* AWARE patient dashboard (recreation) */
+.aw { container-type: inline-size; background: #f4f3ff; }
+.aw-in {
+  --nv: #15135c; --pv: #8f8cf0; --pv-s: #e9e8ff; --pc: #f3c58d; --gr: #26ba96; --tx: #1b1a3a; --mu: #6d6b8f;
+  aspect-ratio: 16 / 10; display: grid; grid-template-columns: 23% 1fr; color: var(--tx);
+  font: 1.85cqi/1.35 var(--body); position: relative; overflow: hidden; text-align: left;
+}
+.aw-side { background: var(--nv); color: #c9c7f5; padding: 1.6em 1.1em 1.2em; display: flex; flex-direction: column; gap: 1.6em; }
+.aw-logo { color: #fff; font: 600 1.55em/1 var(--display); letter-spacing: -0.01em; }
+.aw-logo sup { color: var(--pv); font-size: .7em; }
+.aw-side nav { display: grid; gap: .35em; }
+.aw-side nav span { padding: .55em .8em; border-radius: .7em; font-size: .92em; }
+.aw-side nav span.on { background: rgba(143,140,240,.22); color: #fff; font-weight: 600; }
+.aw-lock { margin-top: auto; display: flex; gap: .45em; align-items: center; font-size: .78em; color: #9d9bd8; }
+.aw-lock svg { width: 1.1em; height: 1.1em; flex: none; }
+.aw-main { padding: 1.5em 1.6em; display: flex; flex-direction: column; gap: 1.1em; min-width: 0; }
+.aw-top { display: flex; justify-content: space-between; align-items: center; }
+.aw-top small { display: block; color: var(--mu); font-size: .82em; }
+.aw-top b { font: 700 1.6em/1.1 var(--display); letter-spacing: -0.02em; }
+.aw-av { width: 2.4em; height: 2.4em; border-radius: 50%; background: var(--pc); color: var(--nv); display: grid; place-items: center; font-weight: 700; font-size: .85em; }
+.aw-grid { flex: 1; display: grid; grid-template-columns: 1.15fr 1fr; gap: .9em; min-height: 0; }
+.aw-card { background: #fff; border-radius: 1em; padding: 1em 1.1em; box-shadow: 0 .3em 1.2em -.6em rgba(21,19,92,.25); display: flex; flex-direction: column; gap: .35em; min-width: 0; }
+.aw-card > small { color: var(--mu); font-size: .78em; text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+.aw-card > b { font-size: 1.12em; }
+.aw-bar { height: .7em; border-radius: 1em; background: var(--pv-s); overflow: hidden; margin-top: auto; }
+.aw-bar i { display: block; height: 100%; width: 45%; border-radius: inherit; background: linear-gradient(90deg, var(--pv), #6f6bea); transition: width 1.4s cubic-bezier(.3,.8,.3,1); }
+.aw-pct { color: var(--mu); font-size: .85em; } .aw-pct b { color: var(--tx); font-variant-numeric: tabular-nums; }
+.aw-appt p { color: var(--mu); font-size: .9em; }
+.aw-btn { margin-top: auto; align-self: start; padding: .5em 1em; border-radius: 2em; background: var(--nv); color: #fff; font-weight: 600; font-size: .85em; transition: background .3s, transform .2s; }
+.aw-btn.ok { background: var(--gr); }
+.aw-btn.press { transform: scale(.93); }
+.aw-card ul { list-style: none; padding: 0; margin: .2em 0 0; display: grid; gap: .45em; }
+.aw-todo li { display: flex; gap: .6em; align-items: center; font-size: .9em; }
+.aw-todo li::before { content: ""; width: 1.15em; height: 1.15em; border-radius: .35em; border: .12em solid #cfcdf0; flex: none; transition: background .3s, border-color .3s; }
+.aw-todo li.done { color: var(--mu); text-decoration: line-through; text-decoration-color: #cfcdf0; }
+.aw-todo li.done::before { background: var(--gr) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3.5 8.5 3 3 6-7' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 80% no-repeat; border-color: var(--gr); }
+.aw-lab li { display: grid; grid-template-columns: 1fr auto 4.6em; gap: .6em; align-items: center; font-size: .9em; }
+.aw-lab li span { font-variant-numeric: tabular-nums; font-weight: 600; }
+.aw-lab em { font-style: normal; font-size: .82em; font-weight: 600; text-align: center; padding: .2em 0; border-radius: 1em; }
+.aw-lab em.ok { background: rgba(38,186,150,.14); color: #148a6d; }
+.aw-lab em.lo { background: rgba(243,197,141,.35); color: #9a5a12; }
+.aw-toast {
+  position: absolute; right: 1.6em; bottom: 1.4em; display: flex; gap: .5em; align-items: center;
+  background: var(--nv); color: #fff; font-size: .85em; font-weight: 500; padding: .7em 1em; border-radius: .8em;
+  box-shadow: 0 .8em 2em -.6em rgba(21,19,92,.6); opacity: 0; transform: translateY(.8em); transition: opacity .4s, transform .5s cubic-bezier(.3,1.5,.5,1);
+}
+.aw-toast::before { content: ""; width: .6em; height: .6em; border-radius: 50%; background: var(--gr); }
+.aw-toast.show { opacity: 1; transform: none; }
+@container (max-width: 440px) {
+  .aw-in { grid-template-columns: 1fr; aspect-ratio: auto; font-size: 3.4cqi; }
+  .aw-side { display: none; }
+  .aw-grid { grid-template-columns: 1fr; }
+  .aw-main { padding-bottom: 4.2em; }
+}
+
+/* Evenwise phone: real screenshots from the app's example data */
+.ewp {
+  width: min(240px, 76%); aspect-ratio: 300 / 620; border-radius: 44px; padding: 10px;
+  background: #1b2131; box-shadow: inset 0 0 0 1.5px #39415a, 0 50px 90px -40px rgba(0,0,0,.85);
+  transform: rotate(3deg); transition: transform .8s cubic-bezier(.2,.8,.2,1);
+}
+.card:hover .ewp { transform: rotate(0deg) translateY(-6px); }
+.ewp-screen { position: relative; height: 100%; border-radius: 34px; overflow: hidden; background: #0d1424; }
+.ewp-screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; transition: opacity .7s ease; }
+.ewp-screen img.on { opacity: 1; }
+.ewp-fig { justify-items: center; }
+.ewp-dots { display: flex; gap: 6px; }
+.ewp-dots i { width: 6px; height: 6px; border-radius: 3px; background: var(--line-strong); transition: width .4s, background .4s; }
+.ewp-dots i.on { width: 18px; background: var(--p); }
+
+/* Renderdrift video */
+.vid { margin: 0; width: 100%; display: grid; gap: 12px; }
+.browser video { width: 100%; height: auto; aspect-ratio: 16 / 10; display: block; background: #f7f7f9; object-fit: cover; }
+.vid figcaption { color: var(--mute); font-size: .86rem; text-align: center; }
+
+/* more projects */
+.more { margin-top: 96px; }
+.more-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 28px; }
+.more-head h3 { font-family: var(--display); font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 720; letter-spacing: -0.03em; text-transform: uppercase; font-variation-settings: "wdth" 84; }
+.minis { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 720px) { .minis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1040px) { .minis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.mini {
+  display: grid; gap: 12px; align-content: start; grid-template-rows: auto auto 1fr auto;
+  padding: 24px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line);
+  text-decoration: none; transition: transform .35s cubic-bezier(.2,.8,.2,1), border-color .3s;
+}
+a.mini:hover { transform: translateY(-4px); border-color: var(--line-strong); }
+.mini-top { display: flex; justify-content: space-between; gap: 12px; }
+.mini-top .label { font-size: 11px; }
+.mini-top .gh { font-family: var(--mono); font-size: 11px; color: var(--brass); white-space: nowrap; }
+.mini-top .priv { font-family: var(--mono); font-size: 11px; color: var(--mute); white-space: nowrap; }
+.mini h4 { margin: 0; font-family: var(--display); font-size: 22px; font-weight: 650; letter-spacing: -0.015em; line-height: 1.1; }
+.mini p { color: var(--fg-2); font-size: 14.5px; }
+.mini .stack { font-family: var(--mono); font-size: 11px; color: var(--mute); letter-spacing: .04em; }
+
+/* ---------- About ---------- */
+.about { display: grid; gap: 56px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 980px) { .about { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } }
+.about-big {
+  font-family: var(--display); font-size: clamp(2.2rem, 5.4vw, 4.4rem); line-height: .96; letter-spacing: -0.035em;
+  font-weight: 760; text-transform: uppercase; font-variation-settings: "wdth" 80, "opsz" 96;
+}
+.about-big .soft { color: var(--mute); }
+.about-text { display: grid; gap: 18px; color: var(--fg-2); font-size: 17px; margin-top: 32px; max-width: 60ch; }
+.about-text strong { color: var(--fg); font-weight: 600; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 40px; border-top: 1px solid var(--line); padding-top: 24px; }
+.stat b { display: block; font-family: var(--display); font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+.stat span { display: block; margin-top: 8px; font-size: 13px; color: var(--mute); }
+.stack-groups { display: grid; gap: 0; border-top: 1px solid var(--line); align-content: start; }
+.sg { padding-block: 20px; border-bottom: 1px solid var(--line); display: grid; gap: 10px; }
+.sg h4 { margin: 0; font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--brass); }
+.sg p { color: var(--fg-2); font-size: 15px; }
+
+/* ---------- Experience ---------- */
+.xp { border-top: 1px solid var(--line); }
+.job {
+  display: grid; gap: 10px 40px; grid-template-columns: minmax(0, 1fr);
+  padding-block: 32px; border-bottom: 1px solid var(--line);
+}
+@media (min-width: 900px) { .job { grid-template-columns: 220px minmax(0, 1fr) minmax(0, 1.2fr); } }
+.job .when { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); padding-top: 6px; }
+.job .when.now { color: var(--ok); }
+.job h3 { font-family: var(--display); font-size: 26px; font-weight: 680; letter-spacing: -0.02em; line-height: 1.1; }
+.job .where { margin-top: 4px; font-size: 14px; color: var(--mute); }
+.job .role { margin-top: 10px; font-weight: 500; }
+.job .ticks li { font-size: 15px; }
+.job .ticks li::before { background: var(--brass); }
+.job .ticks a { color: var(--fg); text-decoration-color: var(--brass); text-underline-offset: 3px; }
+.edu { margin-top: 48px; display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 720px) { .edu { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.edu > div { padding: 24px; border-radius: 18px; border: 1px solid var(--line); display: grid; gap: 6px; }
+.edu b { font-family: var(--display); font-size: 20px; font-weight: 650; letter-spacing: -0.01em; }
+.edu span { color: var(--fg-2); font-size: 15px; }
+
+/* ---------- FAQ ---------- */
+.faq { border-top: 1px solid var(--line); max-width: 880px; }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary {
+  list-style: none; cursor: pointer; padding: 24px 44px 24px 0; position: relative;
+  font-family: var(--display); font-size: clamp(1.15rem, 2.4vw, 1.45rem); font-weight: 600; letter-spacing: -0.01em;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: ""; position: absolute; right: 6px; top: 50%; width: 14px; height: 14px; translate: 0 -50%;
+  background: linear-gradient(var(--brass), var(--brass)) center / 100% 2px no-repeat, linear-gradient(var(--brass), var(--brass)) center / 2px 100% no-repeat;
+  transition: transform .35s cubic-bezier(.2,.8,.2,1);
+}
+.faq details[open] summary::after { transform: rotate(135deg); }
+.faq details p { padding-bottom: 24px; color: var(--fg-2); max-width: 64ch; }
+
+/* ---------- Contact ---------- */
+.contact {
+  margin-top: 140px; padding-block: 96px 64px; border-top: 1px solid var(--line);
+  position: relative; overflow: hidden; isolation: isolate;
+}
+.contact .hero-glow { top: 30%; opacity: .8; }
+.contact-title {
+  font-family: var(--display); font-size: clamp(3.6rem, 15vw, 13rem); line-height: .82; letter-spacing: -0.045em;
+  font-weight: 780; text-transform: uppercase; font-variation-settings: "wdth" 78, "opsz" 96;
+}
+.contact-title .thin { font-weight: 220; font-variation-settings: "wdth" 75, "opsz" 96; }
+.contact-grid { margin-top: 56px; display: grid; gap: 40px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .contact-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.contact-grid > p { color: var(--fg-2); font-size: 18px; max-width: 44ch; }
+.mail {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+  padding: 18px 18px 18px 22px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line);
+}
+.mail a { flex: 1; min-width: 0; font-family: var(--display); font-size: clamp(1.1rem, 2.6vw, 1.5rem); font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+.mail button { height: 40px; padding: 0 16px; font-size: 14px; }
+.socials { margin-top: 16px; display: grid; gap: 0; border-top: 1px solid var(--line); }
+.socials a {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 4px;
+  border-bottom: 1px solid var(--line); text-decoration: none; transition: padding .3s, color .3s;
+}
+.socials a:hover { padding-left: 12px; color: var(--brass); }
+.socials a span:first-child { display: flex; align-items: center; gap: 12px; font-weight: 500; }
+.socials a small { font-family: var(--mono); font-size: 12px; color: var(--mute); }
+.socials svg { width: 18px; height: 18px; }
+footer.foot { padding-block: 28px; border-top: 1px solid var(--line); }
+footer.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: 13px; color: var(--mute); }
+
+/* ---------- Reveal ---------- */
+.rv { transition: opacity .9s cubic-bezier(.2,.8,.2,1), transform .9s cubic-bezier(.2,.8,.2,1); transition-delay: var(--d, 0ms); }
+.rv.is-pre { opacity: 0; transform: translateY(28px); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  html { scroll-behavior: auto; }
+  .marquee-row { animation: none; }
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-gh" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.83v1.5h.06c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.14v5.92h-4v-5.25c0-1.25-.02-2.86-1.74-2.86-1.75 0-2.01 1.36-2.01 2.77v5.34h-4v-11Z"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-nm" viewBox="0 0 24 24"><path fill="currentColor" d="M11 2h2v2h-2zM9 5h6v2H9zM10 8h4l1.2 11h-6.4zM4 20h16v2H4zM15.5 5.5 22 4v2l-6.5 1z"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="mono-mark" href="#top" aria-label="Mayda Morales, inicio"><b>MM</b><span>Mayda Morales</span></a>
+    <nav class="nav-links" aria-label="Secciones">
+      <a href="#servicios">Servicios</a>
+      <a href="#precios">Precios</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#experiencia">Experiencia</a>
+    </nav>
+    <div class="nav-tools">
+      <button class="icon-btn" id="theme" type="button" aria-label="Cambiar tema claro u oscuro">
+        <svg class="theme-moon"><use href="#i-moon"/></svg><svg class="theme-sun"><use href="#i-sun"/></svg>
+      </button>
+      <a class="icon-btn hide-sm" href="https://www.linkedin.com/in/mmviera03/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#i-in"/></svg></a>
+      <a class="icon-btn hide-sm" href="https://github.com/maydamv" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#i-gh"/></svg></a>
+      <a class="btn btn--solid" href="#contacto">Hablemos</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="hero-glow" id="glow" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="hero-top">
+        <span class="label"><span class="dot"></span>Full-stack &amp; AI engineer · Barcelona · ES / EN</span>
+        <span class="status"><i></i>Aceptando proyectos</span>
+      </div>
+
+      <h1 class="name is-intro" id="name" aria-label="Mayda Morales Viera">
+        <span class="ch" style="--i:0" aria-hidden="true">M</span><span class="ch" style="--i:1" aria-hidden="true">a</span><span class="ch" style="--i:2" aria-hidden="true">y</span><span class="ch" style="--i:3" aria-hidden="true">d</span><span class="ch" style="--i:4" aria-hidden="true">a</span>
+      </h1>
+      <div class="name-sub">
+        <span class="label">Morales Viera</span>
+        <span class="label">Apps · Software · <em>Agentes de IA</em></span>
+      </div>
+
+      <div class="hero-body">
+        <p class="lede">Construyo
+          <span class="rotator" id="rotator" aria-live="off">
+            <span class="is-on">apps móviles</span>
+            <span>páginas web</span>
+            <span>agentes de IA</span>
+            <span>software a medida</span>
+            <span>paneles de datos</span>
+          </span>
+          que funcionan de verdad.
+        </p>
+        <div class="hero-side">
+          <p>Creo apps, webs y herramientas con IA para empresas. Me encargo de todo, de la idea al lanzamiento, y te lo explico sin tecnicismos.</p>
+          <div class="hero-cta">
+            <a class="btn btn--solid" href="#contacto">Cuéntame tu proyecto <span class="arrow">→</span></a>
+            <a class="btn" href="#proyectos">Ver mi trabajo</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="marquee" aria-label="He trabajado con">
+        <span class="label">He trabajado con</span>
+        <div class="marquee-track">
+          <div class="marquee-row">
+            <span>MediQuo</span><span>Harbour.Space</span><span>AWARE Clinic</span><span>Ladetec</span><span>Pinkzebra</span><span>North Meridian</span>
+            <span aria-hidden="true">MediQuo</span><span aria-hidden="true">Harbour.Space</span><span aria-hidden="true">AWARE Clinic</span><span aria-hidden="true">Ladetec</span><span aria-hidden="true">Pinkzebra</span><span aria-hidden="true">North Meridian</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="block" id="servicios">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="label"><span class="dot"></span>Qué puedo hacer</span>
+        <h2 class="sec-title">De la idea <span class="thin">al producto</span><br>en tus manos</h2>
+        <p class="sec-intro">Una sola persona para todo tu proyecto, de principio a fin.</p>
+      </div>
+
+      <div class="caps">
+        <article class="cap rv">
+          <div class="cap-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 5.5h3M11 18.5h2"/></svg></div>
+          <h3>Apps móviles</h3>
+          <p>Apps para iPhone y Android, publicadas en las tiendas.</p>
+          <span class="proof">Ejemplos: <b>Ritual</b> · <b>Evenwise</b> · <b>Forja</b></span>
+        </article>
+        <article class="cap rv" style="--d:80ms">
+          <div class="cap-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="2.5" y="4" width="19" height="15" rx="2.5"/><path d="M2.5 8.5h19M6 6.3h.01M8.5 6.3h.01"/></svg></div>
+          <h3>Webs y plataformas</h3>
+          <p>Webs, tiendas online, reservas, pagos y áreas de clientes.</p>
+          <span class="proof">Ejemplos: <b>Portal AWARE</b> · <b>mediQuo Clinics</b></span>
+        </article>
+        <article class="cap rv" style="--d:160ms">
+          <div class="cap-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M8 10h.01M16 10h.01"/><rect x="4" y="6" width="16" height="11" rx="4"/><path d="M9 14c1.8 1 4.2 1 6 0M7 17l-2 4M17 17l2 4"/></svg></div>
+          <h3>Agentes de IA</h3>
+          <p>Asistentes que atienden a tus clientes por WhatsApp y tareas repetitivas que se hacen solas.</p>
+          <span class="proof">Lo hago con <b>North Meridian</b></span>
+        </article>
+        <article class="cap rv">
+          <div class="cap-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M6 16l4-5 3 3 5-7"/><circle cx="18" cy="7" r="1.6"/></svg></div>
+          <h3>Datos y predicciones</h3>
+          <p>Modelos que anticipan ventas, bajas de clientes o demanda, explicados con claridad.</p>
+          <span class="proof">Ejemplos: <b>bajas de clientes</b> · <b>energía solar</b></span>
+        </article>
+        <article class="cap rv" style="--d:80ms">
+          <div class="cap-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></div>
+          <h3>Software a medida</h3>
+          <p>Herramientas internas y conexiones entre los programas que ya usas.</p>
+          <span class="proof">Ejemplo: <b>Pinkzebra</b></span>
+        </article>
+        <article class="cap rv" style="--d:160ms">
+          <div class="cap-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <h3>Rescate y calidad</h3>
+          <p>Reviso y arreglo apps o webs que fallan, y vigilo que no se vuelvan a romper.</p>
+          <span class="proof">Ejemplo: <b>Renderdrift</b></span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="block" id="precios">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="label"><span class="dot"></span>Paquetes y precios</span>
+        <h2 class="sec-title">Precio cerrado, <span class="thin">antes de empezar</span></h2>
+        <p class="sec-intro">La primera llamada es gratis. Después recibes el precio y las fechas por escrito.</p>
+      </div>
+
+      <div class="prices">
+        <article class="price rv">
+          <div>
+            <span class="price-kind">Web</span>
+            <h3>Landing o web de empresa</h3>
+            <div class="price-meta"><span class="from">Desde</span><span class="amount">1.200 €</span><span class="time">1 semana</span></div>
+          </div>
+          <div class="price-body">
+            <p>Una web rápida que aparece en Google y te trae clientes. Los textos los cambias tú.</p>
+            <div class="chips"><span class="chip">Diseño propio</span><span class="chip">Google</span><span class="chip">Formulario</span></div>
+            <a class="link" href="#contacto">Pedir presupuesto <span class="arrow">→</span></a>
+          </div>
+        </article>
+        <article class="price rv">
+          <div>
+            <span class="price-kind">Plataforma</span>
+            <h3>Web con reservas o pagos</h3>
+            <div class="price-meta"><span class="from">Desde</span><span class="amount">3.900 €</span><span class="time">2 semanas</span></div>
+          </div>
+          <div class="price-body">
+            <p>Tus clientes reservan, pagan y tienen su área privada. Tú lo gestionas todo desde un panel.</p>
+            <div class="chips"><span class="chip">Reservas</span><span class="chip">Pagos</span><span class="chip">Panel de gestión</span></div>
+            <a class="link" href="#contacto">Pedir presupuesto <span class="arrow">→</span></a>
+          </div>
+        </article>
+        <article class="price rv">
+          <div>
+            <span class="price-kind">Móvil</span>
+            <h3>App para iPhone y Android</h3>
+            <div class="price-meta"><span class="from">Desde</span><span class="amount">4.900 €</span><span class="time">4 semanas</span></div>
+          </div>
+          <div class="price-body">
+            <p>Tu app en App Store y Google Play, con avisos y widgets. Me ocupo también de publicarla.</p>
+            <div class="chips"><span class="chip">iPhone + Android</span><span class="chip">Avisos</span><span class="chip">Publicación</span></div>
+            <a class="link" href="#contacto">Pedir presupuesto <span class="arrow">→</span></a>
+          </div>
+        </article>
+        <article class="price rv">
+          <div>
+            <span class="price-kind">Inteligencia artificial</span>
+            <h3>Agente de IA o automatización</h3>
+            <div class="price-meta"><span class="from">Desde</span><span class="amount">2.900 €</span><span class="time">2 semanas</span></div>
+          </div>
+          <div class="price-body">
+            <p>Un asistente que atiende a tus clientes por WhatsApp, o tareas que se hacen solas, como pasar facturas a tu programa.</p>
+            <div class="chips"><span class="chip">WhatsApp</span><span class="chip">Documentos</span><span class="chip">Facturas</span></div>
+            <a class="link" href="#contacto">Pedir presupuesto <span class="arrow">→</span></a>
+          </div>
+        </article>
+        <article class="price rv">
+          <div>
+            <span class="price-kind">Diagnóstico</span>
+            <h3>Revisión de tu app o web</h3>
+            <div class="price-meta"><span class="from">Precio cerrado</span><span class="amount">450 €</span><span class="time">1 semana</span></div>
+          </div>
+          <div class="price-body">
+            <p>¿Tu app o web falla? Te digo qué está mal, qué arreglar primero y cuánto cuesta.</p>
+            <div class="chips"><span class="chip">Informe claro</span><span class="chip">Seguridad</span><span class="chip">Plan de acción</span></div>
+            <a class="link" href="#contacto">Reservar revisión <span class="arrow">→</span></a>
+          </div>
+        </article>
+      </div>
+      <div class="price-foot rv">
+        <span><b>Mantenimiento</b> desde 390 €/mes, o 45 €/hora para trabajos sueltos.</span>
+        <span>Precios sin IVA.</span>
+      </div>
+
+      <ol class="steps">
+        <li class="step rv"><span class="n">01</span><h3>Llamada gratis</h3><p>30 minutos para ver qué necesitas.</p></li>
+        <li class="step rv" style="--d:80ms"><span class="n">02</span><h3>Propuesta cerrada</h3><p>Precio y fechas por escrito en 48 horas.</p></li>
+        <li class="step rv" style="--d:160ms"><span class="n">03</span><h3>Demo semanal</h3><p>Cada semana pruebas lo que llevo hecho.</p></li>
+        <li class="step rv" style="--d:240ms"><span class="n">04</span><h3>Lanzamiento</h3><p>Lo publico y arreglo cualquier fallo gratis durante 30 días.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="block" id="proyectos">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="label"><span class="dot"></span>Proyectos</span>
+        <h2 class="sec-title">Cosas que he <span class="thin">construido</span><br>y lanzado</h2>
+        <p class="sec-intro">Productos propios y trabajos para clientes, todos en uso.</p>
+      </div>
+
+      <div class="deck" id="deck">
+        <!-- Ritual -->
+        <article class="card" style="--k:0; --p:#c9a46a">
+          <div class="card-text">
+            <div class="card-top">
+              <a class="badge" href="https://ritualhabits.pages.dev/" target="_blank" rel="noopener"><i></i>Web en vivo <svg width="12" height="12"><use href="#i-ext"/></svg></a>
+              <span class="count">01 / 06</span>
+            </div>
+            <span class="eyebrow">Mi app · Android e iPhone · 2026</span>
+            <h3><img src="assets/ritual-icon-s.png" alt="" width="48" height="48">Ritual</h3>
+            <p>Una app de hábitos que usas desde la pantalla de inicio: tocas un círculo y el día queda marcado.</p>
+            <ul class="ticks">
+              <li>Para Android e iPhone</li>
+              <li>Web en 7 idiomas</li>
+              <li>Sin cuentas ni anuncios</li>
+            </ul>
+            <div class="chips"><span class="chip">Kotlin</span><span class="chip">SwiftUI</span><span class="chip">Widgets</span></div>
+            <div class="card-links"><a class="link" href="https://ritualhabits.pages.dev/" target="_blank" rel="noopener">Visitar ritualhabits.pages.dev <span class="arrow">↗</span></a></div>
+          </div>
+          <div class="card-media">
+            <div class="browser">
+              <div class="browser-bar"><i></i><i></i><i></i><span>ritualhabits.pages.dev</span></div>
+              <img src="assets/ritual-site.jpg" alt="Portada de la web de Ritual: «Marcar el día sin abrir la app», con el widget de hábitos del día" loading="lazy" width="1600" height="1000">
+            </div>
+          </div>
+        </article>
+
+        <!-- AWARE patient portal -->
+        <article class="card flip" style="--k:1; --p:#8f8cf0">
+          <div class="card-text">
+            <div class="card-top">
+              <a class="badge" href="https://portal.aware.mx/" target="_blank" rel="noopener"><i></i>Web en vivo <svg width="12" height="12"><use href="#i-ext"/></svg></a>
+              <span class="count">02 / 06</span>
+            </div>
+            <span class="eyebrow">Cliente · AWARE Clinic · México · 2025</span>
+            <h3>Portal de pacientes</h3>
+            <p>Los pacientes de la clínica crean su cuenta, piden cita con su médico y consultan su historial, con la seguridad que exige un dato de salud.</p>
+            <ul class="ticks">
+              <li>Citas conectadas a la agenda de cada médico</li>
+              <li>Historial clínico protegido (normativa HIPAA)</li>
+              <li>Hecho desde cero y en uso hoy</li>
+            </ul>
+            <div class="chips"><span class="chip">Nuxt</span><span class="chip">Tailwind</span><span class="chip">Salud</span></div>
+            <div class="card-links"><a class="link" href="https://portal.aware.mx/" target="_blank" rel="noopener">Visitar portal.aware.mx <span class="arrow">↗</span></a></div>
+          </div>
+          <div class="card-media">
+            <figure class="vid">
+              <div class="browser">
+                <div class="browser-bar"><i></i><i></i><i></i><span>Aware* · mi panel</span></div>
+                <div class="aw" id="aw" role="img" aria-label="Recreación del panel del paciente de AWARE: meta de salud al 45 %, próxima cita para confirmar, objetivos de la semana y resultados de laboratorio">
+                  <div class="aw-in">
+                    <aside class="aw-side">
+                      <b class="aw-logo">Aware<sup>*</sup></b>
+                      <nav><span class="on">Inicio</span><span>Mis citas</span><span>Antecedentes</span><span>Recetas</span><span>Nutrición</span><span>Laboratorio</span></nav>
+                      <span class="aw-lock"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="7" width="10" height="7" rx="2"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>Datos cifrados</span>
+                    </aside>
+                    <div class="aw-main">
+                      <div class="aw-top"><div><small>Jueves, 17 de julio</small><b>Hola, Lucía</b></div><span class="aw-av">LG</span></div>
+                      <div class="aw-grid">
+                        <section class="aw-card aw-goal"><small>Tu meta principal</small><b>Dormir mejor</b><div class="aw-bar"><i id="awbar"></i></div><span class="aw-pct"><b id="awpct">45%</b> completado</span></section>
+                        <section class="aw-card aw-appt"><small>Próxima cita</small><b>Consulta general</b><p>17 jul · 10:00 · Dra. Ruiz</p><span class="aw-btn" id="awbtn">Confirmar</span></section>
+                        <section class="aw-card aw-todo"><small>Objetivos de la semana</small><ul><li class="done">Caminar 30 minutos</li><li class="done">Beber 2 litros de agua</li><li class="done">Cenar antes de las 21:00</li></ul></section>
+                        <section class="aw-card aw-lab"><small>Laboratorio</small><ul><li>Glucosa<span>92</span><em class="ok">Normal</em></li><li>Colesterol<span>182</span><em class="ok">Normal</em></li><li>Vitamina D<span>24</span><em class="lo">Baja</em></li></ul></section>
+                      </div>
+                    </div>
+                    <div class="aw-toast" id="awtoast">Cita confirmada · te avisamos el día antes</div>
+                  </div>
+                </div>
+              </div>
+              <figcaption>Recreación del panel: el paciente ve sus citas, su meta de salud y sus análisis.</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- Evenwise -->
+        <article class="card" style="--k:2; --p:#a9b8e6">
+          <div class="card-text">
+            <div class="card-top">
+              <a class="badge" href="https://evenwise.bellbolt.com/es/" target="_blank" rel="noopener"><i></i>Web en vivo <svg width="12" height="12"><use href="#i-ext"/></svg></a>
+              <span class="count">03 / 06</span>
+            </div>
+            <span class="eyebrow">Participé en su creación · iPhone, Mac y Android · 2026</span>
+            <h3>Evenwise</h3>
+            <p>Una app para llevar tus cuentas: haces una foto al ticket de la compra y la app lo reparte por categorías, para que tu presupuesto cuadre al céntimo.</p>
+            <ul class="ticks">
+              <li>Tus datos se quedan cifrados en tu móvil, sin cuenta ni rastreo</li>
+              <li>Web en 4 idiomas, con lista de espera para el lanzamiento</li>
+              <li>Mi parte: los avisos de fin de día y de presupuesto, en las tres plataformas</li>
+            </ul>
+            <div class="chips"><span class="chip">Swift</span><span class="chip">Kotlin</span><span class="chip">React</span></div>
+            <div class="card-links"><a class="link" href="https://evenwise.bellbolt.com/es/" target="_blank" rel="noopener">Visitar evenwise.bellbolt.com <span class="arrow">↗</span></a></div>
+          </div>
+          <div class="card-media">
+            <figure class="vid ewp-fig">
+              <div class="ewp" id="ewp">
+                <div class="ewp-screen">
+                  <img class="on" src="assets/evenwise-app-1.jpg" alt="Evenwise en el iPhone: patrimonio neto de 12.285,36 € con su gráfica de los últimos 12 meses" loading="lazy" width="552" height="1200">
+                  <img src="assets/evenwise-app-2.jpg" alt="Evenwise en el iPhone: lo gastado este mes frente a lo típico a estas alturas" loading="lazy" width="552" height="1200">
+                  <img src="assets/evenwise-app-3.jpg" alt="Evenwise en el iPhone: informe de a dónde ha ido el dinero, por categorías, en un gráfico circular" loading="lazy" width="552" height="1200">
+                </div>
+              </div>
+              <div class="ewp-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+              <figcaption>Capturas de la app en el iPhone, con sus datos de ejemplo.</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- Forja -->
+        <article class="card flip" style="--k:3; --p:#ff6b2c">
+          <div class="card-text">
+            <div class="card-top">
+              <span class="badge badge--soft"><i></i>Beta privada</span>
+              <span class="count">04 / 06</span>
+            </div>
+            <span class="eyebrow">Mi app · iPhone y Android · 2026</span>
+            <h3><img src="assets/forja-icon-s.png" alt="" width="48" height="48">Forja</h3>
+            <p>Una app para apuntar tus entrenos del gimnasio y ver cómo progresas.</p>
+            <ul class="ticks">
+              <li>Más de 800 ejercicios explicados</li>
+              <li>Descanso en la pantalla bloqueada</li>
+              <li>Gráficas de progreso y récords</li>
+            </ul>
+            <div class="chips"><span class="chip">React Native</span><span class="chip">Expo</span><span class="chip">Animaciones</span></div>
+            <div class="card-links"><a class="link" href="#contacto">Pedir acceso a la beta <span class="arrow">→</span></a></div>
+          </div>
+          <div class="card-media">
+            <div class="phone" aria-label="Pantalla de Forja durante un entreno: series de press de banca que se van marcando y la cuenta atrás del descanso" role="img">
+              <div class="screen">
+                <div class="island" id="island"><span class="ring"></span><span id="islandT">1:30</span></div>
+                <div class="f-head"><div><small>Entreno en curso</small><br><b>Empuje · Día A</b></div><span class="f-clock" id="fclock">24:17</span></div>
+                <div class="f-ex">
+                  <div class="f-ex-title">Press de banca <span>8–12 reps</span></div>
+                  <div class="f-row h"><span>Serie</span><span>Anterior</span><span>kg</span><span>Reps</span><span></span></div>
+                  <div class="f-row" data-set><span class="prev">1</span><span class="prev">80×10</span><span class="cell">80</span><span class="cell">10</span><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="#1a0b03" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L19 7"/></svg></span></div>
+                  <div class="f-row" data-set><span class="prev">2</span><span class="prev">80×9</span><span class="cell">80</span><span class="cell">10</span><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="#1a0b03" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L19 7"/></svg></span></div>
+                  <div class="f-row" data-set><span class="prev">3</span><span class="prev">80×8</span><span class="cell">82,5</span><span class="cell">9</span><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="#1a0b03" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L19 7"/></svg></span></div>
+                </div>
+                <div class="f-ex">
+                  <div class="f-ex-title">Press militar <span>3 × 10</span></div>
+                  <div class="f-row" data-set><span class="prev">1</span><span class="prev">40×10</span><span class="cell">42,5</span><span class="cell">10</span><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="#1a0b03" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L19 7"/></svg></span></div>
+                </div>
+                <div class="f-pr" id="fpr">★ Nuevo récord · 82,5 kg</div>
+                <div class="f-rest">
+                  <svg viewBox="0 0 44 44"><circle class="trk" cx="22" cy="22" r="18" fill="none" stroke-width="4"/><circle class="arc" id="farc" cx="22" cy="22" r="18" fill="none" stroke-width="4" stroke-dasharray="113.1" stroke-dashoffset="0"/></svg>
+                  <div><small>Descanso</small><b id="frest">1:30</b></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- North Meridian -->
+        <article class="card" style="--k:4; --p:#b08a4f">
+          <div class="card-text">
+            <div class="card-top">
+              <a class="badge" href="https://north-meridian.dev/" target="_blank" rel="noopener"><i></i>Web en vivo <svg width="12" height="12"><use href="#i-ext"/></svg></a>
+              <span class="count">05 / 06</span>
+            </div>
+            <span class="eyebrow">Mi empresa · Barcelona · 2026</span>
+            <h3><span class="cap-ico" style="width:48px;height:48px;border-radius:12px;background:var(--fg);color:var(--bg)"><svg viewBox="0 0 24 24" style="width:26px;height:26px"><use href="#i-nm"/></svg></span>North Meridian</h3>
+            <p>Mi empresa de automatización con IA para pymes, cofundada con Samuel Suárez. Quitamos a tu equipo el trabajo repetitivo.</p>
+            <ul class="ticks">
+              <li>Asistentes de WhatsApp que atienden a tus clientes</li>
+              <li>Facturas que llegan solas a tu programa de gestión</li>
+              <li>Diagnóstico en 2 semanas con precio cerrado</li>
+            </ul>
+            <div class="chips"><span class="chip">Next.js</span><span class="chip">Agentes de IA</span><span class="chip">Automatización</span></div>
+            <div class="card-links"><a class="link" href="https://north-meridian.dev/" target="_blank" rel="noopener">Visitar north-meridian.dev <span class="arrow">↗</span></a></div>
+          </div>
+          <div class="card-media">
+            <div class="browser">
+              <div class="browser-bar"><i></i><i></i><i></i><span>north-meridian.dev</span></div>
+              <img src="assets/nm-site.jpg" alt="Portada de North Meridian: «Stop moving data. Move your business.» con la ilustración isométrica del faro" loading="lazy" width="1600" height="1000">
+            </div>
+          </div>
+        </article>
+
+        <!-- Renderdrift -->
+        <article class="card flip" style="--k:5; --p:#ff4f9a">
+          <div class="card-text">
+            <div class="card-top">
+              <span class="badge badge--soft"><i></i>Demo bajo petición</span>
+              <span class="count">06 / 06</span>
+            </div>
+            <span class="eyebrow">Servicio propio · 2026</span>
+            <h3>Renderdrift</h3>
+            <p>Revisa tu web después de cada cambio y te avisa si algo se ve roto, antes que tus clientes.</p>
+            <ul class="ticks">
+              <li>Compara cada página en ordenador, tablet y móvil</li>
+              <li>Detectó 6 de 6 errores de prueba, sin falsas alarmas</li>
+              <li>Avisa por Slack o Telegram</li>
+            </ul>
+            <div class="chips"><span class="chip">Playwright</span><span class="chip">PostgreSQL</span><span class="chip">React</span></div>
+            <div class="card-links"><a class="link" href="#contacto">Pedir una demo <span class="arrow">→</span></a></div>
+          </div>
+          <div class="card-media">
+            <figure class="vid">
+              <div class="browser">
+                <div class="browser-bar"><i></i><i></i><i></i><span>Renderdrift · revisión</span></div>
+                <video id="rdvid" src="assets/renderdrift-demo.mp4" poster="assets/renderdrift-poster.jpg" muted loop playsinline preload="metadata" width="1600" height="1000" aria-label="Grabación de Renderdrift: compara la página de precios aprobada con la nueva, marca en rojo el botón que se movió y el cambio se rechaza"></video>
+              </div>
+              <figcaption>Vídeo real: compara la web buena con la nueva, marca en rojo lo que cambió y se rechaza con un clic.</figcaption>
+            </figure>
+          </div>
+        </article>
+      </div>
+
+      <div class="more">
+        <div class="more-head rv">
+          <h3>Proyectos con datos e IA</h3>
+          <a class="link" href="https://github.com/maydamv" target="_blank" rel="noopener">Todo en GitHub <span class="arrow">↗</span></a>
+        </div>
+        <div class="minis">
+          <a class="mini rv" href="https://github.com/maydamv/customer-churn-prediction" target="_blank" rel="noopener">
+            <div class="mini-top"><span class="label">Predicción</span><span class="gh">GitHub ↗</span></div>
+            <h4>¿Qué clientes se van a ir?</h4>
+            <p>Avisa de los clientes con riesgo de darse de baja para retenerlos a tiempo. Detecta a 8 de cada 10.</p>
+            <span class="stack">Python · Machine learning</span>
+          </a>
+          <a class="mini rv" style="--d:80ms" href="https://github.com/maydamv/fraudguard-data-architecture" target="_blank" rel="noopener">
+            <div class="mini-top"><span class="label">Pagos</span><span class="gh">GitHub ↗</span></div>
+            <h4>Fraude detectado al instante</h4>
+            <p>Diseño para revisar más de 50 millones de pagos al día y bloquear los sospechosos en menos de 0,2 segundos.</p>
+            <span class="stack">Arquitectura de datos</span>
+          </a>
+          <div class="mini rv" style="--d:160ms">
+            <div class="mini-top"><span class="label">Energía · Tesis</span><span class="priv">UCLV 2025</span></div>
+            <h4>Cuánta energía darán los paneles solares</h4>
+            <p>Un modelo de IA que prevé la producción de 7 parques solares, un 15 % más preciso que los habituales.</p>
+            <span class="stack">Deep learning</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="block" id="sobre-mi">
+    <div class="wrap about">
+      <div class="rv">
+        <span class="label"><span class="dot"></span>Sobre mí</span>
+        <h2 class="about-big" style="margin-top:18px">Convierto ideas en software <span class="soft">que la gente usa cada día.</span></h2>
+        <div class="about-text">
+          <p>Soy Mayda, ingeniera de software y de IA en Barcelona. Construyo productos completos: lo que ves en pantalla y todo lo que funciona por detrás.</p>
+          <p>Trabajo en la plataforma de telemedicina de <strong>MediQuo</strong>, dirijo <strong>North Meridian</strong> y estudio un máster en Data Science.</p>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>4+</b><span>años creando software</span></div>
+          <div class="stat"><b>5</b><span>productos propios</span></div>
+          <div class="stat"><b>ES·EN</b><span>idiomas de trabajo</span></div>
+        </div>
+      </div>
+      <div class="stack-groups rv" style="--d:120ms">
+        <div class="sg"><h4>Web</h4><p>React, TypeScript, Next.js, Vue, Nuxt, Tailwind</p></div>
+        <div class="sg"><h4>Servidor y bases de datos</h4><p>Node.js, Laravel, Python, PostgreSQL, Redis</p></div>
+        <div class="sg"><h4>Móvil</h4><p>React Native, SwiftUI, Kotlin</p></div>
+        <div class="sg"><h4>IA y datos</h4><p>Agentes con LLMs, MCP, Claude Code, scikit-learn, TensorFlow</p></div>
+        <div class="sg"><h4>Despliegue</h4><p>Docker, Kubernetes, Cloudflare, Terraform</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="block" id="experiencia">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="label"><span class="dot"></span>Experiencia</span>
+        <h2 class="sec-title">Mi <span class="thin">recorrido</span></h2>
+        <p class="sec-intro">Salud, educación y comercio electrónico.</p>
+      </div>
+      <div class="xp">
+        <article class="job rv">
+          <span class="when now">2026 — Hoy</span>
+          <div><h3>North Meridian</h3><p class="where">Barcelona · Cofundadora</p></div>
+          <ul class="ticks"><li>Automatización con IA para pymes</li></ul>
+        </article>
+        <article class="job rv">
+          <span class="when now">May 2026 — Hoy</span>
+          <div><h3>MediQuo</h3><p class="where">Telemedicina · Full Stack Developer</p></div>
+          <ul class="ticks">
+            <li>Construyo la plataforma de videoconsulta para clínicas y ayudé a lanzar su <a href="https://portal.mediquo.com" target="_blank" rel="noopener">nuevo portal</a></li>
+            <li>Mantengo el sistema de diseño que comparten todos sus productos</li>
+          </ul>
+        </article>
+        <article class="job rv">
+          <span class="when">Ago 2025 — Ago 2026</span>
+          <div><h3>Harbour.Space University</h3><p class="where">Barcelona · Full Stack Developer</p></div>
+          <ul class="ticks">
+            <li>Desarrollé las webs de la universidad, incluida <a href="https://harbour.space" target="_blank" rel="noopener">harbour.space</a>, y herramientas para sus departamentos</li>
+          </ul>
+        </article>
+        <article class="job rv">
+          <span class="when">Mar 2025 — Jun 2025</span>
+          <div><h3>AWARE Clinic</h3><p class="where">Vía BYT Digital Agency · Freelance</p></div>
+          <ul class="ticks">
+            <li>Construí desde cero su <a href="https://portal.aware.mx" target="_blank" rel="noopener">portal de pacientes</a>, con citas e historial clínico</li>
+          </ul>
+        </article>
+        <article class="job rv">
+          <span class="when">Oct 2024 — Mar 2025</span>
+          <div><h3>Ladetec</h3><p class="where">Frontend Developer y Team Lead</p></div>
+          <ul class="ticks">
+            <li>Construí Pinkzebra, una tienda online con varios vendedores y compras por suscripción</li>
+            <li>Dirigí al equipo de frontend</li>
+          </ul>
+        </article>
+      </div>
+      <div class="edu">
+        <div class="rv"><span class="label">En curso</span><b>Máster en Data Science</b><span>Harbour.Space University, Barcelona</span></div>
+        <div class="rv" style="--d:80ms"><span class="label">2020 — 2025</span><b>Grado en Ciencias de la Computación</b><span>Universidad Central «Marta Abreu» de Las Villas, Cuba</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="block" id="faq">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="label"><span class="dot"></span>Preguntas frecuentes</span>
+        <h2 class="sec-title">Antes de <span class="thin">que preguntes</span></h2>
+      </div>
+      <div class="faq rv">
+        <details><summary>¿Necesito saber de tecnología?</summary><p>No. Te lo explico todo con palabras normales. Tú decides qué necesitas; yo me ocupo del resto.</p></details>
+        <details><summary>¿De quién es la app o la web?</summary><p>Tuya. Al terminar te doy todos los accesos.</p></details>
+        <details><summary>¿Cómo se paga?</summary><p>Por partes, según lo acordado en la propuesta antes de empezar.</p></details>
+        <details><summary>¿Puedes arreglar algo que hizo otra persona?</summary><p>Sí. Empiezo con una revisión y te digo qué hay que arreglar y cuánto cuesta.</p></details>
+        <details><summary>¿Qué pasa después del lanzamiento?</summary><p>Arreglo cualquier fallo gratis durante 30 días. Después puedes seguir con mantenimiento mensual o por horas.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contacto">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="wrap">
+      <span class="label"><span class="dot"></span>Contacto</span>
+      <h2 class="contact-title" style="margin-top:20px">Hablemos<span class="thin">.</span></h2>
+      <div class="contact-grid">
+        <p>Cuéntame qué necesitas y para cuándo. Respondo en español o en inglés.</p>
+        <div>
+          <div class="mail">
+            <a href="mailto:mayda.morales.dev@gmail.com" id="mail">mayda.morales.dev@gmail.com</a>
+            <button class="btn" type="button" id="copy">Copiar</button>
+          </div>
+          <div class="socials">
+            <a href="https://www.linkedin.com/in/mmviera03/" target="_blank" rel="noopener"><span><svg><use href="#i-in"/></svg>LinkedIn</span><small>in/mmviera03 ↗</small></a>
+            <a href="https://github.com/maydamv" target="_blank" rel="noopener"><span><svg><use href="#i-gh"/></svg>GitHub</span><small>@maydamv ↗</small></a>
+            <a href="https://north-meridian.dev/" target="_blank" rel="noopener"><span><svg><use href="#i-nm"/></svg>North Meridian</span><small>north-meridian.dev ↗</small></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Mayda Morales Viera</span>
+    <span>Hecho a mano en Barcelona</span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const root = document.documentElement;
+
+  /* theme toggle */
+  try { const t = localStorage.getItem('mm-theme'); if (t) root.dataset.theme = t; } catch (e) {}
+  document.getElementById('theme').addEventListener('click', () => {
+    const isDark = root.dataset.theme ? root.dataset.theme === 'dark' : !matchMedia('(prefers-color-scheme: light)').matches;
+    root.dataset.theme = isDark ? 'light' : 'dark';
+    try { localStorage.setItem('mm-theme', root.dataset.theme); } catch (e) {}
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* nav border */
+  const nav = document.getElementById('nav');
+  const onNav = () => nav.classList.toggle('is-scrolled', scrollY > 8);
+  addEventListener('scroll', onNav, { passive: true }); onNav();
+
+  /* hero name: intro morph, then letters respond to the pointer */
+  const name = document.getElementById('name');
+  const chars = [...name.querySelectorAll('.ch')];
+  const glow = document.getElementById('glow');
+  const endIntro = () => name.classList.remove('is-intro');
+  if (reduce) endIntro(); else setTimeout(endIntro, 1400 + chars.length * 90 + 200);
+  if (!reduce && matchMedia('(pointer: fine)').matches) {
+    const hero = document.querySelector('.hero');
+    hero.addEventListener('pointermove', (e) => {
+      const r = hero.getBoundingClientRect();
+      glow.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.08}px, ${(e.clientY - r.top - r.height / 2) * 0.08}px)`;
+      if (name.classList.contains('is-intro')) return;
+      for (const c of chars) {
+        const b = c.getBoundingClientRect();
+        const d = Math.hypot(e.clientX - (b.left + b.width / 2), e.clientY - (b.top + b.height / 2));
+        const t = Math.max(0, 1 - d / 420);
+        c.style.setProperty('--g', String(Math.round(420 + t * 380)));
+        c.style.setProperty('--w', String(Math.round(80 + t * 20)));
+      }
+    });
+    hero.addEventListener('pointerleave', () => {
+      glow.style.transform = '';
+      for (const c of chars) { c.style.removeProperty('--g'); c.style.removeProperty('--w'); }
+    });
+  }
+
+  /* rotating word */
+  const words = [...document.querySelectorAll('#rotator > span')];
+  let wi = 0;
+  if (!reduce) setInterval(() => {
+    const cur = words[wi], next = words[(wi + 1) % words.length];
+    cur.classList.add('is-out'); cur.classList.remove('is-on');
+    next.classList.remove('is-out'); next.classList.add('is-on');
+    setTimeout(() => cur.classList.remove('is-out'), 750);
+    wi = (wi + 1) % words.length;
+  }, 2400);
+
+  /* reveal: only things below the first screen start hidden, so the page is complete at rest */
+  const rvs = [...document.querySelectorAll('.rv')];
+  if (!reduce && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => {
+      for (const e of es) if (e.isIntersecting) { e.target.classList.remove('is-pre'); io.unobserve(e.target); }
+    }, { rootMargin: '0px 0px -8% 0px' });
+    for (const el of rvs) {
+      if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('is-pre'); io.observe(el); }
+    }
+  }
+
+  /* product deck: earlier cards sink back as the next one slides over */
+  const cards = [...document.querySelectorAll('#deck .card')];
+  const wide = matchMedia('(min-width: 980px) and (min-height: 760px)');
+  let ticking = false;
+  const deck = () => {
+    ticking = false;
+    cards.forEach((c, i) => {
+      const next = cards[i + 1];
+      if (!next || !wide.matches || reduce) { c.style.transform = ''; c.style.filter = ''; return; }
+      const top = c.getBoundingClientRect().top;
+      const nTop = next.getBoundingClientRect().top;
+      const p = Math.min(1, Math.max(0, 1 - (nTop - top) / innerHeight));
+      c.style.transform = `scale(${1 - p * 0.05})`;
+      c.style.filter = `brightness(${1 - p * 0.35})`;
+    });
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(deck); } }, { passive: true });
+  addEventListener('resize', deck); deck();
+
+  /* only run demo loops while they are on screen */
+  const whenVisible = (el, start) => {
+    let timer = null;
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !timer) timer = start();
+      else if (!e.isIntersecting && timer) { clearInterval(timer); timer = null; }
+    }).observe(el);
+  };
+
+  /* AWARE: goal fills, weekly goals get ticked, the appointment is confirmed */
+  const aw = document.getElementById('aw');
+  const awBar = document.getElementById('awbar'), awPct = document.getElementById('awpct');
+  const awBtn = document.getElementById('awbtn'), awToast = document.getElementById('awtoast');
+  const awTodos = [...aw.querySelectorAll('.aw-todo li')];
+  const awCycle = () => {
+    awBar.style.transition = 'none'; awBar.style.width = '12%'; awPct.textContent = '12%';
+    awTodos.forEach((t) => t.classList.remove('done'));
+    awBtn.classList.remove('ok'); awBtn.textContent = 'Confirmar'; awToast.classList.remove('show');
+    void awBar.offsetWidth; awBar.style.transition = '';
+    setTimeout(() => {
+      awBar.style.width = '45%';
+      const t0 = performance.now();
+      const count = (t) => { const k = Math.min(1, (t - t0) / 1400); awPct.textContent = Math.round(12 + 33 * (1 - Math.pow(1 - k, 3))) + '%'; if (k < 1) requestAnimationFrame(count); };
+      requestAnimationFrame(count);
+    }, 400);
+    awTodos.forEach((t, i) => setTimeout(() => t.classList.add('done'), 1900 + i * 650));
+    setTimeout(() => awBtn.classList.add('press'), 4200);
+    setTimeout(() => { awBtn.classList.remove('press'); awBtn.classList.add('ok'); awBtn.textContent = 'Confirmada ✓'; awToast.classList.add('show'); }, 4450);
+    setTimeout(() => awToast.classList.remove('show'), 6900);
+  };
+  if (reduce) { awBtn.classList.add('ok'); awBtn.textContent = 'Confirmada ✓'; }
+  else whenVisible(aw, () => { awCycle(); return setInterval(awCycle, 8000); });
+
+  /* Evenwise: the phone shows its three screens in turn */
+  const ewShots = [...document.querySelectorAll('#ewp img')];
+  const ewDots = [...document.querySelectorAll('.ewp-dots i')];
+  let ewAt = 0;
+  if (!reduce) whenVisible(document.getElementById('ewp'), () => setInterval(() => {
+    ewAt = (ewAt + 1) % ewShots.length;
+    ewShots.forEach((im, i) => im.classList.toggle('on', i === ewAt));
+    ewDots.forEach((d, i) => d.classList.toggle('on', i === ewAt));
+  }, 3200));
+
+  /* Forja: sets get ticked, rest counts down, a record pops */
+  const phone = document.querySelector('.phone');
+  const sets = [...phone.querySelectorAll('[data-set]')];
+  const arc = document.getElementById('farc'), rest = document.getElementById('frest'), isl = document.getElementById('islandT');
+  const pr = document.getElementById('fpr'), clock = document.getElementById('fclock');
+  const C = 113.1; let step = 0, secs = 90, elapsed = 24 * 60 + 17;
+  const fmt = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  if (reduce) { sets.forEach((s) => s.classList.add('done')); }
+  else whenVisible(phone, () => setInterval(() => {
+    step++; elapsed++;
+    clock.textContent = fmt(elapsed);
+    secs = Math.max(0, secs - 6);
+    arc.style.strokeDashoffset = String(C * (1 - secs / 90));
+    rest.textContent = isl.textContent = fmt(secs);
+    if (step % 4 === 0) {
+      const n = sets.findIndex((s) => !s.classList.contains('done'));
+      if (n === -1) { sets.forEach((s) => s.classList.remove('done')); pr.classList.remove('show'); }
+      else { sets[n].classList.add('done'); if (n === 2) pr.classList.add('show'); if (n === 3) pr.classList.remove('show'); }
+      secs = 90;
+    }
+  }, 700));
+
+  /* Renderdrift: play the recording only while it is on screen */
+  const vid = document.getElementById('rdvid');
+  if (reduce || !('IntersectionObserver' in window)) vid.controls = true;
+  else new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) vid.play().catch(() => { vid.controls = true; });
+    else vid.pause();
+  }, { threshold: 0.35 }).observe(vid);
+
+  /* copy email */
+  const copy = document.getElementById('copy');
+  copy.addEventListener('click', async () => {
+    const text = document.getElementById('mail').textContent.trim();
+    try { await navigator.clipboard.writeText(text); copy.textContent = 'Copiado'; }
+    catch (e) {
+      const r = document.createRange(); r.selectNodeContents(document.getElementById('mail'));
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r); copy.textContent = 'Seleccionado';
+    }
+    setTimeout(() => (copy.textContent = 'Copiar'), 1800);
+  });
+})();
+</script>
+
+</body>
+</html>
