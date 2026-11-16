@@ -166,6 +166,7 @@ a:hover > .arrow, .link:hover .arrow { transform: translateX(4px); }
   font-variation-settings: "wdth" 80; font-weight: 750; font-size: 15px;
 }
 .mono-mark span { font-weight: 500; color: var(--fg-2); font-family: var(--body); font-size: 14px; }
+.mono-mark-photo { width: 38px; height: 38px; border-radius: 12px; object-fit: cover; object-position: 50% 16%; border: 1px solid var(--line-strong); }
 .nav-links { display: none; gap: 28px; }
 .nav-links a { text-decoration: none; font-size: 14px; color: var(--fg-2); transition: color .2s; }
 .nav-links a:hover { color: var(--fg); }
@@ -191,7 +192,7 @@ a:hover > .arrow, .link:hover .arrow { transform: translateX(4px); }
 }
 
 /* ---------- Hero ---------- */
-.hero { position: relative; padding-block: 56px 40px; isolation: isolate; overflow-x: clip; }
+.hero { position: relative; padding-block: 24px 40px; isolation: isolate; overflow-x: clip; }
 .hero-glow {
   position: absolute; z-index: -1; left: 50%; top: 42%;
   width: min(900px, 120vw); aspect-ratio: 1.6; max-width: none;
@@ -220,7 +221,7 @@ a:hover > .arrow, .link:hover .arrow { transform: translateX(4px); }
 .name {
   margin-top: 28px;
   font-family: var(--display);
-  font-size: clamp(5.4rem, 25vw, 21rem);
+  font-size: clamp(3.4rem, 13vw, 13rem);
   line-height: .86;
   letter-spacing: -0.045em;
   display: flex;
@@ -271,6 +272,31 @@ a:hover > .arrow, .link:hover .arrow { transform: translateX(4px); }
 .hero-side { display: grid; gap: 24px; }
 .hero-side p { color: var(--fg-2); max-width: 46ch; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero-portrait {
+  position: relative; isolation: isolate;
+  width: 100%; max-width: 300px; margin: 0 0 6px auto;
+}
+.hero-portrait::before {
+  content: ""; position: absolute; inset: 16px -16px -16px 16px;
+  border: 1px solid var(--brass); border-radius: 18px; z-index: -1;
+}
+.hero-portrait img {
+  display: block; width: 100%; height: auto;
+  aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 18%;
+  border-radius: 18px; border: 1px solid var(--line);
+}
+@media (max-width: 899px) {
+  .hero-portrait { max-width: 240px; margin-inline: 0; }
+}
+.hero-main { margin-top: 22px; display: grid; gap: 36px; grid-template-columns: minmax(0, 1fr); align-items: center; }
+.hero-lead { display: grid; gap: 24px; align-content: center; min-width: 0; }
+.hero-lead .name, .hero-lead .name-sub { margin-top: 0; }
+.hero-lead .lede { margin: 0; }
+.hero-intro { color: var(--fg-2); max-width: 46ch; }
+@media (min-width: 900px) {
+  .hero-main { grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.82fr); gap: 54px; }
+  .hero-main .hero-portrait { margin: 0 auto; max-width: 320px; }
+}
 
 /* client marquee */
 .marquee {
@@ -720,10 +746,10 @@ footer.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-betwe
 
 <header class="nav" id="nav">
   <div class="wrap">
-    <a class="mono-mark" href="#top" aria-label="Mayda Morales, inicio"><b>MM</b><span>Mayda Morales</span></a>
+    <a class="mono-mark" href="#top" aria-label="Mayda Morales, inicio"><img class="mono-mark-photo" src="assets/mayda.webp" alt="" width="38" height="38"><span>Mayda Morales</span></a>
     <nav class="nav-links" aria-label="Secciones">
       <a href="#servicios">Servicios</a>
-      <a href="#precios">Precios</a>
+      <!-- Precios ocultos por ahora: <a href="#precios">Precios</a> -->
       <a href="#proyectos">Proyectos</a>
       <a href="#sobre-mi">Sobre mí</a>
       <a href="#experiencia">Experiencia</a>
@@ -750,32 +776,33 @@ footer.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-betwe
         <span class="status"><i></i>Aceptando proyectos</span>
       </div>
 
-      <h1 class="name is-intro" id="name" aria-label="Mayda Morales Viera">
-        <span class="ch" style="--i:0" aria-hidden="true">M</span><span class="ch" style="--i:1" aria-hidden="true">a</span><span class="ch" style="--i:2" aria-hidden="true">y</span><span class="ch" style="--i:3" aria-hidden="true">d</span><span class="ch" style="--i:4" aria-hidden="true">a</span>
-      </h1>
-      <div class="name-sub">
-        <span class="label">Morales Viera</span>
-        <span class="label">Apps · Software · <em>Agentes de IA</em></span>
-      </div>
-
-      <div class="hero-body">
-        <p class="lede">Construyo
-          <span class="rotator" id="rotator" aria-live="off">
-            <span class="is-on">apps móviles</span>
-            <span>páginas web</span>
-            <span>agentes de IA</span>
-            <span>software a medida</span>
-            <span>paneles de datos</span>
-          </span>
-          que funcionan de verdad.
-        </p>
-        <div class="hero-side">
-          <p>Creo apps, webs y herramientas con IA para empresas. Me encargo de todo, de la idea al lanzamiento, y te lo explico sin tecnicismos.</p>
+      <div class="hero-main">
+        <div class="hero-lead">
+          <h1 class="name is-intro" id="name" aria-label="Mayda Morales Viera">
+            <span class="ch" style="--i:0" aria-hidden="true">M</span><span class="ch" style="--i:1" aria-hidden="true">a</span><span class="ch" style="--i:2" aria-hidden="true">y</span><span class="ch" style="--i:3" aria-hidden="true">d</span><span class="ch" style="--i:4" aria-hidden="true">a</span>
+          </h1>
+          <div class="name-sub">
+            <span class="label">Apps · Software · <em>Agentes de IA</em></span>
+          </div>
+          <p class="lede">Construyo
+            <span class="rotator" id="rotator" aria-live="off">
+              <span class="is-on">apps móviles</span>
+              <span>páginas web</span>
+              <span>agentes de IA</span>
+              <span>software a medida</span>
+              <span>paneles de datos</span>
+            </span>
+            que funcionan de verdad.
+          </p>
+          <p class="hero-intro">Creo apps, webs y herramientas con IA para empresas. Me encargo de todo, de la idea al lanzamiento, y te lo explico sin tecnicismos.</p>
           <div class="hero-cta">
             <a class="btn btn--solid" href="#contacto">Cuéntame tu proyecto <span class="arrow">→</span></a>
             <a class="btn" href="#proyectos">Ver mi trabajo</a>
           </div>
         </div>
+        <figure class="hero-portrait rv">
+          <img src="assets/mayda.webp" alt="Retrato de Mayda Morales Viera" width="880" height="1100" fetchpriority="high">
+        </figure>
       </div>
 
       <div class="marquee" aria-label="He trabajado con">
@@ -840,7 +867,8 @@ footer.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-betwe
     </div>
   </section>
 
-  <!-- PRICING -->
+  <!-- PRICING: seccion oculta temporalmente (precios ocultos por ahora). Para volver a mostrarla, quita la linea de apertura de comentario de debajo y la de cierre que hay tras el cierre de section mas abajo. -->
+  <!--
   <section class="block" id="precios">
     <div class="wrap">
       <div class="sec-head rv">
@@ -924,6 +952,7 @@ footer.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-betwe
       </ol>
     </div>
   </section>
+  -->
 
   <!-- PRODUCTS -->
   <section class="block" id="proyectos">
