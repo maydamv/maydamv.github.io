@@ -4,11 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%2316140f%22/%3E%3Ctext x=%2232%22 y=%2242%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 font-size=%2226%22 text-anchor=%22middle%22 fill=%22%23f3ede3%22%3EMM%3C/text%3E%3C/svg%3E">
-<meta property="og:title" content="Mayda Morales Viera">
-<meta property="og:description" content="Ingeniera full-stack y de IA en Barcelona. Apps móviles, webs, software a medida y agentes de IA.">
-<style>body{margin:0}[hidden]{display:none!important}</style>
-<title>Mayda Morales Viera</title>
-<meta name="description" content="Mayda Morales Viera, ingeniera full-stack y de IA en Barcelona. Apps móviles, software a medida, plataformas web y agentes de IA.">
+<meta property="og:title" content="Mayda Morales Viera · Full Stack &amp; AI Engineer">
+<meta property="og:type" content="profile">
+<meta property="og:description" content="Mayda Morales Viera, Full Stack &amp; AI Engineer en Barcelona. Telemedicina en mediQuo, agentes de IA, servidores MCP, apps móviles y plataformas web.">
+<style>body{margin:0}[hidden]{display:none!important}.i18n-wait body{visibility:hidden}</style>
+<script>
+/* language: ?lang= wins, then the saved choice, then the browser's list of languages; English for anyone else */
+(function(){var l='es';try{var q=new URLSearchParams(location.search).get('lang'),s=localStorage.getItem('mm-lang');if(q==='es'||q==='en')l=q;else if(s==='es'||s==='en')l=s;else{l='en';var a=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en'];for(var i=0;i<a.length;i++){var b=String(a[i]).toLowerCase().split('-')[0];if(b==='es'||b==='ca'||b==='gl'||b==='eu'){l='es';break}if(b==='en'){l='en';break}}}}catch(e){}var d=document.documentElement;d.lang=l;if(l!=='es')d.classList.add('i18n-wait')})();
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Mayda Morales Viera","jobTitle":"Full Stack & AI Engineer","worksFor":{"@type":"Organization","name":"MediQuo"},"address":{"@type":"PostalAddress","addressLocality":"Barcelona","addressCountry":"ES"},"knowsLanguage":["es","en"],"sameAs":["https://www.linkedin.com/in/mmviera03/","https://github.com/maydamv"]}
+</script>
+<title>Mayda Morales Viera · Full Stack &amp; AI Engineer</title>
+<meta name="description" content="Mayda Morales Viera, Full Stack &amp; AI Engineer en Barcelona. Telemedicina en mediQuo, agentes de IA, servidores MCP, apps móviles y plataformas web.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap">
@@ -16,6 +24,7 @@
 /* Layout: one 1200px column; editorial rows for services and prices, a deck of sticky product cards, a timeline. Dark ink first, bone paper for light. */
 @property --w { syntax: "<number>"; inherits: false; initial-value: 100; }
 @property --g { syntax: "<number>"; inherits: false; initial-value: 760; }
+@property --a { syntax: "<color>"; inherits: true; initial-value: #6d8dff; }
 
 :root {
   --bg: #0e0d0b;
@@ -733,6 +742,323 @@ footer.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-betwe
   html { scroll-behavior: auto; }
   .marquee-row { animation: none; }
 }
+
+/* ---------- Language switch ---------- */
+.lang { display: inline-flex; height: 40px; padding: 3px; gap: 2px; border-radius: 999px; border: 1px solid var(--line-strong); }
+.lang button {
+  border: 0; background: transparent; color: var(--mute); cursor: pointer;
+  font: 500 12px/1 var(--mono); letter-spacing: .08em; padding: 0 10px; border-radius: 999px;
+  transition: background .2s, color .2s;
+}
+.lang button:hover { color: var(--fg); }
+.lang button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+
+/* ---------- Hero role ---------- */
+.hero-role {
+  display: inline-flex; align-items: center; gap: 10px; padding: 5px 14px 5px 5px;
+  border-radius: 999px; border: 1px solid var(--line-strong);
+  font: 500 12px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--fg-2);
+}
+.hero-role b { background: var(--brass); color: var(--brass-ink); padding: 7px 11px; border-radius: 999px; font-weight: 600; }
+.name-sub { align-items: center; }
+
+/* ---------- mediQuo showcase ---------- */
+.mq { margin-bottom: 110px; scroll-margin-top: calc(var(--nav-h) + 16px); }
+.mq-head { display: grid; gap: 16px 56px; align-items: end; margin-bottom: 28px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .mq-head { grid-template-columns: auto minmax(0, 1fr); } }
+.mq-head h3 {
+  margin-top: 10px; font-family: var(--display); font-size: clamp(2.6rem, 6.4vw, 4.6rem); font-weight: 760; line-height: .92;
+  letter-spacing: -0.035em; font-variation-settings: "wdth" 84, "opsz" 96;
+}
+.mq-head h3 .thin { font-weight: 260; font-variation-settings: "wdth" 76, "opsz" 96; }
+.mq-head p { color: var(--fg-2); max-width: 58ch; font-size: 17px; }
+.mq-show {
+  --a: #6d8dff;
+  display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr);
+  padding: clamp(14px, 3vw, 32px); border-radius: 28px; border: 1px solid var(--line);
+  background: radial-gradient(110% 80% at 100% 0%, color-mix(in srgb, var(--a) 11%, transparent), transparent 60%), var(--surface);
+  box-shadow: var(--shadow);
+  transition: --a .6s;
+}
+@media (min-width: 1040px) { .mq-show { grid-template-columns: 280px minmax(0, 1fr); gap: 32px; } }
+.mq-tabs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-inline: -4px; padding: 2px 4px 4px; scroll-snap-type: x proximity; }
+.mq-tabs::-webkit-scrollbar { display: none; }
+@media (min-width: 1040px) { .mq-tabs { flex-direction: column; overflow: visible; margin: 0; padding: 0; } }
+.mq-tabs button {
+  flex: none; position: relative; overflow: hidden; scroll-snap-align: start;
+  display: grid; gap: 4px; text-align: left; padding: 12px 14px; border-radius: 14px;
+  border: 1px solid var(--line); background: transparent; color: var(--fg-2); cursor: pointer; font: inherit;
+  transition: background .25s, border-color .25s, color .25s, transform .25s cubic-bezier(.2,.8,.2,1);
+}
+.mq-tabs button:hover { border-color: var(--line-strong); color: var(--fg); }
+.mq-tabs button[aria-selected="true"] { background: var(--surface-2); border-color: var(--line-strong); color: var(--fg); }
+@media (min-width: 1040px) { .mq-tabs button[aria-selected="true"] { transform: translateX(6px); } }
+.mq-tabs button::after {
+  content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: 100%;
+  background: var(--t); transform: scaleX(0); transform-origin: left;
+}
+.mq-show.is-auto .mq-tabs button[aria-selected="true"]::after { animation: mq-prog 8s linear forwards; }
+@keyframes mq-prog { to { transform: scaleX(1); } }
+.mq-id { font: 500 11px/1 var(--mono); letter-spacing: .1em; color: var(--mute); display: flex; align-items: center; gap: 8px; }
+.mq-id::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--t); opacity: .45; transition: opacity .25s; }
+.mq-tabs button[aria-selected="true"] .mq-id::before { opacity: 1; }
+.mq-tabs b { font-family: var(--display); font-size: 17px; font-weight: 620; letter-spacing: -0.01em; line-height: 1.15; white-space: nowrap; }
+.mq-tabs small { font-size: 12.5px; color: var(--mute); display: none; }
+@media (min-width: 1040px) { .mq-tabs b { white-space: normal; } .mq-tabs small { display: block; } }
+.mq-stage { min-width: 0; }
+.mq-panel { --p: var(--a); display: grid; gap: 28px; }
+.mq-frame {
+  border-radius: 14px; overflow: hidden; background: #1a1815;
+  border: 1px solid rgba(255,255,255,.08); box-shadow: 0 40px 80px -40px rgba(0,0,0,.8);
+}
+.mq-info { display: grid; gap: 20px 44px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .mq-info { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.mq-info .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: color-mix(in srgb, var(--a) var(--p-ink, 100%), var(--fg)); }
+.mq-info h4 {
+  margin: 10px 0 14px; font-family: var(--display); font-size: clamp(1.8rem, 3.4vw, 2.6rem); font-weight: 740; line-height: 1;
+  letter-spacing: -0.03em; font-variation-settings: "wdth" 88, "opsz" 96;
+}
+.mq-info p { color: var(--fg-2); }
+.mq-side { display: grid; gap: 18px; align-content: start; }
+.mq-side .link { border-color: var(--a); }
+
+/* mock screens: drawn with container units so they scale with the frame */
+.mqs { container-type: inline-size; background: #f3f5fa; }
+.mqs-in {
+  --ink: #17203a; --mu: #677089; --ln: #e2e6ef;
+  --ok: #18865a; --ok-s: #ddf3e8; --warn: #a8540a; --warn-s: #fdecd8; --bad: #b8323f; --bad-s: #fbe3e5;
+  --acc: color-mix(in oklab, var(--a) 72%, #0c1433); --acc-s: color-mix(in srgb, var(--a) 15%, #fff);
+  aspect-ratio: 16 / 10; position: relative; overflow: hidden; text-align: left;
+  font: 1.72cqi/1.35 var(--body); color: var(--ink);
+}
+.mqs-in small { font-size: .74em; }
+.m-k { color: var(--mu); font-size: .74em; text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+.m-card { background: #fff; border-radius: 1em; padding: .9em 1em; box-shadow: 0 .3em 1.2em -.7em rgba(23,32,58,.32); display: flex; flex-direction: column; gap: .35em; min-width: 0; }
+.m-card > b { font-size: 1.08em; }
+.m-card > p { color: var(--mu); font-size: .88em; }
+.m-btn { align-self: start; padding: .5em 1em; border-radius: 2em; background: var(--acc); color: #fff; font-weight: 600; font-size: .82em; white-space: nowrap; }
+.m-ghost { background: transparent; color: var(--acc); box-shadow: inset 0 0 0 .11em color-mix(in srgb, var(--acc) 55%, #fff); }
+.m-bar { height: .6em; border-radius: 1em; background: var(--acc-s); overflow: hidden; }
+.m-bar i { display: block; height: 100%; width: var(--v, 80%); border-radius: inherit; background: var(--acc); }
+.b { font-style: normal; font-size: .78em; font-weight: 600; padding: .22em .7em; border-radius: 1em; background: #eceff5; color: var(--mu); white-space: nowrap; display: inline-block; }
+.b.ok { background: var(--ok-s); color: var(--ok); } .b.warn { background: var(--warn-s); color: var(--warn); } .b.bad { background: var(--bad-s); color: var(--bad); }
+.m-input { border: .1em solid var(--ln); border-radius: .6em; padding: .5em .7em; background: #fff; font-size: .88em; }
+
+/* MQ-01 patient portal */
+.m-portal { display: grid; grid-template-columns: 21% 1fr; }
+.m-side { background: #fff; border-right: .1em solid var(--ln); padding: 1.4em 1em; display: flex; flex-direction: column; gap: 1.4em; }
+.m-logo { font: 700 1.3em/1 var(--display); color: var(--acc); letter-spacing: -0.02em; }
+.m-side nav { display: grid; gap: .3em; }
+.m-side nav span { padding: .5em .75em; border-radius: .7em; font-size: .9em; color: var(--mu); }
+.m-side nav span.on { background: var(--acc-s); color: var(--acc); font-weight: 600; }
+.m-main { padding: 1.3em 1.5em; display: flex; flex-direction: column; gap: 1em; min-width: 0; }
+.m-top { display: flex; justify-content: space-between; align-items: center; }
+.m-top small { display: block; color: var(--mu); }
+.m-top b { font: 700 1.55em/1.1 var(--display); letter-spacing: -0.02em; }
+.m-av { width: 2.4em; height: 2.4em; border-radius: 50%; background: var(--acc-s); color: var(--acc); display: grid; place-items: center; font-weight: 700; font-size: .85em; }
+.m-grid { flex: 1; display: grid; grid-template-columns: 1.25fr 1fr; grid-template-rows: 1fr 1fr; gap: .85em; min-height: 0; }
+.m-next { grid-row: span 2; }
+.m-pre { margin-top: .6em; padding: .8em; border-radius: .8em; background: var(--acc-s); display: grid; grid-template-columns: 1fr auto; gap: .5em; align-items: center; }
+.m-pre .m-bar { grid-column: 1 / -1; background: #fff; }
+.m-pre span { font-weight: 600; font-size: .88em; }
+.m-pre em { font-style: normal; font-weight: 700; color: var(--acc); font-size: .88em; }
+.m-next .m-btn { margin-top: auto; }
+.m-video { display: flex; gap: .5em; align-items: center; color: var(--mu); font-size: .85em; }
+.m-video::before { content: ""; width: .6em; height: .6em; border-radius: 50%; background: var(--ok); }
+.m-weight svg { width: 100%; height: 3.2em; margin-top: auto; overflow: visible; }
+.m-line { fill: none; stroke: var(--acc); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.m-area { fill: var(--acc-s); stroke: none; }
+.m-down { font-style: normal; color: var(--ok); font-size: .8em; margin-left: .3em; }
+.m-valid { height: .5em; border-radius: 1em; background: var(--ok-s); overflow: hidden; margin-top: auto; }
+.m-valid i { display: block; height: 100%; width: 40%; background: var(--ok); border-radius: inherit; }
+
+/* MQ-02 nutrition tool */
+.m-nutri { display: grid; grid-template-columns: 34% 1fr; }
+.m-ed { background: #fff; border-right: .1em solid var(--ln); padding: 1.3em 1.1em; display: flex; flex-direction: column; gap: .9em; }
+.m-ed > b { font: 700 1.3em/1.1 var(--display); letter-spacing: -0.02em; }
+.m-steps { display: grid; gap: .25em; }
+.m-steps li { display: flex; align-items: center; gap: .6em; padding: .42em .6em; border-radius: .6em; font-size: .9em; color: var(--mu); }
+.m-steps li::before { content: ""; width: 1.1em; height: 1.1em; border-radius: 50%; border: .12em solid var(--ln); flex: none; }
+.m-steps li.ok { color: var(--ink); }
+.m-steps li.ok::before { border-color: var(--ok); background: var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3.5 8.5 3 3 6-7' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 75% no-repeat; }
+.m-steps li.cur { background: var(--acc-s); color: var(--acc); font-weight: 600; }
+.m-steps li.cur::before { border-color: var(--acc); }
+.m-ed .m-btn { margin-top: auto; }
+.m-ed .m-ghost { margin-top: 0; }
+.m-pdf { padding: 1.3em 1.5em; display: flex; }
+.m-page { flex: 1; background: #fff; border-radius: .5em; box-shadow: 0 .6em 2em -1em rgba(23,32,58,.4); padding: 1.2em 1.3em; display: flex; flex-direction: column; gap: .8em; min-width: 0; }
+.m-page-head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: .15em solid var(--acc); padding-bottom: .5em; }
+.m-page-head b { font: 700 1.25em/1 var(--display); color: var(--acc); }
+.m-page-head span { color: var(--mu); font-size: .8em; }
+.m-tbl { flex: 1; display: grid; grid-template-columns: 5.6em repeat(5, minmax(0, 1fr)); grid-template-rows: auto repeat(3, 1fr); gap: .35em; }
+.m-tbl > span { font-size: .74em; font-weight: 700; color: var(--mu); text-transform: uppercase; letter-spacing: .04em; align-self: center; }
+.m-tbl > span.d { text-align: center; }
+.m-c { border-radius: .45em; background: var(--acc-s); padding: .5em; display: flex; flex-direction: column; gap: .35em; justify-content: center; }
+.m-c i { display: block; height: .38em; border-radius: 1em; background: color-mix(in srgb, var(--acc) 40%, #fff); width: 90%; }
+.m-c i + i { width: 60%; }
+.m-c:nth-of-type(3n) i { width: 75%; } .m-c:nth-of-type(3n) i + i { width: 45%; }
+.m-c:nth-of-type(4n) i + i { width: 80%; }
+.m-page-foot { display: flex; justify-content: space-between; color: var(--mu); font-size: .74em; }
+
+/* MQ-03 pre-consultation */
+.m-prec { display: grid; grid-template-columns: 1.15fr .85fr; gap: 1.4em; padding: 1.6em 2em; align-items: center; font-size: 1.95cqi; }
+.m-form { background: #fff; border-radius: 1em; padding: 1.1em 1.2em; box-shadow: 0 .3em 1.2em -.7em rgba(23,32,58,.32); display: flex; flex-direction: column; gap: .9em; }
+.m-form-top { display: grid; gap: .35em; }
+.m-form-top > b { font: 700 1.25em/1.1 var(--display); letter-spacing: -0.02em; }
+.m-count { color: var(--mu); font-size: .78em; }
+.m-q { display: grid; gap: .5em; padding-top: .8em; border-top: .1em solid var(--ln); }
+.m-q-h { display: flex; justify-content: space-between; gap: .5em; align-items: baseline; font-weight: 600; font-size: .95em; }
+.m-req { font-style: normal; font-size: .7em; font-weight: 600; color: var(--acc); text-transform: uppercase; letter-spacing: .05em; white-space: nowrap; }
+.m-opts { display: flex; gap: .5em; }
+.m-opts span { padding: .4em 1.1em; border-radius: 2em; border: .1em solid var(--ln); font-size: .85em; }
+.m-opts span.on { background: var(--acc); border-color: var(--acc); color: #fff; font-weight: 600; }
+.m-drop { border: .12em dashed color-mix(in srgb, var(--acc) 40%, #fff); border-radius: .7em; padding: .6em; display: flex; }
+.m-file { display: flex; align-items: center; gap: .5em; background: var(--acc-s); color: var(--acc); padding: .4em .8em; border-radius: .5em; font-size: .82em; font-weight: 600; }
+.m-file::before { content: ""; width: .8em; height: 1em; border-radius: .15em; background: var(--acc); }
+.m-form .m-btn { align-self: stretch; text-align: center; }
+.m-pro { background: #fff; border-radius: 1em; padding: 1.1em 1.2em; box-shadow: 0 .3em 1.2em -.7em rgba(23,32,58,.32); display: flex; flex-direction: column; gap: .6em; border-top: .3em solid var(--ok); }
+.m-pro > b { font-size: 1.05em; }
+.m-pro ul { display: grid; gap: .45em; }
+.m-pro li { font-size: .85em; color: var(--mu); padding-left: 1em; position: relative; }
+.m-pro li::before { content: ""; position: absolute; left: 0; top: .55em; width: .45em; height: .45em; border-radius: 50%; background: var(--ok); }
+.m-pro li b { color: var(--ink); font-weight: 600; }
+
+/* MQ-04 operations admin */
+.m-admin { padding: 1.3em 1.5em; display: flex; flex-direction: column; gap: .9em; }
+.m-atabs { display: flex; gap: .3em; border-bottom: .1em solid var(--ln); }
+.m-atabs span { padding: .5em .8em; font-size: .88em; color: var(--mu); border-bottom: .18em solid transparent; margin-bottom: -.1em; white-space: nowrap; }
+.m-atabs span.on { color: var(--acc); border-color: var(--acc); font-weight: 600; }
+.m-filters { display: flex; gap: .5em; flex-wrap: wrap; }
+.m-chip { padding: .35em .8em; border-radius: 2em; background: #fff; border: .1em solid var(--ln); font-size: .8em; }
+.m-search { flex: 1; min-width: 8em; padding: .35em .8em; border-radius: 2em; background: #fff; border: .1em solid var(--ln); font-size: .8em; color: var(--mu); }
+.m-table { width: 100%; border-collapse: separate; border-spacing: 0; background: #fff; border-radius: .8em; overflow: hidden; box-shadow: 0 .3em 1.2em -.7em rgba(23,32,58,.32); font-size: .86em; }
+.m-table th { text-align: left; font-size: .78em; text-transform: uppercase; letter-spacing: .05em; color: var(--mu); font-weight: 600; padding: .75em .9em; background: #f7f8fc; }
+.m-table td { padding: .7em .9em; border-top: .1em solid var(--ln); white-space: nowrap; }
+.m-toast {
+  position: absolute; right: 1.5em; bottom: 1.3em; display: flex; gap: .5em; align-items: center;
+  background: var(--ink); color: #fff; font-size: .85em; font-weight: 500; padding: .7em 1em; border-radius: .8em;
+  box-shadow: 0 .8em 2em -.6em rgba(23,32,58,.6); opacity: 0;
+}
+.m-toast::before { content: ""; width: .6em; height: .6em; border-radius: 50%; background: #3ed08f; }
+
+/* MQ-05 MediCore */
+.m-ds { padding: 1.3em 1.5em; display: flex; flex-direction: column; gap: 1em; }
+.m-ds-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1em; flex-wrap: wrap; }
+.m-ds-head b { font: 600 1.15em/1 var(--mono); color: var(--acc); }
+.m-ds-head span { color: var(--mu); font-size: .82em; }
+.m-ds-grid { flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: 1fr 1fr; gap: .8em; }
+.m-tile { background: #fff; border-radius: .9em; padding: .9em 1em; box-shadow: 0 .3em 1.2em -.7em rgba(23,32,58,.32); display: flex; flex-direction: column; gap: .7em; min-width: 0; }
+.m-tile .row { display: flex; gap: .45em; flex-wrap: wrap; align-items: center; }
+.m-tile .m-k { font-family: var(--mono); text-transform: none; letter-spacing: 0; }
+.m-aa { margin-top: auto; font: 600 .74em/1 var(--mono); color: var(--ok); }
+.m-sw { display: grid; grid-template-columns: repeat(5, 1fr); gap: .35em; }
+.m-sw i { aspect-ratio: 1; border-radius: .5em; background: var(--acc); }
+.m-sw i:nth-child(2) { background: color-mix(in srgb, var(--acc) 65%, #fff); }
+.m-sw i:nth-child(3) { background: var(--acc-s); }
+.m-sw i:nth-child(4) { background: var(--ok); }
+.m-sw i:nth-child(5) { background: #f0a24a; }
+.m-switch-row { display: flex; align-items: center; gap: .6em; font-size: .85em; }
+.m-switch { width: 2.4em; height: 1.4em; border-radius: 1em; background: var(--acc); position: relative; flex: none; }
+.m-switch i { position: absolute; top: .2em; left: 1.2em; width: 1em; height: 1em; border-radius: 50%; background: #fff; }
+
+/* MQ-06 AI tooling: a terminal */
+.mqs.dark { background: #0d1017; }
+.m-term {
+  padding: 1.6em 1.9em; display: flex; flex-direction: column; gap: .62em;
+  font: 1.78cqi/1.45 var(--mono); color: #cfd5e2; background: #0d1017;
+}
+.t-l { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.t-in { color: #fff; font-weight: 500; white-space: normal; }
+.t-p { color: var(--a); font-weight: 700; }
+.t-tool { color: #8fb3ff; margin-top: .5em; }
+.t-tool::before { content: "⏺ "; color: #3ed08f; }
+.t-tag { display: inline-block; margin-left: .5em; padding: .05em .6em; border-radius: 1em; font-size: .85em; background: rgba(62,208,143,.14); color: #3ed08f; }
+.t-code { color: #8e97ab; padding-left: 1.4em; }
+.t-ok { color: #3ed08f; padding-left: 1.4em; }
+.t-no { color: #ff8a93; padding-left: 1.4em; }
+.t-cursor { display: inline-block; width: .55em; height: 1.05em; background: #cfd5e2; vertical-align: -.15em; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+@container (max-width: 560px) {
+  .mqs-in { aspect-ratio: auto; font-size: 3.2cqi; }
+  .m-term { font-size: 2.9cqi; padding: 1.2em; }
+  .t-l { white-space: normal; }
+  .m-portal, .m-nutri { grid-template-columns: 1fr; }
+  .m-side, .m-pdf { display: none; }
+  .m-grid { grid-template-columns: 1fr; grid-template-rows: none; }
+  .m-next { grid-row: auto; }
+  .m-weight svg { height: 4em; }
+  .m-prec { grid-template-columns: 1fr; padding: 1em; }
+  .m-admin, .m-ds { padding: 1em; }
+  .m-table .hide-s { display: none; }
+  .m-atabs span:nth-child(n+4) { display: none; }
+  .m-ds-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; }
+  .m-toast { position: static; margin-top: .4em; align-self: flex-start; }
+}
+
+/* mock animations: run when the showcase is on screen and again on every tab change */
+@keyframes mq-grow { from { width: 0; } }
+@keyframes mq-draw { from { stroke-dashoffset: 1; } }
+@keyframes mq-up { from { opacity: 0; transform: translateY(.9em); } }
+@keyframes mq-pop { from { opacity: 0; transform: scale(.5); } }
+@keyframes mq-fade { from { opacity: 0; } }
+@keyframes mq-right { from { opacity: 0; transform: translateX(1.6em); } }
+@keyframes mq-toast { 0%, 100% { opacity: 0; transform: translateY(.8em); } 12%, 85% { opacity: 1; transform: none; } }
+@keyframes mq-switch { 0%, 30% { left: .2em; } 50%, 100% { left: 1.2em; } }
+@keyframes mq-switch-bg { 0%, 30% { background: #c9cfdc; } 50%, 100% { background: var(--acc); } }
+.mq-show.is-live .mq-panel:not([hidden]) .m-pre .m-bar i { animation: mq-grow 1.5s .4s cubic-bezier(.3,.8,.3,1) both; }
+.mq-show.is-live .mq-panel:not([hidden]) .m-line { animation: mq-draw 1.8s .5s cubic-bezier(.3,.8,.3,1) both; }
+.mq-show.is-live .mq-panel:not([hidden]) .m-area { animation: mq-fade 1s 1.6s both; }
+.mq-show.is-live .mq-panel:not([hidden]) .m-valid i { animation: mq-grow 1.2s .9s cubic-bezier(.3,.8,.3,1) both; }
+.mq-show.is-live .mq-panel:not([hidden]) .m-card { animation: mq-up .7s calc(var(--i, 0) * 120ms) cubic-bezier(.2,.8,.2,1) both; }
+.mq-show.is-live .mq-panel:not([hidden]) .m-steps li.ok::before { animation: mq-pop .45s calc(var(--i, 0) * 260ms + 300ms) cubic-bezier(.3,1.6,.5,1) both; }
+.mq-show.is-live .mq-panel:not([hidden]) .m-c { animation: mq-up .5s calc(var(--i, 0) * 70ms + 200ms) cubic-bezier(.2,.8,.2,1) both; }
+.mq-show.is-live .mq-panel:not([hidden]) .m-form-top .m-bar i { animation: mq-grow 1.4s .3s cubic-bezier(.3,.8,.3,1) both; }
+.mq-show.is-live .mq-panel:not([hidden]) .m-opts .on { animation: mq-pop .45s 1s cubic-bezier(.3,1.6,.5,1) both; }
+.mq-show.is-live .mq-panel:not([hidden]) .m-file { animation: mq-up .5s 1.5s cubic-bezier(.2,.8,.2,1) both; }
+.mq-show.is-live .mq-panel:not([hidden]) .m-pro { animation: mq-right .8s 2.1s cubic-bezier(.2,.8,.2,1) both; }
+.mq-show.is-live .mq-panel:not([hidden]) .m-table tbody tr { animation: mq-up .5s calc(var(--i, 0) * 150ms + 200ms) cubic-bezier(.2,.8,.2,1) both; }
+.mq-show.is-live .mq-panel:not([hidden]) .m-toast { animation: mq-toast 4.5s 1.6s both; }
+.mq-show.is-live .mq-panel:not([hidden]) .m-tile { animation: mq-up .6s calc(var(--i, 0) * 100ms) cubic-bezier(.2,.8,.2,1) both; }
+.mq-show.is-live .mq-panel:not([hidden]) .m-tile .m-bar i { animation: mq-grow 1.4s .8s cubic-bezier(.3,.8,.3,1) both; }
+.mq-show.is-live .mq-panel:not([hidden]) .m-switch i { animation: mq-switch 1.4s 1s both; }
+.mq-show.is-live .mq-panel:not([hidden]) .m-switch { animation: mq-switch-bg 1.4s 1s both; }
+.mq-show.is-live .mq-panel:not([hidden]) .t-l { animation: mq-fade .25s calc(var(--i, 0) * 300ms + 200ms) both; }
+
+/* section sub-head above the product deck */
+.deck-head { margin-bottom: 28px; }
+
+/* ---------- Experience timeline ---------- */
+.xp { position: relative; padding-left: 30px; }
+.xp-rail { position: absolute; left: 4px; top: 0; bottom: 0; width: 2px; background: var(--line); }
+.xp-rail i { display: block; width: 100%; height: 100%; background: var(--brass); transform-origin: top; transform: scaleY(var(--fill, 0)); }
+.job { position: relative; }
+.job::after {
+  content: ""; position: absolute; left: -31px; top: 38px; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--bg); border: 2px solid var(--line-strong); transition: background .4s, border-color .4s, box-shadow .4s;
+}
+.job.is-lit::after { background: var(--brass); border-color: var(--brass); box-shadow: 0 0 0 5px var(--brass-soft); }
+@media (min-width: 900px) { .job { grid-template-columns: 170px minmax(0, .8fr) minmax(0, 1.5fr); } }
+.job-body { display: grid; gap: 16px; align-content: start; }
+.job .role { color: var(--brass); font-size: 14px; }
+.edu small { color: var(--mute); font-size: 13.5px; }
+
+/* skill groups with catalogue ids */
+.sg-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.sg-id { font: 11px/1 var(--mono); color: var(--mute); letter-spacing: .1em; }
+.aw-lab li .n { font-weight: 400; }
+
+.hero-intro strong { color: var(--fg); font-weight: 600; }
+.facts { margin-top: 56px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 20px; border-top: 1px solid var(--line); padding-top: 28px; }
+@media (min-width: 900px) { .facts { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; } }
+.facts b { display: block; font-family: var(--display); font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 720; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; color: var(--brass); }
+.facts span { display: block; margin-top: 10px; font-size: 14px; color: var(--fg-2); max-width: 26ch; }
+.hero .marquee { margin-top: 40px; }
+.mq-tabs { position: relative; }
+.mq-note { margin-top: 14px; text-align: center; }
+.f-ex-title b { font-weight: inherit; }
+.contact-lead { display: grid; gap: 24px; align-content: start; justify-items: start; }
+.contact-lead p { color: var(--fg-2); font-size: 18px; max-width: 44ch; }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -746,21 +1072,25 @@ footer.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-betwe
 
 <header class="nav" id="nav">
   <div class="wrap">
-    <a class="mono-mark" href="#top" aria-label="Mayda Morales, inicio"><img class="mono-mark-photo" src="assets/mayda.webp" alt="" width="38" height="38"><span>Mayda Morales</span></a>
-    <nav class="nav-links" aria-label="Secciones">
-      <a href="#servicios">Servicios</a>
+    <a class="mono-mark" href="#top" aria-label="Mayda Morales, inicio" data-ia="aria-label=a11y.home"><img class="mono-mark-photo" src="assets/mayda.webp" alt="" width="38" height="38"><span>Mayda Morales</span></a>
+    <nav class="nav-links" aria-label="Secciones" data-ia="aria-label=a11y.sections">
+      <a href="#proyectos" data-i="nav.projects">Proyectos</a>
+      <a href="#experiencia" data-i="nav.xp">Experiencia</a>
+      <a href="#sobre-mi" data-i="nav.about">Sobre mí</a>
+      <a href="#servicios" data-i="nav.services">Servicios</a>
       <!-- Precios ocultos por ahora: <a href="#precios">Precios</a> -->
-      <a href="#proyectos">Proyectos</a>
-      <a href="#sobre-mi">Sobre mí</a>
-      <a href="#experiencia">Experiencia</a>
     </nav>
     <div class="nav-tools">
-      <button class="icon-btn" id="theme" type="button" aria-label="Cambiar tema claro u oscuro">
+      <div class="lang" role="group" aria-label="Idioma" data-ia="aria-label=a11y.lang">
+        <button type="button" data-lang="es" aria-pressed="true" lang="es" title="Español">ES</button>
+        <button type="button" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button>
+      </div>
+      <button class="icon-btn" id="theme" type="button" aria-label="Cambiar tema claro u oscuro" data-ia="aria-label=a11y.theme">
         <svg class="theme-moon"><use href="#i-moon"/></svg><svg class="theme-sun"><use href="#i-sun"/></svg>
       </button>
       <a class="icon-btn hide-sm" href="https://www.linkedin.com/in/mmviera03/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#i-in"/></svg></a>
       <a class="icon-btn hide-sm" href="https://github.com/maydamv" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#i-gh"/></svg></a>
-      <a class="btn btn--solid" href="#contacto">Hablemos</a>
+      <a class="btn btn--solid" href="#contacto" data-i="nav.cta">Hablemos</a>
     </div>
   </div>
 </header>
@@ -772,8 +1102,8 @@ footer.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-betwe
     <div class="hero-glow" id="glow" aria-hidden="true"></div>
     <div class="wrap">
       <div class="hero-top">
-        <span class="label"><span class="dot"></span>Full-stack &amp; AI engineer · Barcelona · ES / EN</span>
-        <span class="status"><i></i>Aceptando proyectos</span>
+        <span class="label"><span class="dot"></span><span data-i="hero.tag">Barcelona · Remoto o híbrido · ES / EN</span></span>
+        <span class="status"><i></i><span data-i="hero.status">Abierta a oportunidades</span></span>
       </div>
 
       <div class="hero-main">
@@ -782,31 +1112,41 @@ footer.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-betwe
             <span class="ch" style="--i:0" aria-hidden="true">M</span><span class="ch" style="--i:1" aria-hidden="true">a</span><span class="ch" style="--i:2" aria-hidden="true">y</span><span class="ch" style="--i:3" aria-hidden="true">d</span><span class="ch" style="--i:4" aria-hidden="true">a</span>
           </h1>
           <div class="name-sub">
-            <span class="label">Apps · Software · <em>Agentes de IA</em></span>
+            <span class="hero-role"><b>AI Engineer</b>Full Stack Engineer</span>
+            <span class="label" data-i="hero.sub">Apps · Software · <em>Agentes de IA</em></span>
           </div>
-          <p class="lede">Construyo
+          <p class="lede"><span data-i="hero.build">Construyo</span>
             <span class="rotator" id="rotator" aria-live="off">
-              <span class="is-on">apps móviles</span>
-              <span>páginas web</span>
-              <span>agentes de IA</span>
-              <span>software a medida</span>
-              <span>paneles de datos</span>
+              <span class="is-on" data-i="rot.1">apps móviles</span>
+              <span data-i="rot.2">páginas web</span>
+              <span data-i="rot.3">agentes de IA</span>
+              <span data-i="rot.4">software de salud</span>
+              <span data-i="rot.5">software a medida</span>
+              <span data-i="rot.6">paneles de datos</span>
             </span>
-            que funcionan de verdad.
+            <span data-i="hero.work">que funcionan de verdad.</span>
           </p>
-          <p class="hero-intro">Creo apps, webs y herramientas con IA para empresas. Me encargo de todo, de la idea al lanzamiento, y te lo explico sin tecnicismos.</p>
+          <p class="hero-intro" data-i="hero.intro">Soy Mayda, Full Stack &amp; AI Engineer. En <strong>mediQuo</strong> construyo la plataforma de telemedicina para clínicas, de la base de datos a la pantalla, y las herramientas de IA con las que trabaja el equipo: un servidor MCP y flujos agénticos que revisan cada cambio.</p>
           <div class="hero-cta">
-            <a class="btn btn--solid" href="#contacto">Cuéntame tu proyecto <span class="arrow">→</span></a>
-            <a class="btn" href="#proyectos">Ver mi trabajo</a>
+            <a class="btn btn--solid" href="#proyectos"><span data-i="hero.cta1">Ver mi trabajo</span> <span class="arrow">→</span></a>
+            <a class="btn" href="assets/Mayda_Morales_CV.pdf" download><span data-i="hero.cta2">Descargar CV</span> <span class="arrow">↓</span></a>
+            <a class="btn" href="#contacto" data-i="hero.cta3">Contactar</a>
           </div>
         </div>
         <figure class="hero-portrait rv">
-          <img src="assets/mayda.webp" alt="Retrato de Mayda Morales Viera" width="880" height="1100" fetchpriority="high">
+          <img src="assets/mayda.webp" alt="Retrato de Mayda Morales Viera" data-ia="alt=hero.alt" width="880" height="1100" fetchpriority="high">
         </figure>
       </div>
 
-      <div class="marquee" aria-label="He trabajado con">
-        <span class="label">He trabajado con</span>
+      <ul class="facts">
+        <li class="rv"><b>4+</b><span data-i="fact.1">años creando software que está en producción</span></li>
+        <li class="rv" style="--d:80ms"><b>6</b><span data-i="fact.2">productos y herramientas construidos en mediQuo</span></li>
+        <li class="rv" style="--d:160ms"><b>3</b><span data-i="fact.3">bases de datos de producción que los agentes de IA consultan sin riesgo</span></li>
+        <li class="rv" style="--d:240ms"><b>5</b><span data-i="fact.4">productos propios, de la idea a la tienda de apps</span></li>
+      </ul>
+
+      <div class="marquee" aria-label="He trabajado con" data-ia="aria-label=hero.with">
+        <span class="label" data-i="hero.with">He trabajado con</span>
         <div class="marquee-track">
           <div class="marquee-row">
             <span>MediQuo</span><span>Harbour.Space</span><span>AWARE Clinic</span><span>Ladetec</span><span>Pinkzebra</span><span>North Meridian</span>
@@ -817,51 +1157,696 @@ footer.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-betwe
     </div>
   </section>
 
+  <!-- PRODUCTS -->
+  <section class="block" id="proyectos">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="label"><span class="dot"></span><span data-i="pj.label">Proyectos</span></span>
+        <h2 class="sec-title" data-i="pj.title">Cosas que he <span class="thin">construido</span><br>y lanzado</h2>
+        <p class="sec-intro" data-i="pj.intro">Mi trabajo en mediQuo, productos propios y encargos de clientes. Todo en uso.</p>
+      </div>
+
+      <!-- mediQuo: six things built there, as recreated screens with made-up data -->
+      <div class="mq" id="mediquo">
+        <div class="mq-head rv">
+          <div>
+            <span class="label"><span class="dot"></span><span data-i="mq.label">Mi trabajo actual · desde mayo de 2026</span></span>
+            <h3><span data-i="mq.at">En</span> <span class="thin">mediQuo</span></h3>
+          </div>
+          <p data-i="mq.intro">Telemedicina para clínicas: el paciente pide cita, rellena su preconsulta y entra a la videoconsulta, y la clínica lo gestiona todo desde su panel. Trabajo en el frontend y en el backend, y construyo las herramientas de IA del equipo.</p>
+        </div>
+
+        <div class="mq-show rv" id="mqshow">
+          <div class="mq-tabs" role="tablist" aria-label="Lo que he construido en mediQuo" data-ia="aria-label=mq.tabs">
+            <button type="button" role="tab" id="mqt-0" aria-controls="mqp-0" aria-selected="true" style="--t:#6d8dff"><span class="mq-id">MQ-01</span><b data-i="mq1.tab">Portal de pacientes</b><small data-i="mq1.sub">Citas, videoconsulta e historial</small></button>
+            <button type="button" role="tab" id="mqt-1" aria-controls="mqp-1" aria-selected="false" tabindex="-1" style="--t:#45c08a"><span class="mq-id">MQ-02</span><b data-i="mq2.tab">Herramienta para nutricionistas</b><small data-i="mq2.sub">Planes de alimentación en PDF</small></button>
+            <button type="button" role="tab" id="mqt-2" aria-controls="mqp-2" aria-selected="false" tabindex="-1" style="--t:#a98bf5"><span class="mq-id">MQ-03</span><b data-i="mq3.tab">Formulario de preconsulta</b><small data-i="mq3.sub">Del paciente al profesional</small></button>
+            <button type="button" role="tab" id="mqt-3" aria-controls="mqp-3" aria-selected="false" tabindex="-1" style="--t:#f0a24a"><span class="mq-id">MQ-04</span><b data-i="mq4.tab">Admin de operaciones</b><small data-i="mq4.sub">Citas, agendas y liquidaciones</small></button>
+            <button type="button" role="tab" id="mqt-4" aria-controls="mqp-4" aria-selected="false" tabindex="-1" style="--t:#ff7aa8"><span class="mq-id">MQ-05</span><b>MediCore</b><small data-i="mq5.sub">Sistema de diseño</small></button>
+            <button type="button" role="tab" id="mqt-5" aria-controls="mqp-5" aria-selected="false" tabindex="-1" style="--t:#4fd0e0"><span class="mq-id">MQ-06</span><b data-i="mq6.tab">Herramientas de IA</b><small data-i="mq6.sub">Servidor MCP y flujos agénticos</small></button>
+          </div>
+
+          <div class="mq-stage">
+            <!-- MQ-01 patient portal -->
+            <div class="mq-panel" role="tabpanel" id="mqp-0" aria-labelledby="mqt-0">
+              <div class="mq-frame">
+                <div class="browser-bar"><i></i><i></i><i></i><span>portal.mediquo.com</span></div>
+                <div class="mqs" role="img" aria-label="Recreación del inicio del portal de pacientes: próxima videoconsulta con su preconsulta al 80 %, evolución del peso y receta activa" data-ia="aria-label=mq1.alt">
+                  <div class="mqs-in m-portal">
+                    <aside class="m-side">
+                      <b class="m-logo">mediQuo</b>
+                      <nav><span class="on" data-i="m1.n1">Inicio</span><span data-i="m1.n2">Agenda</span><span data-i="m1.n3">Pedir cita</span><span data-i="m1.n4">Historial médico</span><span data-i="m1.n5">Recetas</span><span data-i="m1.n6">Documentos</span></nav>
+                    </aside>
+                    <div class="m-main">
+                      <div class="m-top"><div><small data-i="m1.date">Martes, 1 de diciembre</small><b data-i="m1.hi">Buenos días, Lucía</b></div><span class="m-av">LG</span></div>
+                      <div class="m-grid">
+                        <section class="m-card m-next" style="--i:0">
+                          <span class="m-k" data-i="m1.next">Próxima cita</span>
+                          <b data-i="m1.visit">Videoconsulta · Nutrición</b>
+                          <p data-i="m1.when">Jue 3 dic · 10:30 · Dra. Ruiz</p>
+                          <div class="m-pre"><span data-i="m1.pre">Formulario preconsulta</span><em data-i="m1.pct">80 %</em><div class="m-bar"><i></i></div></div>
+                          <span class="m-video" data-i="m1.room">La sala de espera abre 10 min antes</span>
+                          <span class="m-btn" data-i="m1.join">Entrar a la videoconsulta</span>
+                        </section>
+                        <section class="m-card m-weight" style="--i:1">
+                          <span class="m-k" data-i="m1.weight">Peso</span>
+                          <b data-i="m1.kg">68,4 kg <em class="m-down">−1,8 kg</em></b>
+                          <svg viewBox="0 0 200 50" preserveAspectRatio="none"><path class="m-area" d="M0 12 40 16 80 22 120 27 160 34 200 38V50H0Z"/><path class="m-line" pathLength="1" d="M0 12 40 16 80 22 120 27 160 34 200 38"/></svg>
+                        </section>
+                        <section class="m-card" style="--i:2">
+                          <span class="m-k" data-i="m1.rx">Receta activa</span>
+                          <b data-i="m1.drug">Vitamina D 25.000 UI</b>
+                          <p data-i="m1.valid">Válida 18 días más</p>
+                          <div class="m-valid"><i></i></div>
+                        </section>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="mq-info">
+                <div>
+                  <span class="eyebrow" data-i="mq1.eye">Frontend · En producción</span>
+                  <h4 data-i="mq1.tab">Portal de pacientes</h4>
+                  <p data-i="mq1.p">La web desde la que los pacientes de las clínicas piden cita, se preparan para la consulta y hablan con su profesional. Ayudé a lanzarlo y sigo construyéndolo cada semana.</p>
+                </div>
+                <div class="mq-side">
+                  <ul class="ticks">
+                    <li data-i="mq1.t1">Cita, sala de espera y videoconsulta, pensadas para el móvil</li>
+                    <li data-i="mq1.t2">Historial médico, medidas de salud con gráfica de peso, recetas y documentos</li>
+                    <li data-i="mq1.t3">En 5 idiomas, con avisos por email que elige cada paciente</li>
+                  </ul>
+                  <div class="chips"><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">MediCore</span></div>
+                  <a class="link" href="https://portal.mediquo.com" target="_blank" rel="noopener"><span data-i="mq1.link">Visitar portal.mediquo.com</span> <span class="arrow">↗</span></a>
+                </div>
+              </div>
+            </div>
+
+            <!-- MQ-02 nutrition tool -->
+            <div class="mq-panel" role="tabpanel" id="mqp-1" aria-labelledby="mqt-1" hidden>
+              <div class="mq-frame">
+                <div class="browser-bar"><i></i><i></i><i></i><span data-i="m2.bar">Planes de nutrición · mediQuo</span></div>
+                <div class="mqs" role="img" aria-label="Recreación de la herramienta de nutrición: a la izquierda los pasos del plan y a la derecha la vista previa del PDF con el menú semanal" data-ia="aria-label=mq2.alt">
+                  <div class="mqs-in m-nutri">
+                    <div class="m-ed">
+                      <span class="m-k" data-i="m2.who">Paciente · Lucía G.</span>
+                      <b data-i="m2.title">Plan de alimentación</b>
+                      <ul class="m-steps">
+                        <li class="ok" style="--i:0" data-i="m2.s1">Cuestionario</li>
+                        <li class="ok" style="--i:1" data-i="m2.s2">Objetivos</li>
+                        <li class="ok" style="--i:2" data-i="m2.s3">Pauta del menú</li>
+                        <li class="cur" data-i="m2.s4">Menú semanal</li>
+                        <li data-i="m2.s5">Intercambios</li>
+                        <li data-i="m2.s6">Lista de la compra</li>
+                      </ul>
+                      <span class="m-btn" data-i="m2.dl">Descargar PDF</span>
+                    </div>
+                    <div class="m-pdf">
+                      <div class="m-page">
+                        <div class="m-page-head"><b data-i="m2.s4">Menú semanal</b><span data-i="m2.by">Dra. Ruiz · Nutricionista</span></div>
+                        <div class="m-tbl">
+                          <span></span><span class="d" data-i="m2.d1">Lun</span><span class="d" data-i="m2.d2">Mar</span><span class="d" data-i="m2.d3">Mié</span><span class="d" data-i="m2.d4">Jue</span><span class="d" data-i="m2.d5">Vie</span>
+                          <span data-i="m2.r1">Desayuno</span><div class="m-c" style="--i:0"><i></i><i></i></div><div class="m-c" style="--i:1"><i></i><i></i></div><div class="m-c" style="--i:2"><i></i><i></i></div><div class="m-c" style="--i:3"><i></i><i></i></div><div class="m-c" style="--i:4"><i></i><i></i></div>
+                          <span data-i="m2.r2">Comida</span><div class="m-c" style="--i:5"><i></i><i></i></div><div class="m-c" style="--i:6"><i></i><i></i></div><div class="m-c" style="--i:7"><i></i><i></i></div><div class="m-c" style="--i:8"><i></i><i></i></div><div class="m-c" style="--i:9"><i></i><i></i></div>
+                          <span data-i="m2.r3">Cena</span><div class="m-c" style="--i:10"><i></i><i></i></div><div class="m-c" style="--i:11"><i></i><i></i></div><div class="m-c" style="--i:12"><i></i><i></i></div><div class="m-c" style="--i:13"><i></i><i></i></div><div class="m-c" style="--i:14"><i></i><i></i></div>
+                        </div>
+                        <div class="m-page-foot"><span data-i="m2.prev">Vista previa del PDF</span><span>2 / 6</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="mq-info">
+                <div>
+                  <span class="eyebrow" data-i="mq2.eye">La construí desde cero · Herramienta interna</span>
+                  <h4 data-i="mq2.tab">Herramienta para nutricionistas</h4>
+                  <p data-i="mq2.p">Cada nutricionista prepara el plan de su paciente paso a paso y lo descarga como un PDF con su marca, listo para enviar.</p>
+                </div>
+                <div class="mq-side">
+                  <ul class="ticks">
+                    <li data-i="mq2.t1">Cuestionario, objetivos, menú semanal, intercambios y lista de la compra</li>
+                    <li data-i="mq2.t2">Una vista previa del PDF que se dibuja mientras se rellena</li>
+                    <li data-i="mq2.t3">Plantillas del equipo, importadas desde Excel o CSV</li>
+                  </ul>
+                  <div class="chips"><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">PDF</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- MQ-03 pre-consultation -->
+            <div class="mq-panel" role="tabpanel" id="mqp-2" aria-labelledby="mqt-2" hidden>
+              <div class="mq-frame">
+                <div class="browser-bar"><i></i><i></i><i></i><span data-i="m3.bar">portal.mediquo.com · preconsulta</span></div>
+                <div class="mqs" role="img" aria-label="Recreación de la preconsulta: el paciente responde una pregunta obligatoria y adjunta una analítica, y el profesional recibe el resumen en su consola" data-ia="aria-label=mq3.alt">
+                  <div class="mqs-in m-prec">
+                    <div class="m-form">
+                      <div class="m-form-top"><b data-i="m1.pre">Formulario preconsulta</b><div class="m-bar" style="--v:75%"><i></i></div><span class="m-count" data-i="m3.count">3 de 4 preguntas obligatorias</span></div>
+                      <div class="m-q"><div class="m-q-h"><span data-i="m3.q1">¿Tomas alguna medicación?</span><em class="m-req" data-i="m3.req">Obligatoria</em></div><div class="m-opts"><span class="on" data-i="m3.yes">Sí</span><span>No</span></div></div>
+                      <div class="m-q"><div class="m-q-h"><span data-i="m3.q2">Analíticas recientes</span></div><div class="m-drop"><span class="m-file" data-i="m3.file">analitica-noviembre.pdf</span></div></div>
+                      <span class="m-btn" data-i="m3.send">Enviar al profesional</span>
+                    </div>
+                    <div class="m-pro">
+                      <span class="m-k" data-i="m3.console">Consola del profesional</span>
+                      <b>Lucía García · 10:30</b>
+                      <span class="b ok" data-i="m3.got">Preconsulta recibida</span>
+                      <ul>
+                        <li data-i="m3.a1"><b>Medicación:</b> sí, vitamina D</li>
+                        <li data-i="m3.a2"><b>Peso y altura:</b> confirmados</li>
+                        <li data-i="m3.a3"><b>Adjuntos:</b> 1 documento</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="mq-info">
+                <div>
+                  <span class="eyebrow" data-i="mq3.eye">Full stack · Portal, consola y backend</span>
+                  <h4 data-i="mq3.tab">Formulario de preconsulta</h4>
+                  <p data-i="mq3.p">Antes de la cita, el paciente responde las preguntas de su servicio y adjunta lo que haga falta. El profesional lo tiene delante cuando empieza la consulta.</p>
+                </div>
+                <div class="mq-side">
+                  <ul class="ticks">
+                    <li data-i="mq3.t1">Preguntas distintas según el servicio y el tipo de cita, con las obligatorias marcadas</li>
+                    <li data-i="mq3.t2">El paciente confirma su historial y sus datos de salud, y adjunta fotos y documentos</li>
+                    <li data-i="mq3.t3">Hecho de punta a punta: API, portal del paciente, consola del profesional y admin</li>
+                  </ul>
+                  <div class="chips"><span class="chip">React</span><span class="chip">Laravel</span><span class="chip">MySQL</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- MQ-04 operations admin -->
+            <div class="mq-panel" role="tabpanel" id="mqp-3" aria-labelledby="mqt-3" hidden>
+              <div class="mq-frame">
+                <div class="browser-bar"><i></i><i></i><i></i><span data-i="m4.bar">Admin de clínicas · mediQuo</span></div>
+                <div class="mqs" role="img" aria-label="Recreación del admin de operaciones: lista de citas de la semana con el estado de su preconsulta y de la cita" data-ia="aria-label=mq4.alt">
+                  <div class="mqs-in m-admin">
+                    <div class="m-atabs"><span class="on" data-i="m4.t1">Citas</span><span data-i="m4.t2">Agendas</span><span data-i="m4.t3">Liquidaciones</span><span data-i="m4.t4">Pacientes</span><span data-i="m4.t5">Festivos</span><span data-i="m4.t6">Envío a domicilio</span></div>
+                    <div class="m-filters"><span class="m-search" data-i="m4.search">Buscar paciente…</span><span class="m-chip" data-i="m4.f1">Clínica: todas</span><span class="m-chip" data-i="m4.f2">Esta semana</span></div>
+                    <table class="m-table">
+                      <thead><tr><th data-i="m4.h1">Paciente</th><th class="hide-s" data-i="m4.h2">Profesional</th><th data-i="m4.h3">Hora</th><th class="hide-s" data-i="m4.h4">Preconsulta</th><th data-i="m4.h5">Estado</th></tr></thead>
+                      <tbody>
+                        <tr style="--i:0"><td>Lucía G.</td><td class="hide-s">Dra. Ruiz</td><td>10:30</td><td class="hide-s"><em class="b ok" data-i="m4.sent">Enviada</em></td><td><em class="b ok" data-i="m4.done">Finalizada</em></td></tr>
+                        <tr style="--i:1"><td>Marc P.</td><td class="hide-s">Dr. Vidal</td><td>11:00</td><td class="hide-s"><em class="b warn" data-i="m4.pend">Pendiente</em></td><td><em class="b" data-i="m4.conf">Confirmada</em></td></tr>
+                        <tr style="--i:2"><td>Ana R.</td><td class="hide-s">Dra. Ruiz</td><td>11:30</td><td class="hide-s"><em class="b ok" data-i="m4.sent">Enviada</em></td><td><em class="b" data-i="m4.conf">Confirmada</em></td></tr>
+                        <tr style="--i:3"><td>Joan M.</td><td class="hide-s">Dr. Vidal</td><td>12:00</td><td class="hide-s"><em class="b warn" data-i="m4.pend">Pendiente</em></td><td><em class="b bad" data-i="m4.noshow">Ausencia</em></td></tr>
+                        <tr style="--i:4"><td>Paula S.</td><td class="hide-s">Dra. Ruiz</td><td>12:30</td><td class="hide-s"><em class="b ok" data-i="m4.sent">Enviada</em></td><td><em class="b" data-i="m4.conf">Confirmada</em></td></tr>
+                        <tr style="--i:5"><td>Íker T.</td><td class="hide-s">Dr. Vidal</td><td>13:00</td><td class="hide-s"><em class="b warn" data-i="m4.pend">Pendiente</em></td><td><em class="b" data-i="m4.conf">Confirmada</em></td></tr>
+                      </tbody>
+                    </table>
+                    <div class="m-toast" data-i="m4.toast">Cita reprogramada · historial de cambios actualizado</div>
+                  </div>
+                </div>
+              </div>
+              <div class="mq-info">
+                <div>
+                  <span class="eyebrow" data-i="mq4.eye">Frontend · Herramienta interna</span>
+                  <h4 data-i="mq4.tab">Admin de operaciones</h4>
+                  <p data-i="mq4.p">El panel con el que el equipo de operaciones gestiona el día a día de las clínicas, desde cualquier dispositivo.</p>
+                </div>
+                <div class="mq-side">
+                  <ul class="ticks">
+                    <li data-i="mq4.t1">Citas, agendas y festivos, con el historial de cambios de cada cita</li>
+                    <li data-i="mq4.t2">Liquidaciones de los profesionales y envíos a domicilio</li>
+                    <li data-i="mq4.t3">Alta de clínicas nuevas, con su organización y sus usuarios</li>
+                  </ul>
+                  <div class="chips"><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">MediCore</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- MQ-05 MediCore -->
+            <div class="mq-panel" role="tabpanel" id="mqp-4" aria-labelledby="mqt-4" hidden>
+              <div class="mq-frame">
+                <div class="browser-bar"><i></i><i></i><i></i><span data-i="m5.bar">MediCore · componentes</span></div>
+                <div class="mqs" role="img" aria-label="Recreación de MediCore: botones, etiquetas de estado, barra de progreso, colores, interruptor y campo de texto" data-ia="aria-label=mq5.alt">
+                  <div class="mqs-in m-ds">
+                    <div class="m-ds-head"><b>@mediquo/medicore</b><span data-i="m5.meta">React 19 · Tailwind v4 · claro y oscuro</span></div>
+                    <div class="m-ds-grid">
+                      <div class="m-tile" style="--i:0"><span class="m-k">Button</span><div class="row"><span class="m-btn" data-i="m1.n3">Pedir cita</span><span class="m-btn m-ghost" data-i="m5.cancel">Cancelar</span></div></div>
+                      <div class="m-tile" style="--i:1"><span class="m-k">Badge</span><div class="row"><em class="b ok" data-i="m4.conf">Confirmada</em><em class="b warn" data-i="m4.pend">Pendiente</em><em class="b bad" data-i="m5.off">Cancelada</em></div><span class="m-aa" data-i="m5.aa">Contraste AA · 4,5:1</span></div>
+                      <div class="m-tile" style="--i:2"><span class="m-k">ProgressBar</span><div class="m-bar" style="--v:66%"><i></i></div><span class="m-count" data-i="m5.step">Paso 2 de 3</span></div>
+                      <div class="m-tile" style="--i:3"><span class="m-k">Tokens</span><div class="m-sw"><i></i><i></i><i></i><i></i><i></i></div></div>
+                      <div class="m-tile" style="--i:4"><span class="m-k">Switch</span><div class="m-switch-row"><span class="m-switch"><i></i></span><span data-i="m5.mail">Avisos por email</span></div></div>
+                      <div class="m-tile" style="--i:5"><span class="m-k">TextField</span><div class="m-input" data-i="m5.field">Motivo de la consulta</div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="mq-info">
+                <div>
+                  <span class="eyebrow" data-i="mq5.eye">Sistema de diseño · Paquete interno</span>
+                  <h4>MediCore</h4>
+                  <p data-i="mq5.p">Las piezas con las que se construyen las webs de mediQuo: botones, tarjetas, formularios, colores y tipografía, iguales en todos los productos.</p>
+                </div>
+                <div class="mq-side">
+                  <ul class="ticks">
+                    <li data-i="mq5.t1">Componentes accesibles, con el contraste comprobado y modo oscuro</li>
+                    <li data-i="mq5.t2">Añado componentes nuevos, como la barra de progreso y la ficha del historial médico</li>
+                    <li data-i="mq5.t3">Llevé el portal de pacientes entero a MediCore</li>
+                  </ul>
+                  <div class="chips"><span class="chip">React 19</span><span class="chip">Tailwind v4</span><span class="chip">Base UI</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- MQ-06 AI tooling -->
+            <div class="mq-panel" role="tabpanel" id="mqp-5" aria-labelledby="mqt-5" hidden>
+              <div class="mq-frame">
+                <div class="browser-bar"><i></i><i></i><i></i><span data-i="m6.bar">Terminal · agente de IA</span></div>
+                <div class="mqs dark" role="img" aria-label="Recreación de una sesión con un agente de IA: una consulta de solo lectura que se acepta, un intento de modificar datos que se rechaza, y dos flujos que preparan y revisan una tarea" data-ia="aria-label=mq6.alt">
+                  <div class="mqs-in m-term">
+                    <div class="t-l t-in" style="--i:0"><span class="t-p">›</span> <span data-i="m6.ask">¿Cuántas citas se reprogramaron esta semana?</span></div>
+                    <div class="t-l t-tool" style="--i:1">db-readonly · query<span class="t-tag" data-i="m6.ro">solo lectura</span></div>
+                    <div class="t-l t-code" style="--i:2">SELECT COUNT(*) FROM appointments WHERE …</div>
+                    <div class="t-l t-ok" style="--i:3" data-i="m6.ok1">✓ 1 fila · 38 ms · guardada en el registro de auditoría</div>
+                    <div class="t-l t-tool" style="--i:4">db-readonly · query</div>
+                    <div class="t-l t-code" style="--i:5">UPDATE appointments SET status = …</div>
+                    <div class="t-l t-no" style="--i:6" data-i="m6.no">✕ Rechazada: solo se aceptan consultas de lectura</div>
+                    <div class="t-l t-in" style="--i:7"><span class="t-p">›</span> /solve TICKET-1234</div>
+                    <div class="t-l t-ok" style="--i:8" data-i="m6.ok2">✓ Ticket leído · rama creada · plan propuesto</div>
+                    <div class="t-l t-in" style="--i:9"><span class="t-p">›</span> /implementation-review</div>
+                    <div class="t-l t-ok" style="--i:10" data-i="m6.ok3">✓ Tests · tipos · lint · traducciones · build · capturas de QA</div>
+                    <div class="t-l" style="--i:11"><span class="t-p">›</span> <span class="t-cursor"></span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="mq-info">
+                <div>
+                  <span class="eyebrow" data-i="mq6.eye">AI Engineering · Herramientas internas</span>
+                  <h4 data-i="mq6.h">Herramientas de IA para el equipo</h4>
+                  <p data-i="mq6.p">Para que un agente de IA pueda investigar un fallo con datos reales sin poder cambiar nada, y para que cada tarea llegue revisada antes de subirse.</p>
+                </div>
+                <div class="mq-side">
+                  <ul class="ticks">
+                    <li data-i="mq6.t1">Servidor MCP de solo lectura sobre 3 bases de datos de producción, con dos capas de protección independientes</li>
+                    <li data-i="mq6.t2">Límite de tiempo y de filas en cada consulta, y registro de auditoría de todas</li>
+                    <li data-i="mq6.t3">Flujos agénticos: de un ticket de Jira a una rama y un plan, y revisión con QA y capturas antes del merge</li>
+                  </ul>
+                  <div class="chips"><span class="chip">MCP</span><span class="chip">Node.js</span><span class="chip">Claude Code</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="vid mq-note"><span class="label" data-i="mq.note">Pantallas recreadas con datos de ejemplo</span></p>
+      </div>
+
+      <div class="more-head deck-head rv">
+        <h3 data-i="deck.title">Productos propios y clientes</h3>
+      </div>
+
+      <div class="deck" id="deck">
+        <!-- Ritual -->
+        <article class="card" style="--k:0; --p:#c9a46a">
+          <div class="card-text">
+            <div class="card-top">
+              <a class="badge" href="https://ritualhabits.pages.dev/" target="_blank" rel="noopener"><i></i><span data-i="dk.live">Web en vivo</span> <svg width="12" height="12"><use href="#i-ext"/></svg></a>
+              <span class="count">01 / 06</span>
+            </div>
+            <span class="eyebrow" data-i="dk1.eye">Mi app · Android e iPhone · 2026</span>
+            <h3><img src="assets/ritual-icon-s.png" alt="" width="48" height="48">Ritual</h3>
+            <p data-i="dk1.p">Una app de hábitos que usas desde la pantalla de inicio: tocas un círculo y el día queda marcado.</p>
+            <ul class="ticks">
+              <li data-i="dk1.t1">Para Android e iPhone</li>
+              <li data-i="dk1.t2">Web en 7 idiomas</li>
+              <li data-i="dk1.t3">Sin cuentas ni anuncios</li>
+            </ul>
+            <div class="chips"><span class="chip">Kotlin</span><span class="chip">SwiftUI</span><span class="chip">Widgets</span></div>
+            <div class="card-links"><a class="link" href="https://ritualhabits.pages.dev/" target="_blank" rel="noopener"><span data-i="dk1.link">Visitar ritualhabits.pages.dev</span> <span class="arrow">↗</span></a></div>
+          </div>
+          <div class="card-media">
+            <div class="browser">
+              <div class="browser-bar"><i></i><i></i><i></i><span>ritualhabits.pages.dev</span></div>
+              <img data-ia="alt=dk1.alt" src="assets/ritual-site.jpg" alt="Portada de la web de Ritual: «Marcar el día sin abrir la app», con el widget de hábitos del día" loading="lazy" width="1600" height="1000">
+            </div>
+          </div>
+        </article>
+
+        <!-- AWARE patient portal -->
+        <article class="card flip" style="--k:1; --p:#8f8cf0">
+          <div class="card-text">
+            <div class="card-top">
+              <a class="badge" href="https://portal.aware.mx/" target="_blank" rel="noopener"><i></i><span data-i="dk.live">Web en vivo</span> <svg width="12" height="12"><use href="#i-ext"/></svg></a>
+              <span class="count">02 / 06</span>
+            </div>
+            <span class="eyebrow" data-i="dk2.eye">Cliente · AWARE Clinic · México · 2025</span>
+            <h3 data-i="dk2.h">Portal de pacientes</h3>
+            <p data-i="dk2.p">Los pacientes de la clínica crean su cuenta, piden cita con su médico y consultan su historial, con la seguridad que exige un dato de salud.</p>
+            <ul class="ticks">
+              <li data-i="dk2.t1">Citas conectadas a la agenda de cada médico</li>
+              <li data-i="dk2.t2">Historial clínico protegido (normativa HIPAA)</li>
+              <li data-i="dk2.t3">Hecho desde cero y en uso hoy</li>
+            </ul>
+            <div class="chips"><span class="chip">Nuxt</span><span class="chip">Tailwind</span><span class="chip" data-i="chip.health">Salud</span></div>
+            <div class="card-links"><a class="link" href="https://portal.aware.mx/" target="_blank" rel="noopener"><span data-i="dk2.link">Visitar portal.aware.mx</span> <span class="arrow">↗</span></a></div>
+          </div>
+          <div class="card-media">
+            <figure class="vid">
+              <div class="browser">
+                <div class="browser-bar"><i></i><i></i><i></i><span>Aware* · mi panel</span></div>
+                <div class="aw" id="aw" role="img" data-ia="aria-label=dk2.alt" aria-label="Recreación del panel del paciente de AWARE: meta de salud al 45 %, próxima cita para confirmar, objetivos de la semana y resultados de laboratorio">
+                  <div class="aw-in">
+                    <aside class="aw-side">
+                      <b class="aw-logo">Aware<sup>*</sup></b>
+                      <nav><span class="on" data-i="m1.n1">Inicio</span><span data-i="aw.n2">Mis citas</span><span data-i="aw.n3">Antecedentes</span><span data-i="m1.n5">Recetas</span><span data-i="aw.n5">Nutrición</span><span data-i="aw.n6">Laboratorio</span></nav>
+                      <span class="aw-lock"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="7" width="10" height="7" rx="2"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg><span data-i="aw.lock">Datos cifrados</span></span>
+                    </aside>
+                    <div class="aw-main">
+                      <div class="aw-top"><div><small data-i="aw.date">Jueves, 17 de julio</small><b data-i="aw.hi">Hola, Lucía</b></div><span class="aw-av">LG</span></div>
+                      <div class="aw-grid">
+                        <section class="aw-card aw-goal"><small data-i="aw.goal">Tu meta principal</small><b data-i="aw.sleep">Dormir mejor</b><div class="aw-bar"><i id="awbar"></i></div><span class="aw-pct"><b id="awpct">45%</b> <span data-i="aw.pct">completado</span></span></section>
+                        <section class="aw-card aw-appt"><small data-i="m1.next">Próxima cita</small><b data-i="aw.visit">Consulta general</b><p data-i="aw.when">17 jul · 10:00 · Dra. Ruiz</p><span class="aw-btn" id="awbtn">Confirmar</span></section>
+                        <section class="aw-card aw-todo"><small data-i="aw.week">Objetivos de la semana</small><ul><li class="done" data-i="aw.w1">Caminar 30 minutos</li><li class="done" data-i="aw.w2">Beber 2 litros de agua</li><li class="done" data-i="aw.w3">Cenar antes de las 21:00</li></ul></section>
+                        <section class="aw-card aw-lab"><small data-i="aw.n6">Laboratorio</small><ul><li><span class="n" data-i="aw.l1">Glucosa</span><span>92</span><em class="ok" data-i="aw.ok">Normal</em></li><li><span class="n" data-i="aw.l2">Colesterol</span><span>182</span><em class="ok" data-i="aw.ok">Normal</em></li><li><span class="n" data-i="aw.l3">Vitamina D</span><span>24</span><em class="lo" data-i="aw.low">Baja</em></li></ul></section>
+                      </div>
+                    </div>
+                    <div class="aw-toast" id="awtoast" data-i="aw.toast">Cita confirmada · te avisamos el día antes</div>
+                  </div>
+                </div>
+              </div>
+              <figcaption data-i="dk2.cap">Recreación del panel: el paciente ve sus citas, su meta de salud y sus análisis.</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- Evenwise -->
+        <article class="card" style="--k:2; --p:#a9b8e6">
+          <div class="card-text">
+            <div class="card-top">
+              <a class="badge" href="https://evenwise.bellbolt.com/es/" target="_blank" rel="noopener"><i></i><span data-i="dk.live">Web en vivo</span> <svg width="12" height="12"><use href="#i-ext"/></svg></a>
+              <span class="count">03 / 06</span>
+            </div>
+            <span class="eyebrow" data-i="dk3.eye">Participé en su creación · iPhone, Mac y Android · 2026</span>
+            <h3>Evenwise</h3>
+            <p data-i="dk3.p">Una app para llevar tus cuentas: haces una foto al ticket de la compra y la app lo reparte por categorías, para que tu presupuesto cuadre al céntimo.</p>
+            <ul class="ticks">
+              <li data-i="dk3.t1">Tus datos se quedan cifrados en tu móvil, sin cuenta ni rastreo</li>
+              <li data-i="dk3.t2">Web en 4 idiomas, con lista de espera para el lanzamiento</li>
+              <li data-i="dk3.t3">Mi parte: los avisos de fin de día y de presupuesto, en las tres plataformas</li>
+            </ul>
+            <div class="chips"><span class="chip">Swift</span><span class="chip">Kotlin</span><span class="chip">React</span></div>
+            <div class="card-links"><a class="link" href="https://evenwise.bellbolt.com/es/" target="_blank" rel="noopener"><span data-i="dk3.link">Visitar evenwise.bellbolt.com</span> <span class="arrow">↗</span></a></div>
+          </div>
+          <div class="card-media">
+            <figure class="vid ewp-fig">
+              <div class="ewp" id="ewp">
+                <div class="ewp-screen">
+                  <img class="on" data-ia="alt=dk3.a1" src="assets/evenwise-app-1.jpg" alt="Evenwise en el iPhone: patrimonio neto de 12.285,36 € con su gráfica de los últimos 12 meses" loading="lazy" width="552" height="1200">
+                  <img data-ia="alt=dk3.a2" src="assets/evenwise-app-2.jpg" alt="Evenwise en el iPhone: lo gastado este mes frente a lo típico a estas alturas" loading="lazy" width="552" height="1200">
+                  <img data-ia="alt=dk3.a3" src="assets/evenwise-app-3.jpg" alt="Evenwise en el iPhone: informe de a dónde ha ido el dinero, por categorías, en un gráfico circular" loading="lazy" width="552" height="1200">
+                </div>
+              </div>
+              <div class="ewp-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+              <figcaption data-i="dk3.cap">Capturas de la app en el iPhone, con sus datos de ejemplo.</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- Forja -->
+        <article class="card flip" style="--k:3; --p:#ff6b2c">
+          <div class="card-text">
+            <div class="card-top">
+              <span class="badge badge--soft"><i></i><span data-i="dk4.badge">Beta privada</span></span>
+              <span class="count">04 / 06</span>
+            </div>
+            <span class="eyebrow" data-i="dk4.eye">Mi app · iPhone y Android · 2026</span>
+            <h3><img src="assets/forja-icon-s.png" alt="" width="48" height="48">Forja</h3>
+            <p data-i="dk4.p">Una app para apuntar tus entrenos del gimnasio y ver cómo progresas.</p>
+            <ul class="ticks">
+              <li data-i="dk4.t1">Más de 800 ejercicios explicados</li>
+              <li data-i="dk4.t2">Descanso en la pantalla bloqueada</li>
+              <li data-i="dk4.t3">Gráficas de progreso y récords</li>
+            </ul>
+            <div class="chips"><span class="chip">React Native</span><span class="chip">Expo</span><span class="chip" data-i="chip.anim">Animaciones</span></div>
+            <div class="card-links"><a class="link" href="#contacto"><span data-i="dk4.link">Pedir acceso a la beta</span> <span class="arrow">→</span></a></div>
+          </div>
+          <div class="card-media">
+            <div class="phone" data-ia="aria-label=dk4.alt" aria-label="Pantalla de Forja durante un entreno: series de press de banca que se van marcando y la cuenta atrás del descanso" role="img">
+              <div class="screen">
+                <div class="island" id="island"><span class="ring"></span><span id="islandT">1:30</span></div>
+                <div class="f-head"><div><small data-i="f.now">Entreno en curso</small><br><b data-i="f.day">Empuje · Día A</b></div><span class="f-clock" id="fclock">24:17</span></div>
+                <div class="f-ex">
+                  <div class="f-ex-title"><b data-i="f.ex1">Press de banca</b> <span>8–12 reps</span></div>
+                  <div class="f-row h"><span data-i="f.set">Serie</span><span data-i="f.prev">Anterior</span><span>kg</span><span>Reps</span><span></span></div>
+                  <div class="f-row" data-set><span class="prev">1</span><span class="prev">80×10</span><span class="cell">80</span><span class="cell">10</span><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="#1a0b03" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L19 7"/></svg></span></div>
+                  <div class="f-row" data-set><span class="prev">2</span><span class="prev">80×9</span><span class="cell">80</span><span class="cell">10</span><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="#1a0b03" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L19 7"/></svg></span></div>
+                  <div class="f-row" data-set><span class="prev">3</span><span class="prev">80×8</span><span class="cell" data-i="f.c1">82,5</span><span class="cell">9</span><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="#1a0b03" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L19 7"/></svg></span></div>
+                </div>
+                <div class="f-ex">
+                  <div class="f-ex-title"><b data-i="f.ex2">Press militar</b> <span>3 × 10</span></div>
+                  <div class="f-row" data-set><span class="prev">1</span><span class="prev">40×10</span><span class="cell" data-i="f.c2">42,5</span><span class="cell">10</span><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="#1a0b03" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L19 7"/></svg></span></div>
+                </div>
+                <div class="f-pr" id="fpr" data-i="f.pr">★ Nuevo récord · 82,5 kg</div>
+                <div class="f-rest">
+                  <svg viewBox="0 0 44 44"><circle class="trk" cx="22" cy="22" r="18" fill="none" stroke-width="4"/><circle class="arc" id="farc" cx="22" cy="22" r="18" fill="none" stroke-width="4" stroke-dasharray="113.1" stroke-dashoffset="0"/></svg>
+                  <div><small data-i="f.rest">Descanso</small><b id="frest">1:30</b></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- North Meridian -->
+        <article class="card" style="--k:4; --p:#b08a4f">
+          <div class="card-text">
+            <div class="card-top">
+              <a class="badge" href="https://north-meridian.dev/" target="_blank" rel="noopener"><i></i><span data-i="dk.live">Web en vivo</span> <svg width="12" height="12"><use href="#i-ext"/></svg></a>
+              <span class="count">05 / 06</span>
+            </div>
+            <span class="eyebrow" data-i="dk5.eye">Mi empresa · Barcelona · 2026</span>
+            <h3><span class="cap-ico" style="width:48px;height:48px;border-radius:12px;background:var(--fg);color:var(--bg)"><svg viewBox="0 0 24 24" style="width:26px;height:26px"><use href="#i-nm"/></svg></span>North Meridian</h3>
+            <p data-i="dk5.p">Mi empresa de automatización con IA para pymes, cofundada con Samuel Suárez. Quitamos a tu equipo el trabajo repetitivo.</p>
+            <ul class="ticks">
+              <li data-i="dk5.t1">Asistentes de WhatsApp que atienden a tus clientes</li>
+              <li data-i="dk5.t2">Facturas que llegan solas a tu programa de gestión</li>
+              <li data-i="dk5.t3">Diagnóstico en 2 semanas con precio cerrado</li>
+            </ul>
+            <div class="chips"><span class="chip">Next.js</span><span class="chip" data-i="chip.agents">Agentes de IA</span><span class="chip" data-i="chip.auto">Automatización</span></div>
+            <div class="card-links"><a class="link" href="https://north-meridian.dev/" target="_blank" rel="noopener"><span data-i="dk5.link">Visitar north-meridian.dev</span> <span class="arrow">↗</span></a></div>
+          </div>
+          <div class="card-media">
+            <div class="browser">
+              <div class="browser-bar"><i></i><i></i><i></i><span>north-meridian.dev</span></div>
+              <img data-ia="alt=dk5.alt" src="assets/nm-site.jpg" alt="Portada de North Meridian: «Stop moving data. Move your business.» con la ilustración isométrica del faro" loading="lazy" width="1600" height="1000">
+            </div>
+          </div>
+        </article>
+
+        <!-- Renderdrift -->
+        <article class="card flip" style="--k:5; --p:#ff4f9a">
+          <div class="card-text">
+            <div class="card-top">
+              <span class="badge badge--soft"><i></i><span data-i="dk6.badge">Demo bajo petición</span></span>
+              <span class="count">06 / 06</span>
+            </div>
+            <span class="eyebrow" data-i="dk6.eye">Servicio propio · 2026</span>
+            <h3>Renderdrift</h3>
+            <p data-i="dk6.p">Revisa tu web después de cada cambio y te avisa si algo se ve roto, antes que tus clientes.</p>
+            <ul class="ticks">
+              <li data-i="dk6.t1">Compara cada página en ordenador, tablet y móvil</li>
+              <li data-i="dk6.t2">Detectó 6 de 6 errores de prueba, sin falsas alarmas</li>
+              <li data-i="dk6.t3">Avisa por Slack o Telegram</li>
+            </ul>
+            <div class="chips"><span class="chip">Playwright</span><span class="chip">PostgreSQL</span><span class="chip">React</span></div>
+            <div class="card-links"><a class="link" href="#contacto"><span data-i="dk6.link">Pedir una demo</span> <span class="arrow">→</span></a></div>
+          </div>
+          <div class="card-media">
+            <figure class="vid">
+              <div class="browser">
+                <div class="browser-bar"><i></i><i></i><i></i><span>Renderdrift · revisión</span></div>
+                <video id="rdvid" data-ia="aria-label=dk6.alt" src="assets/renderdrift-demo.mp4" poster="assets/renderdrift-poster.jpg" muted loop playsinline preload="metadata" width="1600" height="1000" aria-label="Grabación de Renderdrift: compara la página de precios aprobada con la nueva, marca en rojo el botón que se movió y el cambio se rechaza"></video>
+              </div>
+              <figcaption data-i="dk6.cap">Vídeo real: compara la web buena con la nueva, marca en rojo lo que cambió y se rechaza con un clic.</figcaption>
+            </figure>
+          </div>
+        </article>
+      </div>
+
+      <div class="more">
+        <div class="more-head rv">
+          <h3 data-i="mo.h">Proyectos con datos e IA</h3>
+          <a class="link" href="https://github.com/maydamv" target="_blank" rel="noopener"><span data-i="mo.gh">Todo en GitHub</span> <span class="arrow">↗</span></a>
+        </div>
+        <div class="minis">
+          <a class="mini rv" href="https://github.com/maydamv/customer-churn-prediction" target="_blank" rel="noopener">
+            <div class="mini-top"><span class="label" data-i="mo1.k">Predicción</span><span class="gh">GitHub ↗</span></div>
+            <h4 data-i="mo1.h">¿Qué clientes se van a ir?</h4>
+            <p data-i="mo1.p">Avisa de los clientes con riesgo de darse de baja para retenerlos a tiempo. Detecta a 8 de cada 10.</p>
+            <span class="stack">Python · Machine learning</span>
+          </a>
+          <a class="mini rv" style="--d:80ms" href="https://github.com/maydamv/fraudguard-data-architecture" target="_blank" rel="noopener">
+            <div class="mini-top"><span class="label" data-i="mo2.k">Pagos</span><span class="gh">GitHub ↗</span></div>
+            <h4 data-i="mo2.h">Fraude detectado al instante</h4>
+            <p data-i="mo2.p">Diseño para revisar más de 50 millones de pagos al día y bloquear los sospechosos en menos de 0,2 segundos.</p>
+            <span class="stack" data-i="mo2.s">Arquitectura de datos</span>
+          </a>
+          <div class="mini rv" style="--d:160ms">
+            <div class="mini-top"><span class="label" data-i="mo3.k">Energía · Tesis</span><span class="priv">UCLV 2025</span></div>
+            <h4 data-i="mo3.h">Cuánta energía darán los paneles solares</h4>
+            <p data-i="mo3.p">Un modelo de IA que prevé la producción de 7 parques solares, un 15 % más preciso que los habituales.</p>
+            <span class="stack">Deep learning</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="block" id="experiencia">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="label"><span class="dot"></span><span data-i="xp.label">Experiencia</span></span>
+        <h2 class="sec-title" data-i="xp.title">Mi <span class="thin">recorrido</span></h2>
+        <p class="sec-intro" data-i="xp.intro">Salud, educación y comercio electrónico. Siempre en producto que usa gente de verdad.</p>
+      </div>
+      <div class="xp" id="xp">
+        <div class="xp-rail" aria-hidden="true"><i></i></div>
+
+        <article class="job rv">
+          <span class="when now" data-i="xp.mq.when">May 2026 — Hoy</span>
+          <div><h3>MediQuo</h3><p class="role">Full Stack &amp; AI Engineer</p><p class="where" data-i="xp.mq.where">Telemedicina · Barcelona · Remoto</p></div>
+          <div class="job-body">
+            <ul class="ticks">
+              <li data-i="xp.mq.1">Construyo mediQuo Clinics, la plataforma de telemedicina para clínicas, y ayudé a lanzar su <a href="https://portal.mediquo.com" target="_blank" rel="noopener">nuevo portal de pacientes</a></li>
+              <li data-i="xp.mq.2">Hice de punta a punta el formulario de preconsulta: preguntas obligatorias, progreso, adjuntos e historial de solo lectura</li>
+              <li data-i="xp.mq.3">Construí desde cero la herramienta con la que los nutricionistas preparan planes de alimentación en PDF</li>
+              <li data-i="xp.mq.4">Desarrollo el admin de operaciones: citas, agendas, liquidaciones, envíos a domicilio y alta de clínicas</li>
+              <li data-i="xp.mq.5">Creé un servidor MCP que da a los agentes de IA acceso seguro y de solo lectura a 3 bases de datos de producción</li>
+              <li data-i="xp.mq.6">Diseñé flujos agénticos que llevan un ticket de Jira a una rama y un plan, y revisan cada cambio antes del merge</li>
+              <li data-i="xp.mq.7">Trabajo en MediCore, el sistema de diseño, y en el backend: notificaciones, chat y medidas de salud</li>
+            </ul>
+            <div class="chips"><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Laravel</span><span class="chip">MCP</span><span class="chip">Claude Code</span></div>
+            <a class="link" href="#mediquo"><span data-i="xp.mq.link">Ver lo que he construido en mediQuo</span> <span class="arrow">↑</span></a>
+          </div>
+        </article>
+
+        <article class="job rv">
+          <span class="when now" data-i="xp.nm.when">2026 — Hoy</span>
+          <div><h3>North Meridian</h3><p class="role" data-i="xp.nm.role">Cofundadora</p><p class="where">Barcelona</p></div>
+          <div class="job-body">
+            <ul class="ticks">
+              <li data-i="xp.nm.1">Automatización con IA para pymes: asistentes de WhatsApp que atienden a los clientes y facturas que llegan solas al programa de gestión</li>
+            </ul>
+            <div class="chips"><span class="chip" data-i="chip.agents">Agentes de IA</span><span class="chip">Next.js</span></div>
+          </div>
+        </article>
+
+        <article class="job rv">
+          <span class="when" data-i="xp.hs.when">Ago 2025 — Ago 2026</span>
+          <div><h3>Harbour.Space University</h3><p class="role">Full Stack Developer</p><p class="where" data-i="xp.hs.where">Barcelona · Presencial</p></div>
+          <div class="job-body">
+            <ul class="ticks">
+              <li data-i="xp.hs.1">Desarrollé y mantuve las webs de la universidad de principio a fin, incluida <a href="https://harbour.space" target="_blank" rel="noopener">harbour.space</a></li>
+              <li data-i="xp.hs.2">Convertí lo que pedían varios departamentos en herramientas internas a medida y modernicé las partes antiguas</li>
+            </ul>
+            <div class="chips"><span class="chip">React</span><span class="chip">Laravel</span></div>
+          </div>
+        </article>
+
+        <article class="job rv">
+          <span class="when" data-i="xp.aw.when">Mar 2025 — Jun 2025</span>
+          <div><h3>AWARE Clinic</h3><p class="role">Frontend Developer · Freelance</p><p class="where" data-i="xp.aw.where">Vía BYT Digital Agency · Remoto</p></div>
+          <div class="job-body">
+            <ul class="ticks">
+              <li data-i="xp.aw.1">Construí desde cero su <a href="https://portal.aware.mx" target="_blank" rel="noopener">portal de pacientes</a>, que cumple la normativa HIPAA y sigue en uso</li>
+              <li data-i="xp.aw.2">Citas sincronizadas en tiempo real con la agenda de cada médico, historial clínico protegido y acceso por roles</li>
+            </ul>
+            <div class="chips"><span class="chip">Nuxt</span><span class="chip">Tailwind</span></div>
+          </div>
+        </article>
+
+        <article class="job rv">
+          <span class="when" data-i="xp.la.when">Oct 2024 — Mar 2025</span>
+          <div><h3>Ladetec</h3><p class="role" data-i="xp.la.role">Frontend Developer y Team Lead</p><p class="where" data-i="xp.la.where">Remoto</p></div>
+          <div class="job-body">
+            <ul class="ticks">
+              <li data-i="xp.la.1">Construí Pinkzebra, una tienda online con varios vendedores: catálogo, inventario, pagos y analítica para cada vendedor</li>
+              <li data-i="xp.la.2">Lideré la compra por suscripción, que añadió ingresos recurrentes</li>
+              <li data-i="xp.la.3">Dirigí al equipo de frontend: revisiones de código, mentoría a juniors y buenas prácticas</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+      <div class="edu">
+        <div class="rv"><span class="label" data-i="edu.1.when">En curso</span><b data-i="edu.1.h">Máster en Data Science</b><span>Harbour.Space University, Barcelona</span><small>Agentic AI · AI-Assisted DevOps</small></div>
+        <div class="rv" style="--d:80ms"><span class="label">2020 — 2025</span><b data-i="edu.2.h">Grado en Ciencias de la Computación</b><span>Universidad Central «Marta Abreu» de Las Villas, Cuba</span><small data-i="edu.2.s">Tesis de deep learning: predicción de energía solar, un 15,3 % mejor que LSTM</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="block" id="sobre-mi">
+    <div class="wrap about">
+      <div class="rv">
+        <span class="label"><span class="dot"></span><span data-i="ab.label">Sobre mí</span></span>
+        <h2 class="about-big" style="margin-top:18px" data-i="ab.big">Convierto ideas en software <span class="soft">que la gente usa cada día.</span></h2>
+        <div class="about-text">
+          <p data-i="ab.p1">Soy Mayda, Full Stack &amp; AI Engineer en Barcelona. Construyo productos completos: lo que ves en pantalla, lo que funciona por detrás y las herramientas de IA que ayudan a entregarlo antes y con menos fallos.</p>
+          <p data-i="ab.p2">Trabajo en la plataforma de telemedicina de <strong>mediQuo</strong>, dirijo <strong>North Meridian</strong> y estudio un máster en Data Science. Antes lideré un equipo de frontend.</p>
+          <p data-i="ab.p3">Lo que te llevas conmigo: alguien que entiende el problema, lo construye entero y lo deja probado.</p>
+        </div>
+        <div class="hero-cta" style="margin-top:32px">
+          <a class="btn btn--solid" href="assets/Mayda_Morales_CV.pdf" download><span data-i="hero.cta2">Descargar CV</span> <span class="arrow">↓</span></a>
+          <a class="btn" href="https://www.linkedin.com/in/mmviera03/" target="_blank" rel="noopener">LinkedIn <span class="arrow">↗</span></a>
+        </div>
+      </div>
+      <div class="stack-groups rv" style="--d:120ms">
+        <div class="sg"><div class="sg-head"><h4 data-i="sg.1">Ingeniería de IA</h4><span class="sg-id">MM-01</span></div><p data-i="sg.1.p">APIs de LLM (Claude), servidores MCP, tool calling, flujos agénticos, guardrails, Claude Code</p></div>
+        <div class="sg"><div class="sg-head"><h4>Frontend</h4><span class="sg-id">MM-02</span></div><p data-i="sg.2.p">React, TypeScript, Next.js, Vue, Nuxt, Tailwind, sistemas de diseño, accesibilidad</p></div>
+        <div class="sg"><div class="sg-head"><h4 data-i="sg.3">Backend y bases de datos</h4><span class="sg-id">MM-03</span></div><p>Node.js, Laravel, Python, FastAPI, PostgreSQL, MySQL, Redis</p></div>
+        <div class="sg"><div class="sg-head"><h4 data-i="sg.4">Móvil</h4><span class="sg-id">MM-04</span></div><p>React Native, SwiftUI, Kotlin</p></div>
+        <div class="sg"><div class="sg-head"><h4 data-i="sg.5">Datos y ML</h4><span class="sg-id">MM-05</span></div><p>Python, pandas, scikit-learn, XGBoost, TensorFlow, SQL</p></div>
+        <div class="sg"><div class="sg-head"><h4 data-i="sg.6">Pruebas y despliegue</h4><span class="sg-id">MM-06</span></div><p>Playwright, Docker, Kubernetes, CI/CD, Cloudflare, Terraform</p></div>
+      </div>
+    </div>
+  </section>
+
   <!-- SERVICES -->
   <section class="block" id="servicios">
     <div class="wrap">
       <div class="sec-head rv">
-        <span class="label"><span class="dot"></span>Qué puedo hacer</span>
-        <h2 class="sec-title">De la idea <span class="thin">al producto</span><br>en tus manos</h2>
-        <p class="sec-intro">Una sola persona para todo tu proyecto, de principio a fin.</p>
+        <span class="label"><span class="dot"></span><span data-i="sv.label">También freelance</span></span>
+        <h2 class="sec-title" data-i="sv.title">De la idea <span class="thin">al producto</span><br>en tus manos</h2>
+        <p class="sec-intro" data-i="sv.intro">Una sola persona para todo tu proyecto, de principio a fin.</p>
       </div>
 
       <div class="caps">
         <article class="cap rv">
           <div class="cap-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 5.5h3M11 18.5h2"/></svg></div>
-          <h3>Apps móviles</h3>
-          <p>Apps para iPhone y Android, publicadas en las tiendas.</p>
-          <span class="proof">Ejemplos: <b>Ritual</b> · <b>Evenwise</b> · <b>Forja</b></span>
+          <h3 data-i="sv.1.h">Apps móviles</h3>
+          <p data-i="sv.1.p">Apps para iPhone y Android, publicadas en las tiendas.</p>
+          <span class="proof" data-i="sv.1.x">Ejemplos: <b>Ritual</b> · <b>Evenwise</b> · <b>Forja</b></span>
         </article>
         <article class="cap rv" style="--d:80ms">
           <div class="cap-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="2.5" y="4" width="19" height="15" rx="2.5"/><path d="M2.5 8.5h19M6 6.3h.01M8.5 6.3h.01"/></svg></div>
-          <h3>Webs y plataformas</h3>
-          <p>Webs, tiendas online, reservas, pagos y áreas de clientes.</p>
-          <span class="proof">Ejemplos: <b>Portal AWARE</b> · <b>mediQuo Clinics</b></span>
+          <h3 data-i="sv.2.h">Webs y plataformas</h3>
+          <p data-i="sv.2.p">Webs, tiendas online, reservas, pagos y áreas de clientes.</p>
+          <span class="proof" data-i="sv.2.x">Ejemplos: <b>Portal de mediQuo</b> · <b>Portal AWARE</b></span>
         </article>
         <article class="cap rv" style="--d:160ms">
           <div class="cap-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M8 10h.01M16 10h.01"/><rect x="4" y="6" width="16" height="11" rx="4"/><path d="M9 14c1.8 1 4.2 1 6 0M7 17l-2 4M17 17l2 4"/></svg></div>
-          <h3>Agentes de IA</h3>
-          <p>Asistentes que atienden a tus clientes por WhatsApp y tareas repetitivas que se hacen solas.</p>
-          <span class="proof">Lo hago con <b>North Meridian</b></span>
+          <h3 data-i="sv.3.h">Agentes de IA</h3>
+          <p data-i="sv.3.p">Asistentes que atienden a tus clientes por WhatsApp, agentes que consultan tus datos sin riesgo y tareas repetitivas que se hacen solas.</p>
+          <span class="proof" data-i="sv.3.x">Ejemplos: <b>servidor MCP en mediQuo</b> · <b>North Meridian</b></span>
         </article>
         <article class="cap rv">
           <div class="cap-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M6 16l4-5 3 3 5-7"/><circle cx="18" cy="7" r="1.6"/></svg></div>
-          <h3>Datos y predicciones</h3>
-          <p>Modelos que anticipan ventas, bajas de clientes o demanda, explicados con claridad.</p>
-          <span class="proof">Ejemplos: <b>bajas de clientes</b> · <b>energía solar</b></span>
+          <h3 data-i="sv.4.h">Datos y predicciones</h3>
+          <p data-i="sv.4.p">Modelos que anticipan ventas, bajas de clientes o demanda, explicados con claridad.</p>
+          <span class="proof" data-i="sv.4.x">Ejemplos: <b>bajas de clientes</b> · <b>energía solar</b></span>
         </article>
         <article class="cap rv" style="--d:80ms">
           <div class="cap-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></div>
-          <h3>Software a medida</h3>
-          <p>Herramientas internas y conexiones entre los programas que ya usas.</p>
-          <span class="proof">Ejemplo: <b>Pinkzebra</b></span>
+          <h3 data-i="sv.5.h">Software a medida</h3>
+          <p data-i="sv.5.p">Herramientas internas y conexiones entre los programas que ya usas.</p>
+          <span class="proof" data-i="sv.5.x">Ejemplos: <b>herramienta de nutrición</b> · <b>Pinkzebra</b></span>
         </article>
         <article class="cap rv" style="--d:160ms">
           <div class="cap-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></div>
-          <h3>Rescate y calidad</h3>
-          <p>Reviso y arreglo apps o webs que fallan, y vigilo que no se vuelvan a romper.</p>
-          <span class="proof">Ejemplo: <b>Renderdrift</b></span>
+          <h3 data-i="sv.6.h">Rescate y calidad</h3>
+          <p data-i="sv.6.p">Reviso y arreglo apps o webs que fallan, y vigilo que no se vuelvan a romper.</p>
+          <span class="proof" data-i="sv.6.x">Ejemplo: <b>Renderdrift</b></span>
         </article>
       </div>
     </div>
@@ -954,342 +1939,21 @@ footer.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-betwe
   </section>
   -->
 
-  <!-- PRODUCTS -->
-  <section class="block" id="proyectos">
-    <div class="wrap">
-      <div class="sec-head rv">
-        <span class="label"><span class="dot"></span>Proyectos</span>
-        <h2 class="sec-title">Cosas que he <span class="thin">construido</span><br>y lanzado</h2>
-        <p class="sec-intro">Productos propios y trabajos para clientes, todos en uso.</p>
-      </div>
-
-      <div class="deck" id="deck">
-        <!-- Ritual -->
-        <article class="card" style="--k:0; --p:#c9a46a">
-          <div class="card-text">
-            <div class="card-top">
-              <a class="badge" href="https://ritualhabits.pages.dev/" target="_blank" rel="noopener"><i></i>Web en vivo <svg width="12" height="12"><use href="#i-ext"/></svg></a>
-              <span class="count">01 / 06</span>
-            </div>
-            <span class="eyebrow">Mi app · Android e iPhone · 2026</span>
-            <h3><img src="assets/ritual-icon-s.png" alt="" width="48" height="48">Ritual</h3>
-            <p>Una app de hábitos que usas desde la pantalla de inicio: tocas un círculo y el día queda marcado.</p>
-            <ul class="ticks">
-              <li>Para Android e iPhone</li>
-              <li>Web en 7 idiomas</li>
-              <li>Sin cuentas ni anuncios</li>
-            </ul>
-            <div class="chips"><span class="chip">Kotlin</span><span class="chip">SwiftUI</span><span class="chip">Widgets</span></div>
-            <div class="card-links"><a class="link" href="https://ritualhabits.pages.dev/" target="_blank" rel="noopener">Visitar ritualhabits.pages.dev <span class="arrow">↗</span></a></div>
-          </div>
-          <div class="card-media">
-            <div class="browser">
-              <div class="browser-bar"><i></i><i></i><i></i><span>ritualhabits.pages.dev</span></div>
-              <img src="assets/ritual-site.jpg" alt="Portada de la web de Ritual: «Marcar el día sin abrir la app», con el widget de hábitos del día" loading="lazy" width="1600" height="1000">
-            </div>
-          </div>
-        </article>
-
-        <!-- AWARE patient portal -->
-        <article class="card flip" style="--k:1; --p:#8f8cf0">
-          <div class="card-text">
-            <div class="card-top">
-              <a class="badge" href="https://portal.aware.mx/" target="_blank" rel="noopener"><i></i>Web en vivo <svg width="12" height="12"><use href="#i-ext"/></svg></a>
-              <span class="count">02 / 06</span>
-            </div>
-            <span class="eyebrow">Cliente · AWARE Clinic · México · 2025</span>
-            <h3>Portal de pacientes</h3>
-            <p>Los pacientes de la clínica crean su cuenta, piden cita con su médico y consultan su historial, con la seguridad que exige un dato de salud.</p>
-            <ul class="ticks">
-              <li>Citas conectadas a la agenda de cada médico</li>
-              <li>Historial clínico protegido (normativa HIPAA)</li>
-              <li>Hecho desde cero y en uso hoy</li>
-            </ul>
-            <div class="chips"><span class="chip">Nuxt</span><span class="chip">Tailwind</span><span class="chip">Salud</span></div>
-            <div class="card-links"><a class="link" href="https://portal.aware.mx/" target="_blank" rel="noopener">Visitar portal.aware.mx <span class="arrow">↗</span></a></div>
-          </div>
-          <div class="card-media">
-            <figure class="vid">
-              <div class="browser">
-                <div class="browser-bar"><i></i><i></i><i></i><span>Aware* · mi panel</span></div>
-                <div class="aw" id="aw" role="img" aria-label="Recreación del panel del paciente de AWARE: meta de salud al 45 %, próxima cita para confirmar, objetivos de la semana y resultados de laboratorio">
-                  <div class="aw-in">
-                    <aside class="aw-side">
-                      <b class="aw-logo">Aware<sup>*</sup></b>
-                      <nav><span class="on">Inicio</span><span>Mis citas</span><span>Antecedentes</span><span>Recetas</span><span>Nutrición</span><span>Laboratorio</span></nav>
-                      <span class="aw-lock"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="7" width="10" height="7" rx="2"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>Datos cifrados</span>
-                    </aside>
-                    <div class="aw-main">
-                      <div class="aw-top"><div><small>Jueves, 17 de julio</small><b>Hola, Lucía</b></div><span class="aw-av">LG</span></div>
-                      <div class="aw-grid">
-                        <section class="aw-card aw-goal"><small>Tu meta principal</small><b>Dormir mejor</b><div class="aw-bar"><i id="awbar"></i></div><span class="aw-pct"><b id="awpct">45%</b> completado</span></section>
-                        <section class="aw-card aw-appt"><small>Próxima cita</small><b>Consulta general</b><p>17 jul · 10:00 · Dra. Ruiz</p><span class="aw-btn" id="awbtn">Confirmar</span></section>
-                        <section class="aw-card aw-todo"><small>Objetivos de la semana</small><ul><li class="done">Caminar 30 minutos</li><li class="done">Beber 2 litros de agua</li><li class="done">Cenar antes de las 21:00</li></ul></section>
-                        <section class="aw-card aw-lab"><small>Laboratorio</small><ul><li>Glucosa<span>92</span><em class="ok">Normal</em></li><li>Colesterol<span>182</span><em class="ok">Normal</em></li><li>Vitamina D<span>24</span><em class="lo">Baja</em></li></ul></section>
-                      </div>
-                    </div>
-                    <div class="aw-toast" id="awtoast">Cita confirmada · te avisamos el día antes</div>
-                  </div>
-                </div>
-              </div>
-              <figcaption>Recreación del panel: el paciente ve sus citas, su meta de salud y sus análisis.</figcaption>
-            </figure>
-          </div>
-        </article>
-
-        <!-- Evenwise -->
-        <article class="card" style="--k:2; --p:#a9b8e6">
-          <div class="card-text">
-            <div class="card-top">
-              <a class="badge" href="https://evenwise.bellbolt.com/es/" target="_blank" rel="noopener"><i></i>Web en vivo <svg width="12" height="12"><use href="#i-ext"/></svg></a>
-              <span class="count">03 / 06</span>
-            </div>
-            <span class="eyebrow">Participé en su creación · iPhone, Mac y Android · 2026</span>
-            <h3>Evenwise</h3>
-            <p>Una app para llevar tus cuentas: haces una foto al ticket de la compra y la app lo reparte por categorías, para que tu presupuesto cuadre al céntimo.</p>
-            <ul class="ticks">
-              <li>Tus datos se quedan cifrados en tu móvil, sin cuenta ni rastreo</li>
-              <li>Web en 4 idiomas, con lista de espera para el lanzamiento</li>
-              <li>Mi parte: los avisos de fin de día y de presupuesto, en las tres plataformas</li>
-            </ul>
-            <div class="chips"><span class="chip">Swift</span><span class="chip">Kotlin</span><span class="chip">React</span></div>
-            <div class="card-links"><a class="link" href="https://evenwise.bellbolt.com/es/" target="_blank" rel="noopener">Visitar evenwise.bellbolt.com <span class="arrow">↗</span></a></div>
-          </div>
-          <div class="card-media">
-            <figure class="vid ewp-fig">
-              <div class="ewp" id="ewp">
-                <div class="ewp-screen">
-                  <img class="on" src="assets/evenwise-app-1.jpg" alt="Evenwise en el iPhone: patrimonio neto de 12.285,36 € con su gráfica de los últimos 12 meses" loading="lazy" width="552" height="1200">
-                  <img src="assets/evenwise-app-2.jpg" alt="Evenwise en el iPhone: lo gastado este mes frente a lo típico a estas alturas" loading="lazy" width="552" height="1200">
-                  <img src="assets/evenwise-app-3.jpg" alt="Evenwise en el iPhone: informe de a dónde ha ido el dinero, por categorías, en un gráfico circular" loading="lazy" width="552" height="1200">
-                </div>
-              </div>
-              <div class="ewp-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
-              <figcaption>Capturas de la app en el iPhone, con sus datos de ejemplo.</figcaption>
-            </figure>
-          </div>
-        </article>
-
-        <!-- Forja -->
-        <article class="card flip" style="--k:3; --p:#ff6b2c">
-          <div class="card-text">
-            <div class="card-top">
-              <span class="badge badge--soft"><i></i>Beta privada</span>
-              <span class="count">04 / 06</span>
-            </div>
-            <span class="eyebrow">Mi app · iPhone y Android · 2026</span>
-            <h3><img src="assets/forja-icon-s.png" alt="" width="48" height="48">Forja</h3>
-            <p>Una app para apuntar tus entrenos del gimnasio y ver cómo progresas.</p>
-            <ul class="ticks">
-              <li>Más de 800 ejercicios explicados</li>
-              <li>Descanso en la pantalla bloqueada</li>
-              <li>Gráficas de progreso y récords</li>
-            </ul>
-            <div class="chips"><span class="chip">React Native</span><span class="chip">Expo</span><span class="chip">Animaciones</span></div>
-            <div class="card-links"><a class="link" href="#contacto">Pedir acceso a la beta <span class="arrow">→</span></a></div>
-          </div>
-          <div class="card-media">
-            <div class="phone" aria-label="Pantalla de Forja durante un entreno: series de press de banca que se van marcando y la cuenta atrás del descanso" role="img">
-              <div class="screen">
-                <div class="island" id="island"><span class="ring"></span><span id="islandT">1:30</span></div>
-                <div class="f-head"><div><small>Entreno en curso</small><br><b>Empuje · Día A</b></div><span class="f-clock" id="fclock">24:17</span></div>
-                <div class="f-ex">
-                  <div class="f-ex-title">Press de banca <span>8–12 reps</span></div>
-                  <div class="f-row h"><span>Serie</span><span>Anterior</span><span>kg</span><span>Reps</span><span></span></div>
-                  <div class="f-row" data-set><span class="prev">1</span><span class="prev">80×10</span><span class="cell">80</span><span class="cell">10</span><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="#1a0b03" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L19 7"/></svg></span></div>
-                  <div class="f-row" data-set><span class="prev">2</span><span class="prev">80×9</span><span class="cell">80</span><span class="cell">10</span><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="#1a0b03" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L19 7"/></svg></span></div>
-                  <div class="f-row" data-set><span class="prev">3</span><span class="prev">80×8</span><span class="cell">82,5</span><span class="cell">9</span><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="#1a0b03" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L19 7"/></svg></span></div>
-                </div>
-                <div class="f-ex">
-                  <div class="f-ex-title">Press militar <span>3 × 10</span></div>
-                  <div class="f-row" data-set><span class="prev">1</span><span class="prev">40×10</span><span class="cell">42,5</span><span class="cell">10</span><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="#1a0b03" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L19 7"/></svg></span></div>
-                </div>
-                <div class="f-pr" id="fpr">★ Nuevo récord · 82,5 kg</div>
-                <div class="f-rest">
-                  <svg viewBox="0 0 44 44"><circle class="trk" cx="22" cy="22" r="18" fill="none" stroke-width="4"/><circle class="arc" id="farc" cx="22" cy="22" r="18" fill="none" stroke-width="4" stroke-dasharray="113.1" stroke-dashoffset="0"/></svg>
-                  <div><small>Descanso</small><b id="frest">1:30</b></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- North Meridian -->
-        <article class="card" style="--k:4; --p:#b08a4f">
-          <div class="card-text">
-            <div class="card-top">
-              <a class="badge" href="https://north-meridian.dev/" target="_blank" rel="noopener"><i></i>Web en vivo <svg width="12" height="12"><use href="#i-ext"/></svg></a>
-              <span class="count">05 / 06</span>
-            </div>
-            <span class="eyebrow">Mi empresa · Barcelona · 2026</span>
-            <h3><span class="cap-ico" style="width:48px;height:48px;border-radius:12px;background:var(--fg);color:var(--bg)"><svg viewBox="0 0 24 24" style="width:26px;height:26px"><use href="#i-nm"/></svg></span>North Meridian</h3>
-            <p>Mi empresa de automatización con IA para pymes, cofundada con Samuel Suárez. Quitamos a tu equipo el trabajo repetitivo.</p>
-            <ul class="ticks">
-              <li>Asistentes de WhatsApp que atienden a tus clientes</li>
-              <li>Facturas que llegan solas a tu programa de gestión</li>
-              <li>Diagnóstico en 2 semanas con precio cerrado</li>
-            </ul>
-            <div class="chips"><span class="chip">Next.js</span><span class="chip">Agentes de IA</span><span class="chip">Automatización</span></div>
-            <div class="card-links"><a class="link" href="https://north-meridian.dev/" target="_blank" rel="noopener">Visitar north-meridian.dev <span class="arrow">↗</span></a></div>
-          </div>
-          <div class="card-media">
-            <div class="browser">
-              <div class="browser-bar"><i></i><i></i><i></i><span>north-meridian.dev</span></div>
-              <img src="assets/nm-site.jpg" alt="Portada de North Meridian: «Stop moving data. Move your business.» con la ilustración isométrica del faro" loading="lazy" width="1600" height="1000">
-            </div>
-          </div>
-        </article>
-
-        <!-- Renderdrift -->
-        <article class="card flip" style="--k:5; --p:#ff4f9a">
-          <div class="card-text">
-            <div class="card-top">
-              <span class="badge badge--soft"><i></i>Demo bajo petición</span>
-              <span class="count">06 / 06</span>
-            </div>
-            <span class="eyebrow">Servicio propio · 2026</span>
-            <h3>Renderdrift</h3>
-            <p>Revisa tu web después de cada cambio y te avisa si algo se ve roto, antes que tus clientes.</p>
-            <ul class="ticks">
-              <li>Compara cada página en ordenador, tablet y móvil</li>
-              <li>Detectó 6 de 6 errores de prueba, sin falsas alarmas</li>
-              <li>Avisa por Slack o Telegram</li>
-            </ul>
-            <div class="chips"><span class="chip">Playwright</span><span class="chip">PostgreSQL</span><span class="chip">React</span></div>
-            <div class="card-links"><a class="link" href="#contacto">Pedir una demo <span class="arrow">→</span></a></div>
-          </div>
-          <div class="card-media">
-            <figure class="vid">
-              <div class="browser">
-                <div class="browser-bar"><i></i><i></i><i></i><span>Renderdrift · revisión</span></div>
-                <video id="rdvid" src="assets/renderdrift-demo.mp4" poster="assets/renderdrift-poster.jpg" muted loop playsinline preload="metadata" width="1600" height="1000" aria-label="Grabación de Renderdrift: compara la página de precios aprobada con la nueva, marca en rojo el botón que se movió y el cambio se rechaza"></video>
-              </div>
-              <figcaption>Vídeo real: compara la web buena con la nueva, marca en rojo lo que cambió y se rechaza con un clic.</figcaption>
-            </figure>
-          </div>
-        </article>
-      </div>
-
-      <div class="more">
-        <div class="more-head rv">
-          <h3>Proyectos con datos e IA</h3>
-          <a class="link" href="https://github.com/maydamv" target="_blank" rel="noopener">Todo en GitHub <span class="arrow">↗</span></a>
-        </div>
-        <div class="minis">
-          <a class="mini rv" href="https://github.com/maydamv/customer-churn-prediction" target="_blank" rel="noopener">
-            <div class="mini-top"><span class="label">Predicción</span><span class="gh">GitHub ↗</span></div>
-            <h4>¿Qué clientes se van a ir?</h4>
-            <p>Avisa de los clientes con riesgo de darse de baja para retenerlos a tiempo. Detecta a 8 de cada 10.</p>
-            <span class="stack">Python · Machine learning</span>
-          </a>
-          <a class="mini rv" style="--d:80ms" href="https://github.com/maydamv/fraudguard-data-architecture" target="_blank" rel="noopener">
-            <div class="mini-top"><span class="label">Pagos</span><span class="gh">GitHub ↗</span></div>
-            <h4>Fraude detectado al instante</h4>
-            <p>Diseño para revisar más de 50 millones de pagos al día y bloquear los sospechosos en menos de 0,2 segundos.</p>
-            <span class="stack">Arquitectura de datos</span>
-          </a>
-          <div class="mini rv" style="--d:160ms">
-            <div class="mini-top"><span class="label">Energía · Tesis</span><span class="priv">UCLV 2025</span></div>
-            <h4>Cuánta energía darán los paneles solares</h4>
-            <p>Un modelo de IA que prevé la producción de 7 parques solares, un 15 % más preciso que los habituales.</p>
-            <span class="stack">Deep learning</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section class="block" id="sobre-mi">
-    <div class="wrap about">
-      <div class="rv">
-        <span class="label"><span class="dot"></span>Sobre mí</span>
-        <h2 class="about-big" style="margin-top:18px">Convierto ideas en software <span class="soft">que la gente usa cada día.</span></h2>
-        <div class="about-text">
-          <p>Soy Mayda, ingeniera de software y de IA en Barcelona. Construyo productos completos: lo que ves en pantalla y todo lo que funciona por detrás.</p>
-          <p>Trabajo en la plataforma de telemedicina de <strong>MediQuo</strong>, dirijo <strong>North Meridian</strong> y estudio un máster en Data Science.</p>
-        </div>
-        <div class="stats">
-          <div class="stat"><b>4+</b><span>años creando software</span></div>
-          <div class="stat"><b>5</b><span>productos propios</span></div>
-          <div class="stat"><b>ES·EN</b><span>idiomas de trabajo</span></div>
-        </div>
-      </div>
-      <div class="stack-groups rv" style="--d:120ms">
-        <div class="sg"><h4>Web</h4><p>React, TypeScript, Next.js, Vue, Nuxt, Tailwind</p></div>
-        <div class="sg"><h4>Servidor y bases de datos</h4><p>Node.js, Laravel, Python, PostgreSQL, Redis</p></div>
-        <div class="sg"><h4>Móvil</h4><p>React Native, SwiftUI, Kotlin</p></div>
-        <div class="sg"><h4>IA y datos</h4><p>Agentes con LLMs, MCP, Claude Code, scikit-learn, TensorFlow</p></div>
-        <div class="sg"><h4>Despliegue</h4><p>Docker, Kubernetes, Cloudflare, Terraform</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- EXPERIENCE -->
-  <section class="block" id="experiencia">
-    <div class="wrap">
-      <div class="sec-head rv">
-        <span class="label"><span class="dot"></span>Experiencia</span>
-        <h2 class="sec-title">Mi <span class="thin">recorrido</span></h2>
-        <p class="sec-intro">Salud, educación y comercio electrónico.</p>
-      </div>
-      <div class="xp">
-        <article class="job rv">
-          <span class="when now">2026 — Hoy</span>
-          <div><h3>North Meridian</h3><p class="where">Barcelona · Cofundadora</p></div>
-          <ul class="ticks"><li>Automatización con IA para pymes</li></ul>
-        </article>
-        <article class="job rv">
-          <span class="when now">May 2026 — Hoy</span>
-          <div><h3>MediQuo</h3><p class="where">Telemedicina · Full Stack Developer</p></div>
-          <ul class="ticks">
-            <li>Construyo la plataforma de videoconsulta para clínicas y ayudé a lanzar su <a href="https://portal.mediquo.com" target="_blank" rel="noopener">nuevo portal</a></li>
-            <li>Mantengo el sistema de diseño que comparten todos sus productos</li>
-          </ul>
-        </article>
-        <article class="job rv">
-          <span class="when">Ago 2025 — Ago 2026</span>
-          <div><h3>Harbour.Space University</h3><p class="where">Barcelona · Full Stack Developer</p></div>
-          <ul class="ticks">
-            <li>Desarrollé las webs de la universidad, incluida <a href="https://harbour.space" target="_blank" rel="noopener">harbour.space</a>, y herramientas para sus departamentos</li>
-          </ul>
-        </article>
-        <article class="job rv">
-          <span class="when">Mar 2025 — Jun 2025</span>
-          <div><h3>AWARE Clinic</h3><p class="where">Vía BYT Digital Agency · Freelance</p></div>
-          <ul class="ticks">
-            <li>Construí desde cero su <a href="https://portal.aware.mx" target="_blank" rel="noopener">portal de pacientes</a>, con citas e historial clínico</li>
-          </ul>
-        </article>
-        <article class="job rv">
-          <span class="when">Oct 2024 — Mar 2025</span>
-          <div><h3>Ladetec</h3><p class="where">Frontend Developer y Team Lead</p></div>
-          <ul class="ticks">
-            <li>Construí Pinkzebra, una tienda online con varios vendedores y compras por suscripción</li>
-            <li>Dirigí al equipo de frontend</li>
-          </ul>
-        </article>
-      </div>
-      <div class="edu">
-        <div class="rv"><span class="label">En curso</span><b>Máster en Data Science</b><span>Harbour.Space University, Barcelona</span></div>
-        <div class="rv" style="--d:80ms"><span class="label">2020 — 2025</span><b>Grado en Ciencias de la Computación</b><span>Universidad Central «Marta Abreu» de Las Villas, Cuba</span></div>
-      </div>
-    </div>
-  </section>
-
   <!-- FAQ -->
   <section class="block" id="faq">
     <div class="wrap">
       <div class="sec-head rv">
-        <span class="label"><span class="dot"></span>Preguntas frecuentes</span>
-        <h2 class="sec-title">Antes de <span class="thin">que preguntes</span></h2>
+        <span class="label"><span class="dot"></span><span data-i="faq.label">Preguntas frecuentes</span></span>
+        <h2 class="sec-title" data-i="faq.title">Antes de <span class="thin">que preguntes</span></h2>
       </div>
       <div class="faq rv">
-        <details><summary>¿Necesito saber de tecnología?</summary><p>No. Te lo explico todo con palabras normales. Tú decides qué necesitas; yo me ocupo del resto.</p></details>
-        <details><summary>¿De quién es la app o la web?</summary><p>Tuya. Al terminar te doy todos los accesos.</p></details>
-        <details><summary>¿Cómo se paga?</summary><p>Por partes, según lo acordado en la propuesta antes de empezar.</p></details>
-        <details><summary>¿Puedes arreglar algo que hizo otra persona?</summary><p>Sí. Empiezo con una revisión y te digo qué hay que arreglar y cuánto cuesta.</p></details>
-        <details><summary>¿Qué pasa después del lanzamiento?</summary><p>Arreglo cualquier fallo gratis durante 30 días. Después puedes seguir con mantenimiento mensual o por horas.</p></details>
+        <details open><summary data-i="faq.0.q">¿Qué tipo de puesto buscas?</summary><p data-i="faq.0.a">Full Stack Engineer o AI Engineer, en Barcelona, en remoto o híbrido. Trabajo en español y en inglés.</p></details>
+        <details><summary data-i="faq.6.q">¿También haces proyectos freelance?</summary><p data-i="faq.6.a">Sí. Empiezo con una llamada gratis y después recibes el precio y las fechas por escrito.</p></details>
+        <details><summary data-i="faq.1.q">¿Necesito saber de tecnología?</summary><p data-i="faq.1.a">No. Te lo explico todo con palabras normales. Tú decides qué necesitas; yo me ocupo del resto.</p></details>
+        <details><summary data-i="faq.2.q">¿De quién es la app o la web?</summary><p data-i="faq.2.a">Tuya. Al terminar te doy todos los accesos.</p></details>
+        <details><summary data-i="faq.3.q">¿Cómo se paga?</summary><p data-i="faq.3.a">Por partes, según lo acordado en la propuesta antes de empezar.</p></details>
+        <details><summary data-i="faq.4.q">¿Puedes arreglar algo que hizo otra persona?</summary><p data-i="faq.4.a">Sí. Empiezo con una revisión y te digo qué hay que arreglar y cuánto cuesta.</p></details>
+        <details><summary data-i="faq.5.q">¿Qué pasa después del lanzamiento?</summary><p data-i="faq.5.a">Arreglo cualquier fallo gratis durante 30 días. Después puedes seguir con mantenimiento mensual o por horas.</p></details>
       </div>
     </div>
   </section>
@@ -1298,10 +1962,13 @@ footer.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-betwe
   <section class="contact" id="contacto">
     <div class="hero-glow" aria-hidden="true"></div>
     <div class="wrap">
-      <span class="label"><span class="dot"></span>Contacto</span>
-      <h2 class="contact-title" style="margin-top:20px">Hablemos<span class="thin">.</span></h2>
+      <span class="label"><span class="dot"></span><span data-i="ct.label">Contacto</span></span>
+      <h2 class="contact-title" style="margin-top:20px"><span data-i="ct.title">Hablemos</span><span class="thin">.</span></h2>
       <div class="contact-grid">
-        <p>Cuéntame qué necesitas y para cuándo. Respondo en español o en inglés.</p>
+        <div class="contact-lead">
+          <p data-i="ct.p">¿Buscas una Full Stack &amp; AI Engineer para tu equipo, o tienes un proyecto en mente? Escríbeme. Respondo en español o en inglés.</p>
+          <a class="btn" href="assets/Mayda_Morales_CV.pdf" download><span data-i="hero.cta2">Descargar CV</span> <span class="arrow">↓</span></a>
+        </div>
         <div>
           <div class="mail">
             <a href="mailto:mayda.morales.dev@gmail.com" id="mail">mayda.morales.dev@gmail.com</a>
@@ -1321,7 +1988,7 @@ footer.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-betwe
 <footer class="foot">
   <div class="wrap">
     <span>© <span id="year">2026</span> Mayda Morales Viera</span>
-    <span>Hecho a mano en Barcelona</span>
+    <span data-i="foot.made">Hecho a mano en Barcelona</span>
   </div>
 </footer>
 
@@ -1329,6 +1996,180 @@ footer.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-betwe
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const root = document.documentElement;
+
+  /* ---------- language: Spanish lives in the HTML, English in this table ---------- */
+  const EN = {
+    'a11y.home': 'Mayda Morales, home', 'a11y.sections': 'Sections', 'a11y.lang': 'Language', 'a11y.theme': 'Switch between light and dark theme',
+    'nav.projects': 'Work', 'nav.xp': 'Experience', 'nav.about': 'About', 'nav.services': 'Services', 'nav.cta': "Let's talk",
+    'hero.tag': 'Barcelona · Remote or hybrid · ES / EN', 'hero.status': 'Open to opportunities',
+    'hero.sub': 'Apps · Software · <em>AI agents</em>', 'hero.build': 'I build', 'hero.work': 'that actually work.',
+    'rot.1': 'mobile apps', 'rot.2': 'websites', 'rot.3': 'AI agents', 'rot.4': 'health software', 'rot.5': 'custom software', 'rot.6': 'data dashboards',
+    'hero.intro': "I'm Mayda, a Full Stack &amp; AI Engineer. At <strong>mediQuo</strong> I build the telemedicine platform for clinics, from the database to the screen, and the AI tooling the team works with: an MCP server and agentic workflows that review every change.",
+    'hero.cta1': 'See my work', 'hero.cta2': 'Download CV', 'hero.cta3': 'Get in touch', 'hero.alt': 'Portrait of Mayda Morales Viera', 'hero.with': "I've worked with",
+    'fact.1': 'years building software that runs in production', 'fact.2': 'products and tools built at mediQuo',
+    'fact.3': 'production databases AI agents can query with no risk', 'fact.4': 'products of my own, from idea to app store',
+
+    'sv.label': 'Also freelance', 'sv.title': 'From the idea <span class="thin">to the product</span><br>in your hands', 'sv.intro': 'One person for your whole project, start to finish.',
+    'sv.1.h': 'Mobile apps', 'sv.1.p': 'Apps for iPhone and Android, published in the stores.', 'sv.1.x': 'Examples: <b>Ritual</b> · <b>Evenwise</b> · <b>Forja</b>',
+    'sv.2.h': 'Websites and platforms', 'sv.2.p': 'Websites, online shops, bookings, payments and customer areas.', 'sv.2.x': 'Examples: <b>mediQuo portal</b> · <b>AWARE portal</b>',
+    'sv.3.h': 'AI agents', 'sv.3.p': 'Assistants that answer your customers on WhatsApp, agents that query your data with no risk, and repetitive tasks that run on their own.', 'sv.3.x': 'Examples: <b>MCP server at mediQuo</b> · <b>North Meridian</b>',
+    'sv.4.h': 'Data and predictions', 'sv.4.p': 'Models that anticipate sales, customer churn or demand, explained clearly.', 'sv.4.x': 'Examples: <b>customer churn</b> · <b>solar power</b>',
+    'sv.5.h': 'Custom software', 'sv.5.p': 'Internal tools and connections between the programs you already use.', 'sv.5.x': 'Examples: <b>nutrition tool</b> · <b>Pinkzebra</b>',
+    'sv.6.h': 'Rescue and quality', 'sv.6.p': "I review and fix apps or websites that fail, and watch that they don't break again.", 'sv.6.x': 'Example: <b>Renderdrift</b>',
+
+    'pj.label': 'Work', 'pj.title': 'Things I\'ve <span class="thin">built</span><br>and shipped', 'pj.intro': 'My work at mediQuo, my own products and client projects. All in use.',
+    'mq.label': 'My current job · since May 2026', 'mq.at': 'At', 'mq.tabs': "What I've built at mediQuo", 'mq.note': 'Screens recreated with sample data',
+    'mq.intro': 'Telemedicine for clinics: the patient books an appointment, fills in a pre-consultation form and joins the video visit, and the clinic runs everything from its panel. I work on the frontend and the backend, and I build the team\'s AI tooling.',
+    'mq1.tab': 'Patient portal', 'mq1.sub': 'Appointments, video visits, records', 'mq1.eye': 'Frontend · In production',
+    'mq1.alt': 'Recreation of the patient portal home: next video visit with its pre-consultation at 80%, weight trend and active prescription',
+    'mq1.p': 'The site where clinic patients book appointments, get ready for their visit and talk to their professional. I helped launch it and keep building it every week.',
+    'mq1.t1': 'Booking, waiting room and video visit, designed for mobile', 'mq1.t2': 'Medical history, health measurements with a weight chart, prescriptions and documents',
+    'mq1.t3': 'In 5 languages, with email notifications each patient chooses', 'mq1.link': 'Visit portal.mediquo.com',
+    'm1.n1': 'Home', 'm1.n2': 'Agenda', 'm1.n3': 'Book appointment', 'm1.n4': 'Medical history', 'm1.n5': 'Prescriptions', 'm1.n6': 'Documents',
+    'm1.date': 'Tuesday, 1 December', 'm1.hi': 'Good morning, Lucía', 'm1.next': 'Next appointment', 'm1.visit': 'Video visit · Nutrition', 'm1.when': 'Thu 3 Dec · 10:30 · Dr. Ruiz',
+    'm1.pre': 'Pre-consultation form', 'm1.pct': '80%', 'm1.room': 'The waiting room opens 10 min before', 'm1.join': 'Join the video visit',
+    'm1.weight': 'Weight', 'm1.kg': '68.4 kg <em class="m-down">−1.8 kg</em>', 'm1.rx': 'Active prescription', 'm1.drug': 'Vitamin D 25,000 IU', 'm1.valid': 'Valid for 18 more days',
+
+    'mq2.tab': 'Nutritionist tool', 'mq2.sub': 'Meal plans as PDF', 'mq2.eye': 'Built from scratch · Internal tool',
+    'mq2.alt': 'Recreation of the nutrition tool: the steps of the plan on the left and the PDF preview with the weekly menu on the right',
+    'mq2.p': "Each nutritionist prepares their patient's plan step by step and downloads it as a branded PDF, ready to send.",
+    'mq2.t1': 'Questionnaire, goals, weekly menu, food swaps and shopping list', 'mq2.t2': 'A PDF preview that draws itself as the plan is filled in', 'mq2.t3': 'Team templates, imported from Excel or CSV',
+    'm2.bar': 'Nutrition plans · mediQuo', 'm2.who': 'Patient · Lucía G.', 'm2.title': 'Meal plan', 'm2.s1': 'Questionnaire', 'm2.s2': 'Goals', 'm2.s3': 'Menu guidelines',
+    'm2.s4': 'Weekly menu', 'm2.s5': 'Food swaps', 'm2.s6': 'Shopping list', 'm2.dl': 'Download PDF', 'm2.by': 'Dr. Ruiz · Nutritionist',
+    'm2.d1': 'Mon', 'm2.d2': 'Tue', 'm2.d3': 'Wed', 'm2.d4': 'Thu', 'm2.d5': 'Fri', 'm2.r1': 'Breakfast', 'm2.r2': 'Lunch', 'm2.r3': 'Dinner', 'm2.prev': 'PDF preview',
+
+    'mq3.tab': 'Pre-consultation form', 'mq3.sub': 'From patient to professional', 'mq3.eye': 'Full stack · Portal, console and backend',
+    'mq3.alt': 'Recreation of the pre-consultation: the patient answers a required question and attaches a lab report, and the professional gets the summary in their console',
+    'mq3.p': 'Before the appointment, the patient answers the questions for their service and attaches whatever is needed. The professional has it in front of them when the visit starts.',
+    'mq3.t1': 'Different questions per service and appointment type, with the required ones marked', 'mq3.t2': 'The patient confirms their history and health data, and attaches photos and documents',
+    'mq3.t3': 'Built end to end: API, patient portal, professional console and admin',
+    'm3.bar': 'portal.mediquo.com · pre-consultation', 'm3.count': '3 of 4 required questions', 'm3.q1': 'Do you take any medication?', 'm3.req': 'Required', 'm3.yes': 'Yes',
+    'm3.q2': 'Recent lab results', 'm3.file': 'lab-report-november.pdf', 'm3.send': 'Send to the professional', 'm3.console': "Professional's console", 'm3.got': 'Pre-consultation received',
+    'm3.a1': '<b>Medication:</b> yes, vitamin D', 'm3.a2': '<b>Weight and height:</b> confirmed', 'm3.a3': '<b>Attachments:</b> 1 document',
+
+    'mq4.tab': 'Operations admin', 'mq4.sub': 'Appointments, schedules, settlements', 'mq4.eye': 'Frontend · Internal tool',
+    'mq4.alt': "Recreation of the operations admin: the week's appointments with the status of each pre-consultation and appointment",
+    'mq4.p': 'The panel the operations team uses to run the clinics day to day, from any device.',
+    'mq4.t1': "Appointments, schedules and holidays, with each appointment's change history", 'mq4.t2': 'Professional settlements and home deliveries', 'mq4.t3': 'Onboarding new clinics, with their organisation and users',
+    'm4.bar': 'Clinics admin · mediQuo', 'm4.t1': 'Appointments', 'm4.t2': 'Schedules', 'm4.t3': 'Settlements', 'm4.t4': 'Patients', 'm4.t5': 'Holidays', 'm4.t6': 'Home delivery',
+    'm4.search': 'Search patient…', 'm4.f1': 'Clinic: all', 'm4.f2': 'This week', 'm4.h1': 'Patient', 'm4.h2': 'Professional', 'm4.h3': 'Time', 'm4.h4': 'Pre-consultation', 'm4.h5': 'Status',
+    'm4.sent': 'Sent', 'm4.done': 'Finished', 'm4.pend': 'Pending', 'm4.conf': 'Confirmed', 'm4.noshow': 'No-show', 'm4.toast': 'Appointment rescheduled · change history updated',
+
+    'mq5.sub': 'Design system', 'mq5.eye': 'Design system · Internal package',
+    'mq5.alt': 'Recreation of MediCore: buttons, status badges, progress bar, colours, switch and text field',
+    'mq5.p': "The building blocks behind mediQuo's web products: buttons, cards, forms, colours and type, the same in every product.",
+    'mq5.t1': 'Accessible components, with checked contrast and dark mode', 'mq5.t2': 'I add new components, like the progress bar and the medical history record', 'mq5.t3': 'I moved the whole patient portal onto MediCore',
+    'm5.bar': 'MediCore · components', 'm5.meta': 'React 19 · Tailwind v4 · light and dark', 'm5.cancel': 'Cancel', 'm5.off': 'Cancelled', 'm5.aa': 'AA contrast · 4.5:1', 'm5.step': 'Step 2 of 3',
+    'm5.mail': 'Email notifications', 'm5.field': 'Reason for the visit',
+
+    'mq6.tab': 'AI tooling', 'mq6.sub': 'MCP server and agentic workflows', 'mq6.eye': 'AI Engineering · Internal tooling', 'mq6.h': 'AI tooling for the team',
+    'mq6.alt': 'Recreation of a session with an AI agent: a read-only query that is accepted, an attempt to change data that is rejected, and two workflows that prepare and review a task',
+    'mq6.p': 'So an AI agent can investigate a bug against real data without being able to change anything, and so every task arrives reviewed before it ships.',
+    'mq6.t1': 'Read-only MCP server over 3 production databases, with two independent layers of protection', 'mq6.t2': 'Time and row limits on every query, and an audit log of all of them',
+    'mq6.t3': 'Agentic workflows: from a Jira ticket to a branch and a plan, and a pre-merge review with QA and screenshots',
+    'm6.bar': 'Terminal · AI agent', 'm6.ask': 'How many appointments were rescheduled this week?', 'm6.ro': 'read-only', 'm6.ok1': '✓ 1 row · 38 ms · written to the audit log',
+    'm6.no': '✕ Rejected: only read queries are accepted', 'm6.ok2': '✓ Ticket read · branch created · plan proposed', 'm6.ok3': '✓ Tests · types · lint · translations · build · QA screenshots',
+
+    'deck.title': 'My own products and client work', 'dk.live': 'Live site', 'chip.agents': 'AI agents', 'chip.auto': 'Automation', 'chip.health': 'Health', 'chip.anim': 'Animations',
+    'dk1.eye': 'My app · Android and iPhone · 2026', 'dk1.p': 'A habit app you use from the home screen: tap a circle and the day is marked.',
+    'dk1.t1': 'For Android and iPhone', 'dk1.t2': 'Website in 7 languages', 'dk1.t3': 'No accounts, no ads', 'dk1.link': 'Visit ritualhabits.pages.dev',
+    'dk1.alt': "Ritual's website home, with the widget showing the day's habits",
+    'dk2.eye': 'Client · AWARE Clinic · Mexico · 2025', 'dk2.h': 'Patient portal',
+    'dk2.p': "The clinic's patients create an account, book with their doctor and check their records, with the security health data requires.",
+    'dk2.t1': "Appointments synced with each doctor's calendar", 'dk2.t2': 'Protected health records (HIPAA)', 'dk2.t3': 'Built from scratch and in use today', 'dk2.link': 'Visit portal.aware.mx',
+    'dk2.alt': "Recreation of AWARE's patient dashboard: health goal at 45%, next appointment to confirm, weekly goals and lab results",
+    'dk2.cap': 'Recreated dashboard: the patient sees their appointments, health goal and lab results.',
+    'aw.n2': 'My appointments', 'aw.n3': 'History', 'aw.n5': 'Nutrition', 'aw.n6': 'Lab', 'aw.lock': 'Encrypted data', 'aw.date': 'Thursday, 17 July', 'aw.hi': 'Hi, Lucía',
+    'aw.goal': 'Your main goal', 'aw.sleep': 'Sleep better', 'aw.pct': 'completed', 'aw.visit': 'General check-up', 'aw.when': '17 Jul · 10:00 · Dr. Ruiz', 'aw.week': "This week's goals",
+    'aw.w1': 'Walk for 30 minutes', 'aw.w2': 'Drink 2 litres of water', 'aw.w3': 'Have dinner before 9 pm', 'aw.l1': 'Glucose', 'aw.l2': 'Cholesterol', 'aw.l3': 'Vitamin D',
+    'aw.ok': 'Normal', 'aw.low': 'Low', 'aw.toast': "Appointment confirmed · we'll remind you the day before",
+    'dk3.eye': 'I helped build it · iPhone, Mac and Android · 2026',
+    'dk3.p': 'An app for your finances: take a photo of the receipt and the app splits it into categories, so your budget adds up to the cent.',
+    'dk3.t1': 'Your data stays encrypted on your phone, with no account and no tracking', 'dk3.t2': 'Website in 4 languages, with a waiting list for launch',
+    'dk3.t3': 'My part: the end-of-day and budget notifications, on all three platforms', 'dk3.link': 'Visit evenwise.bellbolt.com',
+    'dk3.a1': 'Evenwise on iPhone: net worth with its chart for the last 12 months', 'dk3.a2': 'Evenwise on iPhone: spending this month compared with what is typical by now',
+    'dk3.a3': 'Evenwise on iPhone: a report of where the money went, by category, as a pie chart', 'dk3.cap': 'Screenshots of the app on iPhone, with its sample data.',
+    'dk4.badge': 'Private beta', 'dk4.eye': 'My app · iPhone and Android · 2026', 'dk4.p': 'An app to log your gym workouts and see how you progress.',
+    'dk4.t1': 'Over 800 exercises explained', 'dk4.t2': 'Rest timer on the lock screen', 'dk4.t3': 'Progress charts and personal records', 'dk4.link': 'Ask for beta access',
+    'dk4.alt': 'Forja during a workout: bench press sets being ticked off and the rest countdown',
+    'f.now': 'Workout in progress', 'f.day': 'Push · Day A', 'f.ex1': 'Bench press', 'f.set': 'Set', 'f.prev': 'Previous', 'f.ex2': 'Overhead press', 'f.pr': '★ New record · 82.5 kg', 'f.rest': 'Rest', 'f.c1': '82.5', 'f.c2': '42.5',
+    'dk5.eye': 'My company · Barcelona · 2026', 'dk5.p': "My AI automation company for small businesses, co-founded with Samuel Suárez. We take the repetitive work off your team's plate.",
+    'dk5.t1': 'WhatsApp assistants that answer your customers', 'dk5.t2': 'Invoices that reach your accounting software on their own', 'dk5.t3': 'A diagnosis in 2 weeks, at a fixed price', 'dk5.link': 'Visit north-meridian.dev',
+    'dk5.alt': "North Meridian's home page, with the isometric lighthouse illustration",
+    'dk6.badge': 'Demo on request', 'dk6.eye': 'My own service · 2026', 'dk6.p': 'It checks your website after every change and tells you if something looks broken, before your customers notice.',
+    'dk6.t1': 'Compares every page on desktop, tablet and mobile', 'dk6.t2': 'Caught 6 out of 6 test bugs, with no false alarms', 'dk6.t3': 'Alerts on Slack or Telegram', 'dk6.link': 'Ask for a demo',
+    'dk6.alt': 'Recording of Renderdrift: it compares the approved pricing page with the new one, marks the button that moved in red, and the change is rejected',
+    'dk6.cap': 'Real recording: it compares the good site with the new one, marks what changed in red, and you reject it with one click.',
+    'mo.h': 'Data and AI projects', 'mo.gh': 'Everything on GitHub',
+    'mo1.k': 'Prediction', 'mo1.h': 'Which customers are about to leave?', 'mo1.p': 'Flags customers at risk of cancelling so you can keep them in time. It catches 8 out of 10.',
+    'mo2.k': 'Payments', 'mo2.h': 'Fraud caught instantly', 'mo2.p': 'A design to check over 50 million payments a day and block suspicious ones in under 0.2 seconds.', 'mo2.s': 'Data architecture',
+    'mo3.k': 'Energy · Thesis', 'mo3.h': 'How much power the solar panels will give', 'mo3.p': 'An AI model that forecasts the output of 7 solar farms, 15% more accurate than the usual ones.',
+
+    'xp.label': 'Experience', 'xp.title': 'My <span class="thin">path</span>', 'xp.intro': 'Health, education and e-commerce. Always on products real people use.',
+    'xp.mq.when': 'May 2026 — Present', 'xp.mq.where': 'Telemedicine · Barcelona · Remote',
+    'xp.mq.1': 'I build mediQuo Clinics, the telemedicine platform for clinics, and helped launch its <a href="https://portal.mediquo.com" target="_blank" rel="noopener">new patient portal</a>',
+    'xp.mq.2': 'Built the pre-consultation form end to end: required questions, progress, attachments and read-only history',
+    'xp.mq.3': 'Built from scratch the tool nutritionists use to prepare meal plans as PDFs',
+    'xp.mq.4': 'I develop the operations admin: appointments, schedules, settlements, home deliveries and clinic onboarding',
+    'xp.mq.5': 'Created an MCP server that gives AI agents safe, read-only access to 3 production databases',
+    'xp.mq.6': 'Designed agentic workflows that take a Jira ticket to a branch and a plan, and review every change before merge',
+    'xp.mq.7': 'I work on MediCore, the design system, and on the backend: notifications, chat and health measurements',
+    'xp.mq.link': "See what I've built at mediQuo",
+    'xp.nm.when': '2026 — Present', 'xp.nm.role': 'Co-founder', 'xp.nm.1': 'AI automation for small businesses: WhatsApp assistants that answer customers and invoices that reach the accounting software on their own',
+    'xp.hs.when': 'Aug 2025 — Aug 2026', 'xp.hs.where': 'Barcelona · On-site',
+    'xp.hs.1': 'Developed and maintained the university\'s websites end to end, including <a href="https://harbour.space" target="_blank" rel="noopener">harbour.space</a>',
+    'xp.hs.2': 'Turned requests from several departments into custom internal tools and modernised the legacy parts',
+    'xp.aw.when': 'Mar 2025 — Jun 2025', 'xp.aw.where': 'Via BYT Digital Agency · Remote',
+    'xp.aw.1': 'Built their <a href="https://portal.aware.mx" target="_blank" rel="noopener">patient portal</a> from scratch; it is HIPAA-compliant and still in use',
+    'xp.aw.2': "Appointments synced in real time with each doctor's calendar, protected health records and role-based access",
+    'xp.la.when': 'Oct 2024 — Mar 2025', 'xp.la.role': 'Frontend Developer &amp; Team Lead', 'xp.la.where': 'Remote',
+    'xp.la.1': 'Built Pinkzebra, a multi-seller online shop: catalogue, inventory, payments and analytics for each seller',
+    'xp.la.2': 'Led the subscription purchase feature, which added recurring revenue', 'xp.la.3': 'Led the frontend team: code reviews, mentoring juniors and best practices',
+    'edu.1.when': 'In progress', 'edu.1.h': 'MSc in Data Science', 'edu.2.h': 'BSc in Computer Science', 'edu.2.s': 'Deep-learning thesis: solar power forecasting, 15.3% better than LSTM',
+
+    'ab.label': 'About me', 'ab.big': 'I turn ideas into software <span class="soft">people use every day.</span>',
+    'ab.p1': "I'm Mayda, a Full Stack &amp; AI Engineer in Barcelona. I build complete products: what you see on screen, what runs behind it and the AI tooling that helps ship it sooner and with fewer bugs.",
+    'ab.p2': "I work on <strong>mediQuo</strong>'s telemedicine platform, run <strong>North Meridian</strong> and am studying an MSc in Data Science. Before that I led a frontend team.",
+    'ab.p3': 'What you get with me: someone who understands the problem, builds the whole thing and leaves it tested.',
+    'sg.1': 'AI engineering', 'sg.1.p': 'LLM APIs (Claude), MCP servers, tool calling, agentic workflows, guardrails, Claude Code',
+    'sg.2.p': 'React, TypeScript, Next.js, Vue, Nuxt, Tailwind, design systems, accessibility', 'sg.3': 'Backend and databases', 'sg.4': 'Mobile', 'sg.5': 'Data and ML', 'sg.6': 'Testing and deployment',
+
+    'faq.label': 'Frequently asked', 'faq.title': 'Before <span class="thin">you ask</span>',
+    'faq.0.q': 'What kind of role are you looking for?', 'faq.0.a': 'Full Stack Engineer or AI Engineer, in Barcelona, remote or hybrid. I work in Spanish and English.',
+    'faq.6.q': 'Do you also take freelance projects?', 'faq.6.a': 'Yes. I start with a free call, and then you get the price and the dates in writing.',
+    'faq.1.q': 'Do I need to know about technology?', 'faq.1.a': 'No. I explain everything in plain words. You decide what you need; I take care of the rest.',
+    'faq.2.q': 'Who owns the app or the website?', 'faq.2.a': 'You do. When we finish I hand over every access.',
+    'faq.3.q': 'How does payment work?', 'faq.3.a': 'In stages, as agreed in the proposal before we start.',
+    'faq.4.q': 'Can you fix something someone else built?', 'faq.4.a': 'Yes. I start with a review and tell you what needs fixing and what it costs.',
+    'faq.5.q': 'What happens after launch?', 'faq.5.a': 'I fix any bug for free for 30 days. After that you can continue with monthly or hourly maintenance.',
+    'ct.label': 'Contact', 'ct.title': "Let's talk", 'ct.p': 'Looking for a Full Stack &amp; AI Engineer for your team, or have a project in mind? Write to me. I reply in Spanish or English.',
+    'foot.made': 'Handmade in Barcelona',
+  };
+  const UI = {
+    es: { copy: 'Copiar', copied: 'Copiado', selected: 'Seleccionado', confirm: 'Confirmar', confirmed: 'Confirmada ✓',
+      desc: 'Mayda Morales Viera, Full Stack & AI Engineer en Barcelona. Telemedicina en mediQuo, agentes de IA, servidores MCP, apps móviles y plataformas web.' },
+    en: { copy: 'Copy', copied: 'Copied', selected: 'Selected', confirm: 'Confirm', confirmed: 'Confirmed ✓',
+      desc: 'Mayda Morales Viera, Full Stack & AI Engineer in Barcelona. Telemedicine at mediQuo, AI agents, MCP servers, mobile apps and web platforms.' },
+  };
+  const i18nNodes = [...document.querySelectorAll('[data-i]')].map((el) => ({ el, key: el.dataset.i, es: el.innerHTML }));
+  const i18nAttrs = [...document.querySelectorAll('[data-ia]')].flatMap((el) => el.dataset.ia.split(',').map((pair) => {
+    const [attr, key] = pair.split('='); return { el, attr, key, es: el.getAttribute(attr) };
+  }));
+  let lang = root.lang === 'en' ? 'en' : 'es';
+  const t = (k) => UI[lang][k];
+  const langHooks = [];
+  const setLang = (next, remember) => {
+    lang = next === 'en' ? 'en' : 'es';
+    root.lang = lang;
+    for (const n of i18nNodes) n.el.innerHTML = lang === 'en' && EN[n.key] != null ? EN[n.key] : n.es;
+    for (const a of i18nAttrs) a.el.setAttribute(a.attr, lang === 'en' && EN[a.key] != null ? EN[a.key].replace(/<[^>]+>/g, '') : a.es);
+    for (const b of document.querySelectorAll('.lang button')) b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+    for (const m of document.querySelectorAll('meta[name="description"], meta[property="og:description"]')) m.content = t('desc');
+    for (const h of langHooks) h();
+    if (remember) { try { localStorage.setItem('mm-lang', lang); } catch (e) {} }
+  };
+  try { setLang(lang, false); } finally { root.classList.remove('i18n-wait'); }
+  for (const b of document.querySelectorAll('.lang button')) b.addEventListener('click', () => setLang(b.dataset.lang, true));
 
   /* theme toggle */
   try { const t = localStorage.getItem('mm-theme'); if (t) root.dataset.theme = t; } catch (e) {}
@@ -1409,11 +2250,60 @@ footer.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-betwe
       c.style.filter = `brightness(${1 - p * 0.35})`;
     });
   };
-  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(deck); } }, { passive: true });
-  addEventListener('resize', deck); deck();
+
+  /* experience timeline: the rail fills and each job lights up as you scroll past it */
+  const xp = document.getElementById('xp');
+  const rail = xp.querySelector('.xp-rail i');
+  const jobs = [...xp.querySelectorAll('.job')];
+  const timeline = () => {
+    const r = xp.getBoundingClientRect();
+    const mark = innerHeight * 0.62;
+    rail.style.setProperty('--fill', reduce ? '1' : String(Math.min(1, Math.max(0, (mark - r.top) / r.height))));
+    for (const j of jobs) j.classList.toggle('is-lit', reduce || j.getBoundingClientRect().top + 38 < mark);
+  };
+  const onFrame = () => { deck(); timeline(); };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onFrame); } }, { passive: true });
+  addEventListener('resize', onFrame); onFrame();
+
+  /* mediQuo showcase: tabs that advance on their own until you touch them */
+  const mq = document.getElementById('mqshow');
+  const mqTabs = [...mq.querySelectorAll('[role="tab"]')];
+  const mqPanels = [...mq.querySelectorAll('[role="tabpanel"]')];
+  const mqStrip = mqTabs[0].parentElement;
+  let mqAt = 0, mqAuto = !reduce;
+  const mqSelect = (i, focus) => {
+    mqAt = (i + mqTabs.length) % mqTabs.length;
+    mqTabs.forEach((tab, n) => {
+      const on = n === mqAt;
+      tab.setAttribute('aria-selected', String(on)); tab.tabIndex = on ? 0 : -1; mqPanels[n].hidden = !on;
+    });
+    mq.style.setProperty('--a', mqTabs[mqAt].style.getPropertyValue('--t'));
+    if (focus) mqTabs[mqAt].focus({ preventScroll: true });
+    if (mqStrip.scrollWidth > mqStrip.clientWidth) mqStrip.scrollTo({ left: mqTabs[mqAt].offsetLeft - 16, behavior: reduce ? 'auto' : 'smooth' });
+  };
+  const mqStop = () => { mqAuto = false; mq.classList.remove('is-auto'); };
+  mqTabs.forEach((tab, n) => tab.addEventListener('click', () => { mqStop(); mqSelect(n); }));
+  mqStrip.addEventListener('keydown', (e) => {
+    const move = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    if (move) { e.preventDefault(); mqStop(); mqSelect(mqAt + move, true); }
+    else if (e.key === 'Home') { e.preventDefault(); mqStop(); mqSelect(0, true); }
+    else if (e.key === 'End') { e.preventDefault(); mqStop(); mqSelect(mqTabs.length - 1, true); }
+  });
+  mq.querySelector('.mq-stage').addEventListener('pointerdown', mqStop);
+  mq.addEventListener('focusin', mqStop);
+  mqSelect(0);
+  if (!reduce && 'IntersectionObserver' in window) {
+    let mqTimer = null;
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) mq.classList.add('is-live');
+      if (e.isIntersecting && mqAuto && !mqTimer) { mq.classList.add('is-auto'); mqTimer = setInterval(() => { if (mqAuto) mqSelect(mqAt + 1); else { clearInterval(mqTimer); mqTimer = null; } }, 8000); }
+      else if (!e.isIntersecting && mqTimer) { clearInterval(mqTimer); mqTimer = null; mq.classList.remove('is-auto'); }
+    }, { threshold: 0.25 }).observe(mq);
+  }
 
   /* only run demo loops while they are on screen */
   const whenVisible = (el, start) => {
+    if (!('IntersectionObserver' in window)) return;
     let timer = null;
     new IntersectionObserver(([e]) => {
       if (e.isIntersecting && !timer) timer = start();
@@ -1429,7 +2319,7 @@ footer.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-betwe
   const awCycle = () => {
     awBar.style.transition = 'none'; awBar.style.width = '12%'; awPct.textContent = '12%';
     awTodos.forEach((t) => t.classList.remove('done'));
-    awBtn.classList.remove('ok'); awBtn.textContent = 'Confirmar'; awToast.classList.remove('show');
+    awBtn.classList.remove('ok'); awBtn.textContent = t('confirm'); awToast.classList.remove('show');
     void awBar.offsetWidth; awBar.style.transition = '';
     setTimeout(() => {
       awBar.style.width = '45%';
@@ -1439,10 +2329,11 @@ footer.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-betwe
     }, 400);
     awTodos.forEach((t, i) => setTimeout(() => t.classList.add('done'), 1900 + i * 650));
     setTimeout(() => awBtn.classList.add('press'), 4200);
-    setTimeout(() => { awBtn.classList.remove('press'); awBtn.classList.add('ok'); awBtn.textContent = 'Confirmada ✓'; awToast.classList.add('show'); }, 4450);
+    setTimeout(() => { awBtn.classList.remove('press'); awBtn.classList.add('ok'); awBtn.textContent = t('confirmed'); awToast.classList.add('show'); }, 4450);
     setTimeout(() => awToast.classList.remove('show'), 6900);
   };
-  if (reduce) { awBtn.classList.add('ok'); awBtn.textContent = 'Confirmada ✓'; }
+  langHooks.push(() => { awBtn.textContent = t(awBtn.classList.contains('ok') ? 'confirmed' : 'confirm'); });
+  if (reduce) { awBtn.classList.add('ok'); awBtn.textContent = t('confirmed'); }
   else whenVisible(aw, () => { awCycle(); return setInterval(awCycle, 8000); });
 
   /* Evenwise: the phone shows its three screens in turn */
@@ -1487,14 +2378,16 @@ footer.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-betwe
 
   /* copy email */
   const copy = document.getElementById('copy');
+  const copyLabel = () => { copy.textContent = t('copy'); };
+  langHooks.push(copyLabel); copyLabel();
   copy.addEventListener('click', async () => {
     const text = document.getElementById('mail').textContent.trim();
-    try { await navigator.clipboard.writeText(text); copy.textContent = 'Copiado'; }
+    try { await navigator.clipboard.writeText(text); copy.textContent = t('copied'); }
     catch (e) {
       const r = document.createRange(); r.selectNodeContents(document.getElementById('mail'));
-      const s = getSelection(); s.removeAllRanges(); s.addRange(r); copy.textContent = 'Seleccionado';
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r); copy.textContent = t('selected');
     }
-    setTimeout(() => (copy.textContent = 'Copiar'), 1800);
+    setTimeout(() => (copy.textContent = t('copy')), 1800);
   });
 })();
 </script>
